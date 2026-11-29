@@ -15,7 +15,12 @@ Narzędzia: Google Drive (connector), repo `norskling/cwiczenia` (ten katalog), 
 ## 1. Znajdź kursantów
 
 1. `search_files` z `parentId = '<Kursanci indywidualni>'`, tylko foldery. Pomiń folder **Wzór** (chyba że uruchomienie testowe mówi inaczej).
-2. W folderze kursanta znajdź **Folder lektorki** (dokument „Notatki: …” + podfoldery „Lekcja M” z materiałami PRZED lekcją) i **Folder kursanta** (podfoldery „Lekcja N” ze zrzutami ekranu i dokumentem PO lekcji).
+2. W folderze kursanta znajdź **Folder lektorki** (dokument notatek + podfoldery „Lekcja M” z materiałami PRZED lekcją) i **Folder kursanta** (podfoldery „Lekcja N” ze zrzutami ekranu i dokumentem PO lekcji).
+   **Wybór dokumentu notatek (od 2026-11-29):** w Folderze lektorki szukaj dokumentów z „Notatki” w nazwie (Google Doc albo .docx), pomiń nazwy zaczynające się od „STARA WERSJA”.
+   - Dokument w **nowym układzie** rozpoznasz po etykietach `PLAN GOTOWY:` i `PRACA DOMOWA GOTOWA:` (zwykle ma w nazwie „(nowy układ)”). To on jest źródłem prawdy, czytaj go wg sekcji 2.
+   - Dokument w **starym układzie** (etykiety `GOTOWE DO GENEROWANIA:`, nagłówki „Plan materiałów na lekcję …”) to kopia sprzed migracji 2026-11-29. Lektorki mają pisać już tylko w nowym dokumencie, a Claude nie ma uprawnień do jego zmiany nazwy ani usunięcia.
+     Jeśli jego `modifiedTime` jest późniejszy niż `createdTime` dokumentu w nowym układzie, lektorka pisała w starym: przeczytaj go wg sekcji 2s (stary układ), wykonaj brakujące kroki (sprawdzenie „zrobione” w sekcji 3 chroni przed duplikatami) i zapisz w raporcie ostrzeżenie „lektorka edytuje stary dokument notatek”. W przeciwnym razie pomiń go.
+   - Jest tylko dokument w starym układzie (np. nowy kursant z kopii starego szablonu): czytaj go wg sekcji 2s i zapisz w raporcie, że trzeba go przenieść do nowego układu.
 
 **Gdzie co trafia (Monika, 2026-11-20):** prezentacja i dokument „Lekcja M: materiały na lekcję” → `Folder lektorki / Lekcja M`. Dokument „Lekcja N: słownictwo i zadania” → `Folder kursanta / Lekcja N`. Nic innego nie trafia do folderu kursanta.
 3. Brak dokumentu notatek albo brak któregoś folderu: zapisz w raporcie, przejdź do następnego kursanta.
@@ -47,35 +52,45 @@ Nowe stałe zasady dopisuje tu Claude, gdy Monika przekaże feedback lektorki. B
 Tabele mają 2 kolumny: etykieta WIELKIMI LITERAMI z dwukropkiem, wartość po prawej. Zaznaczenie = `[X]` lub `[x]`, puste = `[ ]`
 (w eksporcie nawiasy są poprzedzone ukośnikami, ignoruj je).
 
-Strona 1:
+**Nowy układ (od 2026-11-29, feedback lektorki):** wszystko o lekcji N jest na stronie „LEKCJA N”. Praca domowa do lekcji N jest pod lekcją N, a nie na stronie lekcji N+1.
+
+Strona 1 (bez planu lekcji):
 - **STATUS KURSU**: `ZAKOŃCZONY` zaznaczony → pomiń kursanta.
 - **PAKIET GODZIN**: zaznaczona liczba albo liczba wpisana po `INNY:` (np. `_24___` → 24).
 - **WYKORZYSTANE GODZINY**: liczba. Jeśli ≥ pakiet → nie twórz nic, zapisz w raporcie „pakiet wykorzystany”.
 - **IMIĘ**, **POZIOM**, profil (KIM JEST, PRACA, CEL NAUKI, HOBBY, RODZINA, INNE UWAGI).
-- „Plan materiałów na lekcję 1” + **GOTOWE DO GENEROWANIA** (dotyczy lekcji 1).
 
-Strona **LEKCJA N** (każda kolejna): notatki z lekcji N, „Plan materiałów na lekcję N+1”, „Zadanie domowe po lekcji N”,
-**GOTOWE DO GENEROWANIA** (dotyczy całej strony).
+Strona **LEKCJA N** (nagłówek „LEKCJA N”; numer lekcji = numer z nagłówka), trzy części:
+1. **Plan lekcji N** (wypełniany PRZED lekcją N): DŁUGOŚĆ LEKCJI … DODATKOWE UWAGI DO MATERIAŁÓW, potem **PLAN GOTOWY** i MATERIAŁY NA LEKCJĘ WYGENEROWANE.
+2. **Notatki z lekcji N** (PO lekcji): NUMER LEKCJI, DATA LEKCJI, CZAS TRWANIA TEJ LEKCJI, ZRZUTY EKRANU WGRANE, CO ROBILIŚMY NA LEKCJI, NAJWIĘKSZY PROBLEM, OPIS PROBLEMU, CO POTRZEBNE NA NASTĘPNĄ LEKCJĘ.
+   Lektorka może dopisać pod tabelami wolny tekst (notatki, polecenia do pracy domowej, „kontynuujemy od slajdu 8”): traktuj go jak część notatek z lekcji N, a polecenia dotyczące zadania domowego jak INSTRUKCJE DO ZADANIA DOMOWEGO.
+3. **Praca domowa do lekcji N** (PO lekcji): ZADANIE DOMOWE, CZAS ZADANIA DOMOWEGO, INSTRUKCJE DO ZADANIA DOMOWEGO, **PRACA DOMOWA GOTOWA**, PRACA DOMOWA WYGENEROWANA.
+
+Dwa niezależne przełączniki: **PLAN GOTOWY** (krok PRZED lekcją N) i **PRACA DOMOWA GOTOWA** (krok PO lekcji N). Lektorka zadaje pracę domową zaraz po lekcji, a plan kolejnej lekcji wypełnia później: krok PO lekcji N nigdy nie czeka na plan lekcji N+1.
+Pola MATERIAŁY NA LEKCJĘ WYGENEROWANE i PRACA DOMOWA WYGENEROWANA są dla lektorki; rutyna ich nie czyta (o „zrobione” decyduje istnienie dokumentu, sekcja 3).
 
 Pole puste albo z tekstem szablonu (np. „[Imię Nazwisko]”) traktuj jako brak danych. Nie zgaduj danych, których nie ma.
 
+### 2s. Stary układ (tylko dokumenty sprzed 2026-11-29, patrz sekcja 1)
+Strona 1 zawiera „Plan materiałów na lekcję 1” + GOTOWE DO GENEROWANIA (= PLAN GOTOWY lekcji 1). Strona „LEKCJA N” zawiera notatki z lekcji N, „Plan materiałów na lekcję N+1” (bez względu na numer w nagłówku sekcji: numer wynika ze strony), „Zadanie domowe po lekcji N” i jedno GOTOWE DO GENEROWANIA dla całej strony (= PRACA DOMOWA GOTOWA lekcji N i PLAN GOTOWY lekcji N+1).
+
 ## 3. Ustal kroki do wykonania
 
-Krok jest **zrobiony**, gdy istnieje dokument o dokładnej nazwie z kroku: dla PRZED w `Folder lektorki / Lekcja M` **albo** (materiały sprzed 2026-11-20) w `Folder kursanta / Lekcja M`; dla PO w `Folder kursanta / Lekcja N`. Nie powtarzaj zrobionych kroków i nie przenoś starych plików.
+Krok jest **zrobiony**, gdy istnieje dokument o dokładnej nazwie z kroku (wielkość liter bez znaczenia): dla PRZED w `Folder lektorki / Lekcja M` **albo** (materiały sprzed 2026-11-20) w `Folder kursanta / Lekcja M`; dla PO w `Folder kursanta / Lekcja N`. Nie powtarzaj zrobionych kroków i nie przenoś starych plików. Dotyczy to też materiałów zrobionych ręcznie poza rutyną (np. Katarzyna, praca domowa po lekcji 2, 2026-11-29).
 
-| Krok | Warunek | Źródło planu | Wynik |
+| Krok | Warunek | Źródło | Wynik |
 |---|---|---|---|
-| **PRZED lekcją M** | strona źródłowa ma GOTOWE `[X]` | M=1: strona 1; M>1: strona LEKCJA M-1 | `Folder lektorki / Lekcja M`: „Lekcja M: materiały na lekcję” (+ prezentacja, jeśli zaznaczona) |
-| **PO lekcji N** | strona LEKCJA N ma GOTOWE `[X]` | strona LEKCJA N + zrzuty ekranu | `Folder kursanta / Lekcja N`: „Lekcja N: słownictwo i zadania” |
+| **PRZED lekcją M** | strona LEKCJA M: PLAN GOTOWY `[X]` | „Plan lekcji M” + notatki z lekcji M-1 (powtórka problemów) | `Folder lektorki / Lekcja M`: „Lekcja M: materiały na lekcję” (+ prezentacja, jeśli zaznaczona) |
+| **PO lekcji N** | strona LEKCJA N: PRACA DOMOWA GOTOWA `[X]` | „Notatki z lekcji N” + „Praca domowa do lekcji N” + zrzuty ekranu | `Folder kursanta / Lekcja N`: „Lekcja N: słownictwo i zadania” |
 
-Kolejność dla jednej strony LEKCJA N: najpierw PO lekcji N, potem PRZED lekcją N+1. Brakujący folder „Lekcja K” utwórz
-(`create_file`, mimeType folder, parent = Folder lektorki dla kroku PRZED, Folder kursanta dla kroku PO).
+Kolejność w jednym przebiegu: najpierw wszystkie kroki PO (praca domowa ma pierwszeństwo), potem kroki PRZED. Krok PO lekcji N wykonujesz także wtedy, gdy strony LEKCJA N+1 jeszcze nie ma albo jej plan jest pusty.
+Brakujący folder „Lekcja K” utwórz (`create_file`, mimeType folder, parent = Folder lektorki dla kroku PRZED, Folder kursanta dla kroku PO).
 
 ## 4. Krok PRZED lekcją M
 
-Czytaj plan: DŁUGOŚĆ LEKCJI, PREZENTACJA (TAK/NIE), TEMAT, ZAKRES GRAMATYCZNY, ĆWICZENIA GRAMATYCZNE (+czas, zakres),
+Czytaj „Plan lekcji M” ze strony LEKCJA M: DŁUGOŚĆ LEKCJI, PREZENTACJA (TAK/NIE), TEMAT, ZAKRES GRAMATYCZNY, ĆWICZENIA GRAMATYCZNE (+czas, zakres),
 ĆWICZENIA ZE SŁOWNICTWA (+czas, temat), MUNTLIG DRILL (+czas, tematy), FORMA ĆWICZEŃ, DODATKOWE UWAGI.
-Uwzględnij też notatki z poprzedniej lekcji (NAJWIĘKSZY PROBLEM, OPIS PROBLEMU, CO POTRZEBNE): problemy z poprzedniej lekcji wracają w ćwiczeniach jako powtórka.
+Uwzględnij też notatki z poprzedniej lekcji ze strony LEKCJA M-1 (NAJWIĘKSZY PROBLEM, OPIS PROBLEMU, CO POTRZEBNE, wolny tekst): problemy z poprzedniej lekcji wracają w ćwiczeniach jako powtórka.
 
 Zasady treści:
 - Poziom zgodny z POZIOM. Zdania przykładowe budowane z profilu: praca, rodzina, hobby, miejsce zamieszkania. Kelnerka dostaje zdania z restauracji, opiekunka zdania ze zmiany i mieszkańców.
@@ -122,19 +137,20 @@ Ten dokument tworzysz NA KOŃCU kroku, bo jego istnienie oznacza „zrobione”.
 1. Zrzuty ekranu: pliki graficzne w `Folder kursanta / Lekcja N` oraz w `Folder lektorki / Lekcja N`, jeśli tam są (`mimeType contains 'image/'`). Każdy przeczytaj (`read_file_content`), zwróć uwagę na dopiski lektorki.
    Gdy ZRZUTY EKRANU WGRANE = TAK, a plików nie ma, zbuduj słownictwo z notatek i zapisz to w raporcie.
 2. Słownictwo: tabela Norsk / Polski / Przykład (przykład z profilu kursanta), 8–20 pozycji, tylko słowa, które były na lekcji.
-3. Zadanie domowe (gdy ZADANIE DOMOWE = TAK): wg INSTRUKCJI. Część do zrobienia online publikujesz jako osobną stronę ćwiczeń
+3. Zadanie domowe (gdy ZADANIE DOMOWE = TAK albo gdy w wolnym tekście pod notatkami z lekcji N jest polecenie zadania domowego): wg INSTRUKCJI z „Praca domowa do lekcji N” na stronie LEKCJA N. Część do zrobienia online publikujesz jako osobną stronę ćwiczeń
    (lub linkujesz istniejące ćwiczenia z lekcji, gdy instrukcja tak mówi). Część pisemną/ustną opisz jako krok listy. Czas wg CZAS ZADANIA DOMOWEGO.
 4. Dokument „Lekcja N: słownictwo i zadania” w `Folder kursanta / Lekcja N`: sekcja `table` (słownictwo) + sekcja `steps` (zadanie domowe z linkami). Tworzysz go na końcu.
 
 ## 6. Raport
 
 Na koniec przebiegu utwórz w folderze **Raporty rutyny** dokument „Raport rutyny RRRR-MM-DD” (tylko gdy coś powstało albo wystąpił problem):
-dla każdego kursanta: co powstało (linki), zastosowane wpisy feedbacku, co pominięto i dlaczego (np. brak GOTOWE, pakiet wykorzystany, brak zrzutów, błąd wgrania).
+dla każdego kursanta: co powstało (linki), zastosowane wpisy feedbacku, co pominięto i dlaczego (np. brak PLAN GOTOWY lub PRACA DOMOWA GOTOWA, pakiet wykorzystany, brak zrzutów, błąd wgrania).
 Bez danych kontaktowych kursantów.
 
 ## 7. Czego nie robić
 
 - Nie zmieniaj dokumentów notatek (brak uprawnień i tak nie pozwala).
-- Nie twórz materiałów PO lekcji przed lekcją (bez GOTOWE na stronie LEKCJA N nic nie powstaje).
+- Nie twórz materiałów PO lekcji przed lekcją (bez PRACA DOMOWA GOTOWA na stronie LEKCJA N nic nie powstaje).
+- Nie czekaj z pracą domową na plan następnej lekcji.
 - Nie twórz prezentacji, gdy nie jest zaznaczona.
 - Nie publikuj nazwisk ani notatek lektorki w repo (repo jest publiczne). Specyfikacje JSON trzymaj w /tmp, nie w repo.
