@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Słownictwo A2 Norskling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --natt:#0D1F2D;--fjord:#1B4F72;--is:#00B4D8;--polarlys:#90E0EF;--skygge:#4A6070;
+  --border:#E2EDF2;--tint:#EAF7FB;--card:#FFFFFF;--bg1:#F7FBFD;--bg2:#EFF7FA;
+  --ok:#1E7F4F;--okbg:#E6F5EC;--bad:#B3261E;--badbg:#FCEBEA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+    --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+  }
+}
+:root[data-theme="dark"]{
+  --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+  --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);background-color:var(--bg1);
+  font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--skygge);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:100px;
+  padding:6px 14px;color:var(--natt);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--is)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:clamp(1.8rem,5vw,2.6rem);
+  line-height:1.12;letter-spacing:-.035em;margin:18px 0 10px}
+h1 span{background-image:linear-gradient(transparent 82%,var(--polarlys) 82%,var(--polarlys) 100%,transparent 100%)}
+.bar{width:88px;height:4px;border-radius:2px;background:var(--is);margin:0 0 18px}
+.intro{margin:0 0 28px}
+.progress{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:14px 22px;margin-bottom:20px;color:var(--natt);font-weight:600}
+.progress b{font-family:"Space Grotesk",sans-serif;font-size:1.3rem}
+.task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.task h2{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:1.15rem;letter-spacing:-.01em;margin:0 0 4px}
+.task .hint{font-size:.9rem;margin:0 0 14px}
+.sent{color:var(--natt);font-size:1.1rem;margin:0 0 12px}
+input[type=text],select{font:inherit;font-size:1rem;color:var(--natt);background:var(--card);border:1.5px solid var(--border);
+  border-radius:8px;padding:8px 12px;min-width:120px}
+input[type=text]:focus,select:focus{outline:2px solid var(--is);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);
+  border-radius:8px;padding:10px 18px;min-height:44px}
+.opt:hover{border-color:var(--is)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.match .w{color:var(--natt);font-weight:600}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--fjord);color:#fff;border:0;border-radius:8px;padding:11px 24px;
+  margin-top:14px;min-height:44px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,79,114,.22)}
+:root[data-theme="dark"] .btn{color:#0B1822}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0B1822}}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);
+  border-radius:16px;padding:24px;color:var(--natt)}
+.done h2{font-family:"Space Grotesk",sans-serif;margin:0 0 6px}
+@media (max-width:600px){.wrap{padding-top:28px}.match{grid-template-columns:1fr}.btn{width:100%}}
+
+.sent b{color:var(--natt);text-decoration:underline;text-decoration-color:var(--is);text-decoration-thickness:2px}
+.given{color:var(--natt);font-size:1.05rem;margin:0 0 8px;padding:10px 14px;background:var(--tint);border-radius:8px}
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--natt);font-size:1.05rem}
+.rw input[type=text]{flex:1 1 260px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{margin-top:14px}
+.ghost{font:inherit;font-size:.95rem;cursor:pointer;background:none;border:1.5px solid var(--border);color:var(--fjord);
+  border-radius:8px;padding:10px 16px;margin-top:14px;min-height:44px}
+.sol{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--natt);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.meta span{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:.85rem;color:var(--natt)}
+.text{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);border-radius:16px;padding:22px;margin-bottom:20px;color:var(--natt)}
+.text h2{font-family:"Space Grotesk",sans-serif;margin:0 0 8px;font-size:1.2rem}
+.text p{margin:0 0 10px}
+.part{font-family:"Space Grotesk",sans-serif;color:var(--natt);font-size:1.4rem;letter-spacing:-.02em;margin:40px 0 6px;padding-top:12px;border-top:2px solid var(--border)}
+.partintro{margin:0 0 16px}
+.progress{position:sticky;top:8px;z-index:5}
+.ord .line{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1.5px dashed var(--border);border-radius:8px;margin-bottom:10px}
+.ord .tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;min-height:44px}
+.tile:hover{border-color:var(--is)}
+.ord .line .tile{background:var(--card);border-color:var(--is)}
+</style>
+
+<style>.why{margin-top:12px}.why summary{cursor:pointer;color:var(--fjord);font-weight:600;font-size:.92rem;min-height:32px}.why p{background:var(--tint);border-radius:8px;padding:10px 14px;margin:6px 0 0;color:var(--natt)}</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="pill">Norskling · A2 · Lekcja 4</span>
+  <h1>På kjøkkenet: <span>mat og baking</span></h1>
+  <div class="bar"></div>
+  <p class="intro">Produkty spożywcze, naczynia i sprzęt kuchenny, czasowniki do gotowania i pieczenia, ilości w przepisach, tekst o pieczeniu bułeczek.</p>
+  <div class="meta"><span>Słownictwo</span><span>ok. 60 min</span><span>54 zadań</span></div>
+  <div class="progress"><span>Twój wynik</span><b><span id="score">0</span> / 54</b></div>
+<h2 class="part">Część A: Produkty spożywcze</h2>
+<section class="task" data-id="1">
+<h2>1. Połącz w pary</h2>
+<p class="hint">Produkty spożywcze</p>
+<div class="match">
+<span class="w">hvetemel</span><select id="m1_0"><option value="">wybierz…</option><option>cukier</option><option>cynamon</option><option>drożdże</option><option>masło</option><option>mąka pszenna</option><option>proszek do pieczenia</option></select>
+<span class="w">sukker</span><select id="m1_1"><option value="">wybierz…</option><option>cukier</option><option>cynamon</option><option>drożdże</option><option>masło</option><option>mąka pszenna</option><option>proszek do pieczenia</option></select>
+<span class="w">smør</span><select id="m1_2"><option value="">wybierz…</option><option>cukier</option><option>cynamon</option><option>drożdże</option><option>masło</option><option>mąka pszenna</option><option>proszek do pieczenia</option></select>
+<span class="w">gjær</span><select id="m1_3"><option value="">wybierz…</option><option>cukier</option><option>cynamon</option><option>drożdże</option><option>masło</option><option>mąka pszenna</option><option>proszek do pieczenia</option></select>
+<span class="w">bakepulver</span><select id="m1_4"><option value="">wybierz…</option><option>cukier</option><option>cynamon</option><option>drożdże</option><option>masło</option><option>mąka pszenna</option><option>proszek do pieczenia</option></select>
+<span class="w">kanel</span><select id="m1_5"><option value="">wybierz…</option><option>cukier</option><option>cynamon</option><option>drożdże</option><option>masło</option><option>mąka pszenna</option><option>proszek do pieczenia</option></select>
+</div>
+<button class="btn" onclick="checkMatch(1,{&quot;m1_0&quot;: &quot;mąka pszenna&quot;, &quot;m1_1&quot;: &quot;cukier&quot;, &quot;m1_2&quot;: &quot;masło&quot;, &quot;m1_3&quot;: &quot;drożdże&quot;, &quot;m1_4&quot;: &quot;proszek do pieczenia&quot;, &quot;m1_5&quot;: &quot;cynamon&quot;})">Sprawdź</button><div class="fb" id="f1"></div>
+</section>
+<section class="task" data-id="2">
+<h2>2. Połącz w pary</h2>
+<p class="hint">Produkty spożywcze</p>
+<div class="match">
+<span class="w">en løk</span><select id="m2_0"><option value="">wybierz…</option><option>cebula</option><option>kwaśna śmietana</option><option>marchewka</option><option>ser</option><option>ziemniak</option><option>śmietana</option></select>
+<span class="w">en gulrot</span><select id="m2_1"><option value="">wybierz…</option><option>cebula</option><option>kwaśna śmietana</option><option>marchewka</option><option>ser</option><option>ziemniak</option><option>śmietana</option></select>
+<span class="w">en potet</span><select id="m2_2"><option value="">wybierz…</option><option>cebula</option><option>kwaśna śmietana</option><option>marchewka</option><option>ser</option><option>ziemniak</option><option>śmietana</option></select>
+<span class="w">ost</span><select id="m2_3"><option value="">wybierz…</option><option>cebula</option><option>kwaśna śmietana</option><option>marchewka</option><option>ser</option><option>ziemniak</option><option>śmietana</option></select>
+<span class="w">fløte</span><select id="m2_4"><option value="">wybierz…</option><option>cebula</option><option>kwaśna śmietana</option><option>marchewka</option><option>ser</option><option>ziemniak</option><option>śmietana</option></select>
+<span class="w">rømme</span><select id="m2_5"><option value="">wybierz…</option><option>cebula</option><option>kwaśna śmietana</option><option>marchewka</option><option>ser</option><option>ziemniak</option><option>śmietana</option></select>
+</div>
+<button class="btn" onclick="checkMatch(2,{&quot;m2_0&quot;: &quot;cebula&quot;, &quot;m2_1&quot;: &quot;marchewka&quot;, &quot;m2_2&quot;: &quot;ziemniak&quot;, &quot;m2_3&quot;: &quot;ser&quot;, &quot;m2_4&quot;: &quot;śmietana&quot;, &quot;m2_5&quot;: &quot;kwaśna śmietana&quot;})">Sprawdź</button><div class="fb" id="f2"></div>
+</section>
+<section class="task" data-id="3">
+<h2>3. Połącz w pary</h2>
+<p class="hint">Produkty spożywcze</p>
+<div class="match">
+<span class="w">kjøttdeig</span><select id="m3_0"><option value="">wybierz…</option><option>chleb</option><option>kurczak</option><option>makaron</option><option>mięso mielone</option><option>ryż</option><option>łosoś</option></select>
+<span class="w">kylling</span><select id="m3_1"><option value="">wybierz…</option><option>chleb</option><option>kurczak</option><option>makaron</option><option>mięso mielone</option><option>ryż</option><option>łosoś</option></select>
+<span class="w">laks</span><select id="m3_2"><option value="">wybierz…</option><option>chleb</option><option>kurczak</option><option>makaron</option><option>mięso mielone</option><option>ryż</option><option>łosoś</option></select>
+<span class="w">ris</span><select id="m3_3"><option value="">wybierz…</option><option>chleb</option><option>kurczak</option><option>makaron</option><option>mięso mielone</option><option>ryż</option><option>łosoś</option></select>
+<span class="w">pasta</span><select id="m3_4"><option value="">wybierz…</option><option>chleb</option><option>kurczak</option><option>makaron</option><option>mięso mielone</option><option>ryż</option><option>łosoś</option></select>
+<span class="w">et brød</span><select id="m3_5"><option value="">wybierz…</option><option>chleb</option><option>kurczak</option><option>makaron</option><option>mięso mielone</option><option>ryż</option><option>łosoś</option></select>
+</div>
+<button class="btn" onclick="checkMatch(3,{&quot;m3_0&quot;: &quot;mięso mielone&quot;, &quot;m3_1&quot;: &quot;kurczak&quot;, &quot;m3_2&quot;: &quot;łosoś&quot;, &quot;m3_3&quot;: &quot;ryż&quot;, &quot;m3_4&quot;: &quot;makaron&quot;, &quot;m3_5&quot;: &quot;chleb&quot;})">Sprawdź</button><div class="fb" id="f3"></div>
+</section>
+<section class="task" data-id="4">
+<h2>4. Co to znaczy?</h2>
+<p class="hint"><b>ei/en bolle</b></p>
+<div class="opts" data-q="4" data-correct="bułeczka" data-ok="Dobrze. Bolle = bułeczka (np. drożdżowa). To samo słowo znaczy też miska.">
+<button class="opt">miska tylko</button>
+<button class="opt">bułeczka</button>
+<button class="opt">bułka tarta</button>
+</div><div class="fb" id="f4"></div>
+</section>
+<section class="task" data-id="5">
+<h2>5. Co to znaczy?</h2>
+<p class="hint"><b>vaniljesukker</b></p>
+<div class="opts" data-q="5" data-correct="cukier waniliowy" data-ok="Dobrze.">
+<button class="opt">laska wanilii</button>
+<button class="opt">cukier puder</button>
+<button class="opt">cukier waniliowy</button>
+</div><div class="fb" id="f5"></div>
+</section>
+<section class="task" data-id="6">
+<h2>6. Co to znaczy?</h2>
+<p class="hint"><b>melis</b></p>
+<div class="opts" data-q="6" data-correct="cukier puder" data-ok="Dobrze. Melis = cukier puder.">
+<button class="opt">melisa</button>
+<button class="opt">mąka ziemniaczana</button>
+<button class="opt">cukier puder</button>
+</div><div class="fb" id="f6"></div>
+</section>
+<section class="task" data-id="7">
+<h2>7. Co to znaczy?</h2>
+<p class="hint"><b>kakao</b></p>
+<div class="opts" data-q="7" data-correct="kakao" data-ok="Dobrze.">
+<button class="opt">kawa</button>
+<button class="opt">karmel</button>
+<button class="opt">kakao</button>
+</div><div class="fb" id="f7"></div>
+</section>
+<section class="task" data-id="8">
+<h2>8. Co to znaczy?</h2>
+<p class="hint"><b>en sitron</b></p>
+<div class="opts" data-q="8" data-correct="cytryna" data-ok="Dobrze.">
+<button class="opt">pomarańcza</button>
+<button class="opt">cytryna</button>
+<button class="opt">limonka</button>
+</div><div class="fb" id="f8"></div>
+</section>
+<section class="task" data-id="9">
+<h2>9. Co to znaczy?</h2>
+<p class="hint"><b>ei/en eggeplomme</b></p>
+<div class="opts" data-q="9" data-correct="żółtko" data-ok="Dobrze. Eggeplomme = żółtko, eggehvite = białko.">
+<button class="opt">żółtko</button>
+<button class="opt">białko</button>
+<button class="opt">skorupka</button>
+</div><div class="fb" id="f9"></div>
+</section>
+<section class="task" data-id="10">
+<h2>10. Co to znaczy?</h2>
+<p class="hint"><b>havregryn</b></p>
+<div class="opts" data-q="10" data-correct="płatki owsiane" data-ok="Dobrze.">
+<button class="opt">kasza gryczana</button>
+<button class="opt">otręby</button>
+<button class="opt">płatki owsiane</button>
+</div><div class="fb" id="f10"></div>
+</section>
+<h2 class="part">Część B: Naczynia, sztućce, sprzęt</h2>
+<section class="task" data-id="11">
+<h2>11. Połącz w pary</h2>
+<p class="hint">Kuchnia</p>
+<div class="match">
+<span class="w">en kjele</span><select id="m11_0"><option value="">wybierz…</option><option>forma do ciasta</option><option>garnek</option><option>miska</option><option>patelnia</option><option>piekarnik</option><option>trzepaczka</option></select>
+<span class="w">ei/en stekepanne</span><select id="m11_1"><option value="">wybierz…</option><option>forma do ciasta</option><option>garnek</option><option>miska</option><option>patelnia</option><option>piekarnik</option><option>trzepaczka</option></select>
+<span class="w">ei/en bolle</span><select id="m11_2"><option value="">wybierz…</option><option>forma do ciasta</option><option>garnek</option><option>miska</option><option>patelnia</option><option>piekarnik</option><option>trzepaczka</option></select>
+<span class="w">en visp</span><select id="m11_3"><option value="">wybierz…</option><option>forma do ciasta</option><option>garnek</option><option>miska</option><option>patelnia</option><option>piekarnik</option><option>trzepaczka</option></select>
+<span class="w">ei/en kakeform</span><select id="m11_4"><option value="">wybierz…</option><option>forma do ciasta</option><option>garnek</option><option>miska</option><option>patelnia</option><option>piekarnik</option><option>trzepaczka</option></select>
+<span class="w">en ovn</span><select id="m11_5"><option value="">wybierz…</option><option>forma do ciasta</option><option>garnek</option><option>miska</option><option>patelnia</option><option>piekarnik</option><option>trzepaczka</option></select>
+</div>
+<button class="btn" onclick="checkMatch(11,{&quot;m11_0&quot;: &quot;garnek&quot;, &quot;m11_1&quot;: &quot;patelnia&quot;, &quot;m11_2&quot;: &quot;miska&quot;, &quot;m11_3&quot;: &quot;trzepaczka&quot;, &quot;m11_4&quot;: &quot;forma do ciasta&quot;, &quot;m11_5&quot;: &quot;piekarnik&quot;})">Sprawdź</button><div class="fb" id="f11"></div>
+</section>
+<section class="task" data-id="12">
+<h2>12. Połącz w pary</h2>
+<p class="hint">Sztućce i naczynia</p>
+<div class="match">
+<span class="w">en kniv</span><select id="m12_0"><option value="">wybierz…</option><option>nóż</option><option>szklanka</option><option>talerz</option><option>widelec</option><option>łyżeczka</option><option>łyżka</option></select>
+<span class="w">ei/en gaffel</span><select id="m12_1"><option value="">wybierz…</option><option>nóż</option><option>szklanka</option><option>talerz</option><option>widelec</option><option>łyżeczka</option><option>łyżka</option></select>
+<span class="w">en skje</span><select id="m12_2"><option value="">wybierz…</option><option>nóż</option><option>szklanka</option><option>talerz</option><option>widelec</option><option>łyżeczka</option><option>łyżka</option></select>
+<span class="w">en teskje</span><select id="m12_3"><option value="">wybierz…</option><option>nóż</option><option>szklanka</option><option>talerz</option><option>widelec</option><option>łyżeczka</option><option>łyżka</option></select>
+<span class="w">en tallerken</span><select id="m12_4"><option value="">wybierz…</option><option>nóż</option><option>szklanka</option><option>talerz</option><option>widelec</option><option>łyżeczka</option><option>łyżka</option></select>
+<span class="w">et glass</span><select id="m12_5"><option value="">wybierz…</option><option>nóż</option><option>szklanka</option><option>talerz</option><option>widelec</option><option>łyżeczka</option><option>łyżka</option></select>
+</div>
+<button class="btn" onclick="checkMatch(12,{&quot;m12_0&quot;: &quot;nóż&quot;, &quot;m12_1&quot;: &quot;widelec&quot;, &quot;m12_2&quot;: &quot;łyżka&quot;, &quot;m12_3&quot;: &quot;łyżeczka&quot;, &quot;m12_4&quot;: &quot;talerz&quot;, &quot;m12_5&quot;: &quot;szklanka&quot;})">Sprawdź</button><div class="fb" id="f12"></div>
+</section>
+<section class="task" data-id="13">
+<h2>13. Połącz w pary</h2>
+<p class="hint">Kuchnia</p>
+<div class="match">
+<span class="w">et skjærebrett</span><select id="m13_0"><option value="">wybierz…</option><option>chochla</option><option>deska do krojenia</option><option>miarka</option><option>papier do pieczenia</option><option>tarka</option><option>łopatka</option></select>
+<span class="w">et rivjern</span><select id="m13_1"><option value="">wybierz…</option><option>chochla</option><option>deska do krojenia</option><option>miarka</option><option>papier do pieczenia</option><option>tarka</option><option>łopatka</option></select>
+<span class="w">en sleiv</span><select id="m13_2"><option value="">wybierz…</option><option>chochla</option><option>deska do krojenia</option><option>miarka</option><option>papier do pieczenia</option><option>tarka</option><option>łopatka</option></select>
+<span class="w">en stekespade</span><select id="m13_3"><option value="">wybierz…</option><option>chochla</option><option>deska do krojenia</option><option>miarka</option><option>papier do pieczenia</option><option>tarka</option><option>łopatka</option></select>
+<span class="w">et målebeger</span><select id="m13_4"><option value="">wybierz…</option><option>chochla</option><option>deska do krojenia</option><option>miarka</option><option>papier do pieczenia</option><option>tarka</option><option>łopatka</option></select>
+<span class="w">et bakepapir</span><select id="m13_5"><option value="">wybierz…</option><option>chochla</option><option>deska do krojenia</option><option>miarka</option><option>papier do pieczenia</option><option>tarka</option><option>łopatka</option></select>
+</div>
+<button class="btn" onclick="checkMatch(13,{&quot;m13_0&quot;: &quot;deska do krojenia&quot;, &quot;m13_1&quot;: &quot;tarka&quot;, &quot;m13_2&quot;: &quot;chochla&quot;, &quot;m13_3&quot;: &quot;łopatka&quot;, &quot;m13_4&quot;: &quot;miarka&quot;, &quot;m13_5&quot;: &quot;papier do pieczenia&quot;})">Sprawdź</button><div class="fb" id="f13"></div>
+</section>
+<section class="task" data-id="14">
+<h2>14. Wybierz pasujące słowo</h2>
+<p class="hint">Jeg koker poteter i en ___ .</p>
+<div class="opts" data-q="14" data-correct="kjele" data-ok="Dobrze.">
+<button class="opt">stekepanne</button>
+<button class="opt">visp</button>
+<button class="opt">kjele</button>
+</div><div class="fb" id="f14"></div>
+</section>
+<section class="task" data-id="15">
+<h2>15. Wybierz pasujące słowo</h2>
+<p class="hint">Jeg steker egg i ei ___ .</p>
+<div class="opts" data-q="15" data-correct="stekepanne" data-ok="Dobrze.">
+<button class="opt">bolle</button>
+<button class="opt">kakeform</button>
+<button class="opt">stekepanne</button>
+</div><div class="fb" id="f15"></div>
+</section>
+<section class="task" data-id="16">
+<h2>16. Wybierz pasujące słowo</h2>
+<p class="hint">Jeg river ost på et ___ .</p>
+<div class="opts" data-q="16" data-correct="rivjern" data-ok="Dobrze.">
+<button class="opt">skjærebrett</button>
+<button class="opt">rivjern</button>
+<button class="opt">bakepapir</button>
+</div><div class="fb" id="f16"></div>
+</section>
+<section class="task" data-id="17">
+<h2>17. Wybierz pasujące słowo</h2>
+<p class="hint">Vi spiser suppe med ___ .</p>
+<div class="opts" data-q="17" data-correct="skje" data-ok="Dobrze.">
+<button class="opt">skje</button>
+<button class="opt">gaffel</button>
+<button class="opt">kniv</button>
+</div><div class="fb" id="f17"></div>
+</section>
+<section class="task" data-id="18">
+<h2>18. Wybierz pasujące słowo</h2>
+<p class="hint">Kaka står i ___ i 40 minutter.</p>
+<div class="opts" data-q="18" data-correct="ovnen" data-ok="Dobrze.">
+<button class="opt">kjøleskapet</button>
+<button class="opt">oppvaskmaskinen</button>
+<button class="opt">ovnen</button>
+</div><div class="fb" id="f18"></div>
+</section>
+<section class="task" data-id="19">
+<h2>19. Wybierz pasujące słowo</h2>
+<p class="hint">Jeg legger ___ i formen, så kaka ikke setter seg fast.</p>
+<div class="opts" data-q="19" data-correct="bakepapir" data-ok="Dobrze.">
+<button class="opt">bakepapir</button>
+<button class="opt">skjærebrett</button>
+<button class="opt">kjelen</button>
+</div><div class="fb" id="f19"></div>
+</section>
+<section class="task" data-id="20">
+<h2>20. Wybierz pasujące słowo</h2>
+<p class="hint">Melk og smør står i ___ .</p>
+<div class="opts" data-q="20" data-correct="kjøleskapet" data-ok="Dobrze. Fryseren = zamrażarka.">
+<button class="opt">fryseren</button>
+<button class="opt">ovnen</button>
+<button class="opt">kjøleskapet</button>
+</div><div class="fb" id="f20"></div>
+</section>
+<h2 class="part">Część C: Czasowniki w kuchni</h2>
+<section class="task" data-id="21">
+<h2>21. Połącz w pary</h2>
+<p class="hint">Czasowniki w kuchni</p>
+<div class="match">
+<span class="w">å koke</span><select id="m21_0"><option value="">wybierz…</option><option>gotować (w wodzie)</option><option>kroić</option><option>obierać</option><option>piec (ciasto, chleb)</option><option>smażyć, piec</option><option>trzeć na tarce</option></select>
+<span class="w">å steke</span><select id="m21_1"><option value="">wybierz…</option><option>gotować (w wodzie)</option><option>kroić</option><option>obierać</option><option>piec (ciasto, chleb)</option><option>smażyć, piec</option><option>trzeć na tarce</option></select>
+<span class="w">å bake</span><select id="m21_2"><option value="">wybierz…</option><option>gotować (w wodzie)</option><option>kroić</option><option>obierać</option><option>piec (ciasto, chleb)</option><option>smażyć, piec</option><option>trzeć na tarce</option></select>
+<span class="w">å skjære</span><select id="m21_3"><option value="">wybierz…</option><option>gotować (w wodzie)</option><option>kroić</option><option>obierać</option><option>piec (ciasto, chleb)</option><option>smażyć, piec</option><option>trzeć na tarce</option></select>
+<span class="w">å rive</span><select id="m21_4"><option value="">wybierz…</option><option>gotować (w wodzie)</option><option>kroić</option><option>obierać</option><option>piec (ciasto, chleb)</option><option>smażyć, piec</option><option>trzeć na tarce</option></select>
+<span class="w">å skrelle</span><select id="m21_5"><option value="">wybierz…</option><option>gotować (w wodzie)</option><option>kroić</option><option>obierać</option><option>piec (ciasto, chleb)</option><option>smażyć, piec</option><option>trzeć na tarce</option></select>
+</div>
+<button class="btn" onclick="checkMatch(21,{&quot;m21_0&quot;: &quot;gotować (w wodzie)&quot;, &quot;m21_1&quot;: &quot;smażyć, piec&quot;, &quot;m21_2&quot;: &quot;piec (ciasto, chleb)&quot;, &quot;m21_3&quot;: &quot;kroić&quot;, &quot;m21_4&quot;: &quot;trzeć na tarce&quot;, &quot;m21_5&quot;: &quot;obierać&quot;})">Sprawdź</button><div class="fb" id="f21"></div>
+</section>
+<section class="task" data-id="22">
+<h2>22. Połącz w pary</h2>
+<p class="hint">Czasowniki w kuchni</p>
+<div class="match">
+<span class="w">å blande</span><select id="m22_0"><option value="">wybierz…</option><option>mieszać (łyżką)</option><option>mieszać, łączyć</option><option>próbować (smak)</option><option>roztapiać</option><option>ubijać</option><option>wyrabiać (ciasto)</option></select>
+<span class="w">å røre</span><select id="m22_1"><option value="">wybierz…</option><option>mieszać (łyżką)</option><option>mieszać, łączyć</option><option>próbować (smak)</option><option>roztapiać</option><option>ubijać</option><option>wyrabiać (ciasto)</option></select>
+<span class="w">å piske</span><select id="m22_2"><option value="">wybierz…</option><option>mieszać (łyżką)</option><option>mieszać, łączyć</option><option>próbować (smak)</option><option>roztapiać</option><option>ubijać</option><option>wyrabiać (ciasto)</option></select>
+<span class="w">å smelte</span><select id="m22_3"><option value="">wybierz…</option><option>mieszać (łyżką)</option><option>mieszać, łączyć</option><option>próbować (smak)</option><option>roztapiać</option><option>ubijać</option><option>wyrabiać (ciasto)</option></select>
+<span class="w">å elte</span><select id="m22_4"><option value="">wybierz…</option><option>mieszać (łyżką)</option><option>mieszać, łączyć</option><option>próbować (smak)</option><option>roztapiać</option><option>ubijać</option><option>wyrabiać (ciasto)</option></select>
+<span class="w">å smake på</span><select id="m22_5"><option value="">wybierz…</option><option>mieszać (łyżką)</option><option>mieszać, łączyć</option><option>próbować (smak)</option><option>roztapiać</option><option>ubijać</option><option>wyrabiać (ciasto)</option></select>
+</div>
+<button class="btn" onclick="checkMatch(22,{&quot;m22_0&quot;: &quot;mieszać, łączyć&quot;, &quot;m22_1&quot;: &quot;mieszać (łyżką)&quot;, &quot;m22_2&quot;: &quot;ubijać&quot;, &quot;m22_3&quot;: &quot;roztapiać&quot;, &quot;m22_4&quot;: &quot;wyrabiać (ciasto)&quot;, &quot;m22_5&quot;: &quot;próbować (smak)&quot;})">Sprawdź</button><div class="fb" id="f22"></div>
+</section>
+<section class="task" data-id="23">
+<h2>23. Uzupełnij</h2>
+<p class="hint">(kroić)</p>
+<div class="inline sent">Jeg <input type="text" id="t23" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> løken i små biter.</div>
+<div class="row"><button class="btn" onclick="checkText(23,[&quot;skjærer&quot;],&quot;Dobrze: skjærer.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(23)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f23"></div><div class="sol" id="s23">Wzorcowa odpowiedź: <b>skjærer</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å skjære → jeg skjærer.</p></details>
+</section>
+<section class="task" data-id="24">
+<h2>24. Uzupełnij</h2>
+<p class="hint">(obierać)</p>
+<div class="inline sent">Hun <input type="text" id="t24" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> potetene før hun koker dem.</div>
+<div class="row"><button class="btn" onclick="checkText(24,[&quot;skreller&quot;],&quot;Dobrze: skreller.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(24)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f24"></div><div class="sol" id="s24">Wzorcowa odpowiedź: <b>skreller</b></div>
+</section>
+<section class="task" data-id="25">
+<h2>25. Uzupełnij</h2>
+<p class="hint">(wyrabiać ciasto)</p>
+<div class="inline sent"><input type="text" id="t25" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> deigen i ti minutter.</div>
+<div class="row"><button class="btn" onclick="checkText(25,[&quot;Elt&quot;],&quot;Dobrze: Elt!&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(25)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f25"></div><div class="sol" id="s25">Wzorcowa odpowiedź: <b>Elt</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å elte → elt! (tryb rozkazujący).</p></details>
+</section>
+<section class="task" data-id="26">
+<h2>26. Uzupełnij</h2>
+<p class="hint">(rosnąć – o cieście)</p>
+<div class="inline sent">La deigen <input type="text" id="t26" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> i en time.</div>
+<div class="row"><button class="btn" onclick="checkText(26,[&quot;heve seg&quot;, &quot;heve&quot;],&quot;Dobrze: heve seg.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(26)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f26"></div><div class="sol" id="s26">Wzorcowa odpowiedź: <b>heve seg</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å heve seg = rosnąć (o cieście drożdżowym).</p></details>
+</section>
+<section class="task" data-id="27">
+<h2>27. Uzupełnij</h2>
+<p class="hint">(gotować w wodzie)</p>
+<div class="inline sent">Vannet <input type="text" id="t27" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> ! Du kan legge i pastaen.</div>
+<div class="row"><button class="btn" onclick="checkText(27,[&quot;koker&quot;],&quot;Dobrze: koker.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(27)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f27"></div><div class="sol" id="s27">Wzorcowa odpowiedź: <b>koker</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Vannet koker = woda się gotuje.</p></details>
+</section>
+<section class="task" data-id="28">
+<h2>28. Uzupełnij</h2>
+<p class="hint">(spróbować)</p>
+<div class="inline sent">Kan jeg <input type="text" id="t28" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> på suppa?</div>
+<div class="row"><button class="btn" onclick="checkText(28,[&quot;smake&quot;],&quot;Dobrze: smake på.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(28)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f28"></div><div class="sol" id="s28">Wzorcowa odpowiedź: <b>smake</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å smake på noe = spróbować czegoś.</p></details>
+</section>
+<section class="task" data-id="29">
+<h2>29. Wybierz pasujące słowo</h2>
+<p class="hint">Jeg ___ brød hver lørdag.</p>
+<div class="opts" data-q="29" data-correct="baker" data-ok="Dobrze. Brød bakes, poteter kokes.">
+<button class="opt">baker</button>
+<button class="opt">koker</button>
+<button class="opt">river</button>
+</div><div class="fb" id="f29"></div>
+</section>
+<section class="task" data-id="30">
+<h2>30. Wybierz pasujące słowo</h2>
+<p class="hint">Hun ___ fisk i stekepanna.</p>
+<div class="opts" data-q="30" data-correct="steker" data-ok="Dobrze.">
+<button class="opt">steker</button>
+<button class="opt">pisker</button>
+<button class="opt">baker</button>
+</div><div class="fb" id="f30"></div>
+</section>
+<section class="task" data-id="31">
+<h2>31. Wybierz pasujące słowo</h2>
+<p class="hint">Du må ___ fløten til den blir stiv.</p>
+<div class="opts" data-q="31" data-correct="piske" data-ok="Dobrze. Å piske fløte = ubijać śmietanę.">
+<button class="opt">smelte</button>
+<button class="opt">skrelle</button>
+<button class="opt">piske</button>
+</div><div class="fb" id="f31"></div>
+</section>
+<section class="task" data-id="32">
+<h2>32. Wybierz pasujące słowo</h2>
+<p class="hint">Jeg ___ ost over pizzaen.</p>
+<div class="opts" data-q="32" data-correct="river" data-ok="Dobrze.">
+<button class="opt">heller</button>
+<button class="opt">river</button>
+<button class="opt">skreller</button>
+</div><div class="fb" id="f32"></div>
+</section>
+<h2 class="part">Część D: Ilości i jak smakuje</h2>
+<section class="task" data-id="33">
+<h2>33. Połącz w pary</h2>
+<p class="hint">Ile?</p>
+<div class="match">
+<span class="w">en klype salt</span><select id="m33_0"><option value="">wybierz…</option><option>100 ml</option><option>paczka, opakowanie</option><option>puszka</option><option>szczypta soli</option><option>łyżeczka</option><option>łyżka stołowa</option></select>
+<span class="w">en spiseskje (ss)</span><select id="m33_1"><option value="">wybierz…</option><option>100 ml</option><option>paczka, opakowanie</option><option>puszka</option><option>szczypta soli</option><option>łyżeczka</option><option>łyżka stołowa</option></select>
+<span class="w">en teskje (ts)</span><select id="m33_2"><option value="">wybierz…</option><option>100 ml</option><option>paczka, opakowanie</option><option>puszka</option><option>szczypta soli</option><option>łyżeczka</option><option>łyżka stołowa</option></select>
+<span class="w">en desiliter (dl)</span><select id="m33_3"><option value="">wybierz…</option><option>100 ml</option><option>paczka, opakowanie</option><option>puszka</option><option>szczypta soli</option><option>łyżeczka</option><option>łyżka stołowa</option></select>
+<span class="w">en pakke</span><select id="m33_4"><option value="">wybierz…</option><option>100 ml</option><option>paczka, opakowanie</option><option>puszka</option><option>szczypta soli</option><option>łyżeczka</option><option>łyżka stołowa</option></select>
+<span class="w">en boks</span><select id="m33_5"><option value="">wybierz…</option><option>100 ml</option><option>paczka, opakowanie</option><option>puszka</option><option>szczypta soli</option><option>łyżeczka</option><option>łyżka stołowa</option></select>
+</div>
+<button class="btn" onclick="checkMatch(33,{&quot;m33_0&quot;: &quot;szczypta soli&quot;, &quot;m33_1&quot;: &quot;łyżka stołowa&quot;, &quot;m33_2&quot;: &quot;łyżeczka&quot;, &quot;m33_3&quot;: &quot;100 ml&quot;, &quot;m33_4&quot;: &quot;paczka, opakowanie&quot;, &quot;m33_5&quot;: &quot;puszka&quot;})">Sprawdź</button><div class="fb" id="f33"></div>
+</section>
+<section class="task" data-id="34">
+<h2>34. Wybierz pasujące słowo</h2>
+<p class="hint">Jeg kjøper en ___ melk.</p>
+<div class="opts" data-q="34" data-correct="kartong" data-ok="Dobrze. En kartong melk = karton mleka.">
+<button class="opt">klype</button>
+<button class="opt">boks</button>
+<button class="opt">kartong</button>
+</div><div class="fb" id="f34"></div>
+</section>
+<section class="task" data-id="35">
+<h2>35. Wybierz pasujące słowo</h2>
+<p class="hint">Vi trenger en ___ tomater til sausen.</p>
+<div class="opts" data-q="35" data-correct="boks" data-ok="Dobrze. En boks tomater = puszka pomidorów.">
+<button class="opt">skje</button>
+<button class="opt">klype</button>
+<button class="opt">boks</button>
+</div><div class="fb" id="f35"></div>
+</section>
+<section class="task" data-id="36">
+<h2>36. Wybierz pasujące słowo</h2>
+<p class="hint">Ha i en ___ salt.</p>
+<div class="opts" data-q="36" data-correct="klype" data-ok="Dobrze.">
+<button class="opt">klype</button>
+<button class="opt">pakke</button>
+<button class="opt">kartong</button>
+</div><div class="fb" id="f36"></div>
+</section>
+<section class="task" data-id="37">
+<h2>37. Wybierz pasujące słowo</h2>
+<p class="hint">Kaka er ___ . Du kan ta den ut av ovnen.</p>
+<div class="opts" data-q="37" data-correct="ferdig" data-ok="Dobrze. Ferdig = gotowe.">
+<button class="opt">tom</button>
+<button class="opt">rå</button>
+<button class="opt">ferdig</button>
+</div><div class="fb" id="f37"></div>
+</section>
+<section class="task" data-id="38">
+<h2>38. Wybierz pasujące słowo</h2>
+<p class="hint">Deigen er for ___ . Ha i litt mer mel.</p>
+<div class="opts" data-q="38" data-correct="bløt" data-ok="Dobrze. Bløt = miękki, rzadki. Gdy ciasto jest za rzadkie, dodaje się mąki.">
+<button class="opt">tørr</button>
+<button class="opt">bløt</button>
+<button class="opt">stiv</button>
+</div><div class="fb" id="f38"></div>
+</section>
+<section class="task" data-id="39">
+<h2>39. Wybierz pasujące słowo</h2>
+<p class="hint">Suppa er for ___ . Ha i litt vann.</p>
+<div class="opts" data-q="39" data-correct="salt" data-ok="Dobrze. Za słona zupa: dolewa się wody.">
+<button class="opt">kald</button>
+<button class="opt">salt</button>
+<button class="opt">søt</button>
+</div><div class="fb" id="f39"></div>
+</section>
+<section class="task" data-id="40">
+<h2>40. Wybierz pasujące słowo</h2>
+<p class="hint">Kaka ble ___ . Ovnen var for varm.</p>
+<div class="opts" data-q="40" data-correct="brent" data-ok="Dobrze. Brent = spalony.">
+<button class="opt">brent</button>
+<button class="opt">myk</button>
+<button class="opt">frisk</button>
+</div><div class="fb" id="f40"></div>
+</section>
+<h2 class="part">Część E: Przetłumacz</h2>
+<section class="task" data-id="41">
+<h2>41. Przetłumacz</h2>
+<p class="given">Potrzebuję dwóch jajek i masła.</p>
+<div class="rw"><span>Jeg trenger</span><input type="text" id="t41" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(41,[&quot;to egg og smør&quot;, &quot;to egg og litt smør&quot;],&quot;Dobrze: Jeg trenger to egg og smør.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(41)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f41"></div><div class="sol" id="s41">Wzorcowa odpowiedź: <b>Jeg trenger to egg og smør</b></div>
+</section>
+<section class="task" data-id="42">
+<h2>42. Przetłumacz</h2>
+<p class="given">Pokrój cebulę i marchewkę.</p>
+<div class="rw"><span></span><input type="text" id="t42" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(42,[&quot;Skjær løken og gulroten&quot;, &quot;Skjær løk og gulrot&quot;],&quot;Dobrze: Skjær løken og gulroten.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(42)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f42"></div><div class="sol" id="s42">Wzorcowa odpowiedź: <b>Skjær løken og gulroten</b></div>
+</section>
+<section class="task" data-id="43">
+<h2>43. Przetłumacz</h2>
+<p class="given">Ciasto jest w piekarniku.</p>
+<div class="rw"><span></span><input type="text" id="t43" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(43,[&quot;Kaka er i ovnen&quot;, &quot;Kaken er i ovnen&quot;],&quot;Dobrze: Kaka er i ovnen.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(43)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f43"></div><div class="sol" id="s43">Wzorcowa odpowiedź: <b>Kaka er i ovnen</b></div>
+</section>
+<section class="task" data-id="44">
+<h2>44. Przetłumacz</h2>
+<p class="given">Masz tarkę?</p>
+<div class="rw"><span></span><input type="text" id="t44" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(44,[&quot;Har du et rivjern&quot;],&quot;Dobrze: Har du et rivjern?&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(44)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f44"></div><div class="sol" id="s44">Wzorcowa odpowiedź: <b>Har du et rivjern</b></div>
+</section>
+<section class="task" data-id="45">
+<h2>45. Przetłumacz</h2>
+<p class="given">Obierz ziemniaki.</p>
+<div class="rw"><span></span><input type="text" id="t45" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(45,[&quot;Skrell potetene&quot;],&quot;Dobrze: Skrell potetene.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(45)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f45"></div><div class="sol" id="s45">Wzorcowa odpowiedź: <b>Skrell potetene</b></div>
+</section>
+<section class="task" data-id="46">
+<h2>46. Przetłumacz</h2>
+<p class="given">Wczoraj upiekłam chleb.</p>
+<div class="rw"><span>I går</span><input type="text" id="t46" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(46,[&quot;bakte jeg brød&quot;, &quot;bakte jeg et brød&quot;],&quot;Dobrze: I går bakte jeg brød.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(46)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f46"></div><div class="sol" id="s46">Wzorcowa odpowiedź: <b>I går bakte jeg brød</b></div>
+</section>
+<section class="task" data-id="47">
+<h2>47. Przetłumacz</h2>
+<p class="given">Gdzie jest łyżka?</p>
+<div class="rw"><span></span><input type="text" id="t47" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(47,[&quot;Hvor er skjeen&quot;],&quot;Dobrze: Hvor er skjeen?&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(47)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f47"></div><div class="sol" id="s47">Wzorcowa odpowiedź: <b>Hvor er skjeen</b></div>
+</section>
+<section class="task" data-id="48">
+<h2>48. Przetłumacz</h2>
+<p class="given">Woda się gotuje.</p>
+<div class="rw"><span></span><input type="text" id="t48" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(48,[&quot;Vannet koker&quot;],&quot;Dobrze: Vannet koker.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(48)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f48"></div><div class="sol" id="s48">Wzorcowa odpowiedź: <b>Vannet koker</b></div>
+</section>
+<h2 class="part">Część F: Tekst</h2>
+<div class="text"><h2>Søndagsboller</h2><p>Ingrid baker boller nesten hver søndag. Hun bruker hvetemel, melk, smør, sukker, gjær og litt kardemomme. Først smelter hun smøret i en kjele og heller i melka. Så blander hun gjær, sukker og mel i en stor bolle.</p><p>Hun elter deigen i ti minutter og lar den heve seg under et kjøkkenhåndkle i en time. Etterpå former hun tjue boller og legger dem på et brett med bakepapir. Bollene steker hun i ovnen på 225 grader i ti minutter.</p><p>Når bollene er ferdige, lukter det godt i hele huset. Barna til naboen kommer ofte på besøk og spør: «Har du bakt i dag?»</p></div>
+<section class="task" data-id="49">
+<h2>49. Wybierz odpowiedź</h2>
+<p class="hint">Hva smelter Ingrid i kjelen?</p>
+<div class="opts" data-q="49" data-correct="Smøret." data-ok="Dobrze.">
+<button class="opt">Smøret.</button>
+<button class="opt">Gjæren.</button>
+<button class="opt">Sukkeret.</button>
+</div><div class="fb" id="f49"></div>
+</section>
+<section class="task" data-id="50">
+<h2>50. Wybierz odpowiedź</h2>
+<p class="hint">Hvor lenge hever deigen seg?</p>
+<div class="opts" data-q="50" data-correct="En time." data-ok="Dobrze.">
+<button class="opt">Ti minutter.</button>
+<button class="opt">En time.</button>
+<button class="opt">Tjue minutter.</button>
+</div><div class="fb" id="f50"></div>
+</section>
+<section class="task" data-id="51">
+<h2>51. Wybierz odpowiedź</h2>
+<p class="hint">Hva legger hun bollene på?</p>
+<div class="opts" data-q="51" data-correct="Et brett med bakepapir." data-ok="Dobrze.">
+<button class="opt">En tallerken.</button>
+<button class="opt">Et brett med bakepapir.</button>
+<button class="opt">Et skjærebrett.</button>
+</div><div class="fb" id="f51"></div>
+</section>
+<section class="task" data-id="52">
+<h2>52. Uzupełnij według tekstu</h2>
+<div class="inline sent">Bollene steker hun på <input type="text" id="t52" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> grader.</div>
+<div class="row"><button class="btn" onclick="checkText(52,[&quot;225&quot;, &quot;to hundre og tjuefem&quot;],&quot;Dobrze: 225.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(52)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f52"></div><div class="sol" id="s52">Wzorcowa odpowiedź: <b>225</b></div>
+</section>
+<section class="task" data-id="53">
+<h2>53. Znajdź w tekście słowo</h2>
+<p class="hint">(przyprawa do bułeczek)</p>
+<div class="inline sent">Hun bruker litt <input type="text" id="t53" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> .</div>
+<div class="row"><button class="btn" onclick="checkText(53,[&quot;kardemomme&quot;],&quot;Dobrze: kardemomme (kardamon).&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(53)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f53"></div><div class="sol" id="s53">Wzorcowa odpowiedź: <b>kardemomme</b></div>
+</section>
+<section class="task" data-id="54">
+<h2>54. Znajdź w tekście słowo</h2>
+<p class="hint">(ręcznik kuchenny)</p>
+<div class="inline sent">Deigen hever seg under et <input type="text" id="t54" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> .</div>
+<div class="row"><button class="btn" onclick="checkText(54,[&quot;kjøkkenhåndkle&quot;],&quot;Dobrze: kjøkkenhåndkle.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(54)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f54"></div><div class="sol" id="s54">Wzorcowa odpowiedź: <b>kjøkkenhåndkle</b></div>
+</section>
+  <div class="done" id="done"><h2>Wszystko zrobione: 54 / 54</h2><p>Pokaż ten wynik lektorce na następnej lekcji.</p></div>
+</main>
+<script>
+const TOTAL=54;const solved=new Set();
+function mark(n,ok,msg){
+  const f=document.getElementById('f'+n);
+  f.className='fb '+(ok?'ok':'bad');f.textContent=msg;
+  if(ok)solved.add(n);
+  document.getElementById('score').textContent=solved.size;
+  document.getElementById('done').style.display=solved.size===TOTAL?'block':'none';
+}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:"«»„”'’]/g,' ').replace(/\s+/g,' ').trim()}
+function checkText(n,answers,okMsg){
+  const v=norm(document.getElementById('t'+n).value);
+  if(!v){mark(n,false,'Wpisz odpowiedź.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź formę i szyk, spróbuj ponownie albo kliknij „Pokaż odpowiedź”.');
+}
+function showSol(n){document.getElementById('s'+n).style.display='block'}
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const n=+g.dataset.q, ok=b.textContent===g.dataset.correct;
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));
+    b.classList.add(ok?'ok':'bad');
+    if(ok)g.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    mark(n,ok,ok?g.dataset.ok:'Jeszcze nie. Spróbuj inną opcję.');
+  }));
+});
+function checkMatch(n,key){
+  let good=0;const all=Object.keys(key).length;
+  for(const id in key){const s=document.getElementById(id);const ok=s.value===key[id];if(ok)good++;
+    s.style.borderColor=s.value?(ok?'var(--ok)':'var(--bad)'):'var(--border)';}
+  mark(n,good===all,good===all?'Dobrze. Wszystkie pary pasują.':'Poprawnie: '+good+' z '+all+'. Popraw zaznaczone na czerwono.');
+}
+function pick(n,b){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);(b.parentNode===l?p:l).appendChild(b)}
+function clearOrder(n){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);[...l.children].forEach(b=>p.appendChild(b))}
+function checkOrder(n,answers,okMsg){
+  const v=norm([...document.getElementById('l'+n).children].map(b=>b.textContent).join(' '));
+  if(!v){mark(n,false,'Kliknij słowa w poprawnej kolejności.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź, gdzie stoi czasownik, i spróbuj ponownie.');
+}
+</script>
+
+</body>
+</html>

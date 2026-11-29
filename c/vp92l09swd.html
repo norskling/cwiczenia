@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Słownictwo B1 Norskling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --natt:#0D1F2D;--fjord:#1B4F72;--is:#00B4D8;--polarlys:#90E0EF;--skygge:#4A6070;
+  --border:#E2EDF2;--tint:#EAF7FB;--card:#FFFFFF;--bg1:#F7FBFD;--bg2:#EFF7FA;
+  --ok:#1E7F4F;--okbg:#E6F5EC;--bad:#B3261E;--badbg:#FCEBEA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+    --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+  }
+}
+:root[data-theme="dark"]{
+  --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+  --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);background-color:var(--bg1);
+  font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--skygge);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:100px;
+  padding:6px 14px;color:var(--natt);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--is)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:clamp(1.8rem,5vw,2.6rem);
+  line-height:1.12;letter-spacing:-.035em;margin:18px 0 10px}
+h1 span{background-image:linear-gradient(transparent 82%,var(--polarlys) 82%,var(--polarlys) 100%,transparent 100%)}
+.bar{width:88px;height:4px;border-radius:2px;background:var(--is);margin:0 0 18px}
+.intro{margin:0 0 28px}
+.progress{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:14px 22px;margin-bottom:20px;color:var(--natt);font-weight:600}
+.progress b{font-family:"Space Grotesk",sans-serif;font-size:1.3rem}
+.task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.task h2{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:1.15rem;letter-spacing:-.01em;margin:0 0 4px}
+.task .hint{font-size:.9rem;margin:0 0 14px}
+.sent{color:var(--natt);font-size:1.1rem;margin:0 0 12px}
+input[type=text],select{font:inherit;font-size:1rem;color:var(--natt);background:var(--card);border:1.5px solid var(--border);
+  border-radius:8px;padding:8px 12px;min-width:120px}
+input[type=text]:focus,select:focus{outline:2px solid var(--is);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);
+  border-radius:8px;padding:10px 18px;min-height:44px}
+.opt:hover{border-color:var(--is)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.match .w{color:var(--natt);font-weight:600}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--fjord);color:#fff;border:0;border-radius:8px;padding:11px 24px;
+  margin-top:14px;min-height:44px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,79,114,.22)}
+:root[data-theme="dark"] .btn{color:#0B1822}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0B1822}}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);
+  border-radius:16px;padding:24px;color:var(--natt)}
+.done h2{font-family:"Space Grotesk",sans-serif;margin:0 0 6px}
+@media (max-width:600px){.wrap{padding-top:28px}.match{grid-template-columns:1fr}.btn{width:100%}}
+
+.sent b{color:var(--natt);text-decoration:underline;text-decoration-color:var(--is);text-decoration-thickness:2px}
+.given{color:var(--natt);font-size:1.05rem;margin:0 0 8px;padding:10px 14px;background:var(--tint);border-radius:8px}
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--natt);font-size:1.05rem}
+.rw input[type=text]{flex:1 1 260px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{margin-top:14px}
+.ghost{font:inherit;font-size:.95rem;cursor:pointer;background:none;border:1.5px solid var(--border);color:var(--fjord);
+  border-radius:8px;padding:10px 16px;margin-top:14px;min-height:44px}
+.sol{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--natt);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.meta span{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:.85rem;color:var(--natt)}
+.text{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);border-radius:16px;padding:22px;margin-bottom:20px;color:var(--natt)}
+.text h2{font-family:"Space Grotesk",sans-serif;margin:0 0 8px;font-size:1.2rem}
+.text p{margin:0 0 10px}
+.part{font-family:"Space Grotesk",sans-serif;color:var(--natt);font-size:1.4rem;letter-spacing:-.02em;margin:40px 0 6px;padding-top:12px;border-top:2px solid var(--border)}
+.partintro{margin:0 0 16px}
+.progress{position:sticky;top:8px;z-index:5}
+.ord .line{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1.5px dashed var(--border);border-radius:8px;margin-bottom:10px}
+.ord .tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;min-height:44px}
+.tile:hover{border-color:var(--is)}
+.ord .line .tile{background:var(--card);border-color:var(--is)}
+</style>
+
+<style>.why{margin-top:12px}.why summary{cursor:pointer;color:var(--fjord);font-weight:600;font-size:.92rem;min-height:32px}.why p{background:var(--tint);border-radius:8px;padding:10px 14px;margin:6px 0 0;color:var(--natt)}</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="pill">Norskling · B1 · Lekcja 2</span>
+  <h1>Hjemme: <span>stell, vask og reparasjoner</span></h1>
+  <div class="bar"></div>
+  <p class="intro">Pranie i sprzątanie, awarie w domu i fachowcy, narzędzia i remont, ogród i kuchnia, tłumaczenia, tekst o dbaniu o dom.</p>
+  <div class="meta"><span>Słownictwo</span><span>ok. 60 min</span><span>52 zadań</span></div>
+  <div class="progress"><span>Twój wynik</span><b><span id="score">0</span> / 52</b></div>
+<h2 class="part">Część A: Pranie i sprzątanie</h2>
+<section class="task" data-id="1">
+<h2>1. Połącz w pary</h2>
+<p class="hint">Pranie i prasowanie</p>
+<div class="match">
+<span class="w">å vaske klær</span><select id="m1_0"><option value="">wybierz…</option><option>prasować</option><option>prać</option><option>rozwiesić pranie</option><option>składać ubrania</option><option>suszarka na pranie</option><option>zdjąć pranie</option></select>
+<span class="w">å henge opp klesvasken</span><select id="m1_1"><option value="">wybierz…</option><option>prasować</option><option>prać</option><option>rozwiesić pranie</option><option>składać ubrania</option><option>suszarka na pranie</option><option>zdjąć pranie</option></select>
+<span class="w">å ta inn klesvasken</span><select id="m1_2"><option value="">wybierz…</option><option>prasować</option><option>prać</option><option>rozwiesić pranie</option><option>składać ubrania</option><option>suszarka na pranie</option><option>zdjąć pranie</option></select>
+<span class="w">å stryke</span><select id="m1_3"><option value="">wybierz…</option><option>prasować</option><option>prać</option><option>rozwiesić pranie</option><option>składać ubrania</option><option>suszarka na pranie</option><option>zdjąć pranie</option></select>
+<span class="w">å brette klær</span><select id="m1_4"><option value="">wybierz…</option><option>prasować</option><option>prać</option><option>rozwiesić pranie</option><option>składać ubrania</option><option>suszarka na pranie</option><option>zdjąć pranie</option></select>
+<span class="w">et tørkestativ</span><select id="m1_5"><option value="">wybierz…</option><option>prasować</option><option>prać</option><option>rozwiesić pranie</option><option>składać ubrania</option><option>suszarka na pranie</option><option>zdjąć pranie</option></select>
+</div>
+<button class="btn" onclick="checkMatch(1,{&quot;m1_0&quot;: &quot;prać&quot;, &quot;m1_1&quot;: &quot;rozwiesić pranie&quot;, &quot;m1_2&quot;: &quot;zdjąć pranie&quot;, &quot;m1_3&quot;: &quot;prasować&quot;, &quot;m1_4&quot;: &quot;składać ubrania&quot;, &quot;m1_5&quot;: &quot;suszarka na pranie&quot;})">Sprawdź</button><div class="fb" id="f1"></div>
+</section>
+<section class="task" data-id="2">
+<h2>2. Połącz w pary</h2>
+<p class="hint">Sprzątanie</p>
+<div class="match">
+<span class="w">å støvsuge</span><select id="m2_0"><option value="">wybierz…</option><option>myć okna</option><option>myć podłogę</option><option>odkurzać</option><option>pościelić łóżko</option><option>zmienić pościel</option><option>ścierać kurze</option></select>
+<span class="w">å tørke støv</span><select id="m2_1"><option value="">wybierz…</option><option>myć okna</option><option>myć podłogę</option><option>odkurzać</option><option>pościelić łóżko</option><option>zmienić pościel</option><option>ścierać kurze</option></select>
+<span class="w">å vaske gulvet</span><select id="m2_2"><option value="">wybierz…</option><option>myć okna</option><option>myć podłogę</option><option>odkurzać</option><option>pościelić łóżko</option><option>zmienić pościel</option><option>ścierać kurze</option></select>
+<span class="w">å pusse vinduer</span><select id="m2_3"><option value="">wybierz…</option><option>myć okna</option><option>myć podłogę</option><option>odkurzać</option><option>pościelić łóżko</option><option>zmienić pościel</option><option>ścierać kurze</option></select>
+<span class="w">å skifte sengetøy</span><select id="m2_4"><option value="">wybierz…</option><option>myć okna</option><option>myć podłogę</option><option>odkurzać</option><option>pościelić łóżko</option><option>zmienić pościel</option><option>ścierać kurze</option></select>
+<span class="w">å re opp senga</span><select id="m2_5"><option value="">wybierz…</option><option>myć okna</option><option>myć podłogę</option><option>odkurzać</option><option>pościelić łóżko</option><option>zmienić pościel</option><option>ścierać kurze</option></select>
+</div>
+<button class="btn" onclick="checkMatch(2,{&quot;m2_0&quot;: &quot;odkurzać&quot;, &quot;m2_1&quot;: &quot;ścierać kurze&quot;, &quot;m2_2&quot;: &quot;myć podłogę&quot;, &quot;m2_3&quot;: &quot;myć okna&quot;, &quot;m2_4&quot;: &quot;zmienić pościel&quot;, &quot;m2_5&quot;: &quot;pościelić łóżko&quot;})">Sprawdź</button><div class="fb" id="f2"></div>
+</section>
+<section class="task" data-id="3">
+<h2>3. Uzupełnij</h2>
+<p class="hint">(prasować)</p>
+<div class="inline sent">Jeg hater å <input type="text" id="t3" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> skjorter.</div>
+<div class="row"><button class="btn" onclick="checkText(3,[&quot;stryke&quot;],&quot;Dobrze: stryke.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(3)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f3"></div><div class="sol" id="s3">Wzorcowa odpowiedź: <b>stryke</b></div>
+</section>
+<section class="task" data-id="4">
+<h2>4. Uzupełnij</h2>
+<p class="hint">(płyn do płukania tkanin)</p>
+<div class="inline sent">Jeg bruker alltid <input type="text" id="t4" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> , da blir håndklærne myke.</div>
+<div class="row"><button class="btn" onclick="checkText(4,[&quot;tøymykner&quot;],&quot;Dobrze: tøymykner.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(4)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f4"></div><div class="sol" id="s4">Wzorcowa odpowiedź: <b>tøymykner</b></div>
+</section>
+<section class="task" data-id="5">
+<h2>5. Uzupełnij</h2>
+<p class="hint">(proszek do prania)</p>
+<div class="inline sent">Vi er tomme for <input type="text" id="t5" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> . Kan du kjøpe en pakke?</div>
+<div class="row"><button class="btn" onclick="checkText(5,[&quot;vaskepulver&quot;],&quot;Dobrze: vaskepulver.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(5)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f5"></div><div class="sol" id="s5">Wzorcowa odpowiedź: <b>vaskepulver</b></div>
+</section>
+<section class="task" data-id="6">
+<h2>6. Uzupełnij</h2>
+<p class="hint">(zmywarka)</p>
+<div class="inline sent">Kan du tømme <input type="text" id="t6" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> ?</div>
+<div class="row"><button class="btn" onclick="checkText(6,[&quot;oppvaskmaskinen&quot;],&quot;Dobrze: oppvaskmaskinen.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(6)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f6"></div><div class="sol" id="s6">Wzorcowa odpowiedź: <b>oppvaskmaskinen</b></div>
+</section>
+<section class="task" data-id="7">
+<h2>7. Uzupełnij</h2>
+<p class="hint">(wyrzucić śmieci)</p>
+<div class="inline sent">Det er din tur å <input type="text" id="t7" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> søpla.</div>
+<div class="row"><button class="btn" onclick="checkText(7,[&quot;kaste&quot;, &quot;bære ut&quot;, &quot;ta ut&quot;],&quot;Dobrze: kaste søpla.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(7)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f7"></div><div class="sol" id="s7">Wzorcowa odpowiedź: <b>kaste</b></div>
+</section>
+<section class="task" data-id="8">
+<h2>8. Uzupełnij</h2>
+<p class="hint">(poszewka, poszwa: komplet pościeli)</p>
+<div class="inline sent">Jeg kjøpte nytt <input type="text" id="t8" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> til dobbeltsenga.</div>
+<div class="row"><button class="btn" onclick="checkText(8,[&quot;sengetøy&quot;],&quot;Dobrze: sengetøy.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(8)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f8"></div><div class="sol" id="s8">Wzorcowa odpowiedź: <b>sengetøy</b></div>
+</section>
+<section class="task" data-id="9">
+<h2>9. Wybierz pasujące słowo</h2>
+<p class="hint">Klærne er våte. Jeg må ___ dem.</p>
+<div class="opts" data-q="9" data-correct="henge opp" data-ok="Dobrze.">
+<button class="opt">stryke</button>
+<button class="opt">henge opp</button>
+<button class="opt">brette</button>
+</div><div class="fb" id="f9"></div>
+</section>
+<section class="task" data-id="10">
+<h2>10. Wybierz pasujące słowo</h2>
+<p class="hint">Det er mye støv på hyllene. Jeg må ___ .</p>
+<div class="opts" data-q="10" data-correct="tørke støv" data-ok="Dobrze.">
+<button class="opt">henge opp klesvasken</button>
+<button class="opt">re opp senga</button>
+<button class="opt">tørke støv</button>
+</div><div class="fb" id="f10"></div>
+</section>
+<h2 class="part">Część B: Awarie i fachowcy</h2>
+<section class="task" data-id="11">
+<h2>11. Połącz w pary</h2>
+<p class="hint">Awarie w domu</p>
+<div class="match">
+<span class="w">kranen drypper</span><select id="m11_0"><option value="">wybierz…</option><option>kapie z kranu</option><option>nie ma prądu</option><option>przecieka</option><option>przepaliła się żarówka</option><option>toaleta jest zatkana</option><option>wywaliło bezpiecznik</option></select>
+<span class="w">toalettet er tett</span><select id="m11_1"><option value="">wybierz…</option><option>kapie z kranu</option><option>nie ma prądu</option><option>przecieka</option><option>przepaliła się żarówka</option><option>toaleta jest zatkana</option><option>wywaliło bezpiecznik</option></select>
+<span class="w">strømmen er gått</span><select id="m11_2"><option value="">wybierz…</option><option>kapie z kranu</option><option>nie ma prądu</option><option>przecieka</option><option>przepaliła się żarówka</option><option>toaleta jest zatkana</option><option>wywaliło bezpiecznik</option></select>
+<span class="w">sikringen har gått</span><select id="m11_3"><option value="">wybierz…</option><option>kapie z kranu</option><option>nie ma prądu</option><option>przecieka</option><option>przepaliła się żarówka</option><option>toaleta jest zatkana</option><option>wywaliło bezpiecznik</option></select>
+<span class="w">lyspæra er gått</span><select id="m11_4"><option value="">wybierz…</option><option>kapie z kranu</option><option>nie ma prądu</option><option>przecieka</option><option>przepaliła się żarówka</option><option>toaleta jest zatkana</option><option>wywaliło bezpiecznik</option></select>
+<span class="w">det lekker</span><select id="m11_5"><option value="">wybierz…</option><option>kapie z kranu</option><option>nie ma prądu</option><option>przecieka</option><option>przepaliła się żarówka</option><option>toaleta jest zatkana</option><option>wywaliło bezpiecznik</option></select>
+</div>
+<button class="btn" onclick="checkMatch(11,{&quot;m11_0&quot;: &quot;kapie z kranu&quot;, &quot;m11_1&quot;: &quot;toaleta jest zatkana&quot;, &quot;m11_2&quot;: &quot;nie ma prądu&quot;, &quot;m11_3&quot;: &quot;wywaliło bezpiecznik&quot;, &quot;m11_4&quot;: &quot;przepaliła się żarówka&quot;, &quot;m11_5&quot;: &quot;przecieka&quot;})">Sprawdź</button><div class="fb" id="f11"></div>
+</section>
+<section class="task" data-id="12">
+<h2>12. Połącz w pary</h2>
+<p class="hint">Kto pomoże?</p>
+<div class="match">
+<span class="w">en rørlegger</span><select id="m12_0"><option value="">wybierz…</option><option>dozorca, złota rączka</option><option>elektryk</option><option>fachowiec</option><option>hydraulik</option><option>malarz</option><option>stolarz</option></select>
+<span class="w">en elektriker</span><select id="m12_1"><option value="">wybierz…</option><option>dozorca, złota rączka</option><option>elektryk</option><option>fachowiec</option><option>hydraulik</option><option>malarz</option><option>stolarz</option></select>
+<span class="w">en snekker</span><select id="m12_2"><option value="">wybierz…</option><option>dozorca, złota rączka</option><option>elektryk</option><option>fachowiec</option><option>hydraulik</option><option>malarz</option><option>stolarz</option></select>
+<span class="w">en maler</span><select id="m12_3"><option value="">wybierz…</option><option>dozorca, złota rączka</option><option>elektryk</option><option>fachowiec</option><option>hydraulik</option><option>malarz</option><option>stolarz</option></select>
+<span class="w">en vaktmester</span><select id="m12_4"><option value="">wybierz…</option><option>dozorca, złota rączka</option><option>elektryk</option><option>fachowiec</option><option>hydraulik</option><option>malarz</option><option>stolarz</option></select>
+<span class="w">en håndverker</span><select id="m12_5"><option value="">wybierz…</option><option>dozorca, złota rączka</option><option>elektryk</option><option>fachowiec</option><option>hydraulik</option><option>malarz</option><option>stolarz</option></select>
+</div>
+<button class="btn" onclick="checkMatch(12,{&quot;m12_0&quot;: &quot;hydraulik&quot;, &quot;m12_1&quot;: &quot;elektryk&quot;, &quot;m12_2&quot;: &quot;stolarz&quot;, &quot;m12_3&quot;: &quot;malarz&quot;, &quot;m12_4&quot;: &quot;dozorca, złota rączka&quot;, &quot;m12_5&quot;: &quot;fachowiec&quot;})">Sprawdź</button><div class="fb" id="f12"></div>
+</section>
+<section class="task" data-id="13">
+<h2>13. Uzupełnij</h2>
+<p class="hint">(wymienić żarówkę)</p>
+<div class="inline sent">Kan du hjelpe meg å <input type="text" id="t13" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> lyspæra?</div>
+<div class="row"><button class="btn" onclick="checkText(13,[&quot;skifte&quot;, &quot;bytte&quot;],&quot;Dobrze: skifte lyspæra.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(13)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f13"></div><div class="sol" id="s13">Wzorcowa odpowiedź: <b>skifte</b></div>
+</section>
+<section class="task" data-id="14">
+<h2>14. Uzupełnij</h2>
+<p class="hint">(hydraulika)</p>
+<div class="inline sent">Vasken er tett. Vi må ringe <input type="text" id="t14" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> .</div>
+<div class="row"><button class="btn" onclick="checkText(14,[&quot;rørleggeren&quot;, &quot;en rørlegger&quot;],&quot;Dobrze: rørleggeren.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(14)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f14"></div><div class="sol" id="s14">Wzorcowa odpowiedź: <b>rørleggeren</b></div>
+</section>
+<section class="task" data-id="15">
+<h2>15. Uzupełnij</h2>
+<p class="hint">(skrzynka z bezpiecznikami)</p>
+<div class="inline sent">Hvor er <input type="text" id="t15" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> ? Strømmen er gått.</div>
+<div class="row"><button class="btn" onclick="checkText(15,[&quot;sikringsskapet&quot;],&quot;Dobrze: sikringsskapet.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(15)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f15"></div><div class="sol" id="s15">Wzorcowa odpowiedź: <b>sikringsskapet</b></div>
+</section>
+<section class="task" data-id="16">
+<h2>16. Uzupełnij</h2>
+<p class="hint">(przecieka)</p>
+<div class="inline sent">Taket <input type="text" id="t16" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> når det regner.</div>
+<div class="row"><button class="btn" onclick="checkText(16,[&quot;lekker&quot;],&quot;Dobrze: lekker.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(16)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f16"></div><div class="sol" id="s16">Wzorcowa odpowiedź: <b>lekker</b></div>
+</section>
+<section class="task" data-id="17">
+<h2>17. Uzupełnij</h2>
+<p class="hint">(naprawić)</p>
+<div class="inline sent">Kan du <input type="text" id="t17" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> døra? Den lukker seg ikke.</div>
+<div class="row"><button class="btn" onclick="checkText(17,[&quot;fikse&quot;, &quot;reparere&quot;],&quot;Dobrze: fikse.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(17)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f17"></div><div class="sol" id="s17">Wzorcowa odpowiedź: <b>fikse</b></div>
+</section>
+<section class="task" data-id="18">
+<h2>18. Uzupełnij</h2>
+<p class="hint">(uszczelka)</p>
+<div class="inline sent">Kranen drypper fordi <input type="text" id="t18" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> er gammel.</div>
+<div class="row"><button class="btn" onclick="checkText(18,[&quot;pakningen&quot;],&quot;Dobrze: pakningen.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(18)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f18"></div><div class="sol" id="s18">Wzorcowa odpowiedź: <b>pakningen</b></div>
+</section>
+<section class="task" data-id="19">
+<h2>19. Wybierz pasujące słowo</h2>
+<p class="hint">Jeg kan ikke vaske meg. Det kommer ikke ___ vann fra dusjen.</p>
+<div class="opts" data-q="19" data-correct="varmt" data-ok="Dobrze.">
+<button class="opt">tett</button>
+<button class="opt">tomt</button>
+<button class="opt">varmt</button>
+</div><div class="fb" id="f19"></div>
+</section>
+<section class="task" data-id="20">
+<h2>20. Wybierz pasujące słowo</h2>
+<p class="hint">Mobilen er tom. Jeg må ___ den.</p>
+<div class="opts" data-q="20" data-correct="lade" data-ok="Dobrze. Å lade = ładować.">
+<button class="opt">fikse</button>
+<button class="opt">male</button>
+<button class="opt">lade</button>
+</div><div class="fb" id="f20"></div>
+</section>
+<section class="task" data-id="21">
+<h2>21. Wybierz pasujące słowo</h2>
+<p class="hint">Det er mørkt i gangen. ___ er gått.</p>
+<div class="opts" data-q="21" data-correct="Lyspæra" data-ok="Dobrze.">
+<button class="opt">Kranen</button>
+<button class="opt">Lyspæra</button>
+<button class="opt">Rørleggeren</button>
+</div><div class="fb" id="f21"></div>
+</section>
+<h2 class="part">Część C: Narzędzia i remont</h2>
+<section class="task" data-id="22">
+<h2>22. Połącz w pary</h2>
+<p class="hint">Narzędzia</p>
+<div class="match">
+<span class="w">en hammer</span><select id="m22_0"><option value="">wybierz…</option><option>drabina</option><option>gwóźdź</option><option>młotek</option><option>wiertarka</option><option>śruba, wkręt</option><option>śrubokręt</option></select>
+<span class="w">en skrutrekker</span><select id="m22_1"><option value="">wybierz…</option><option>drabina</option><option>gwóźdź</option><option>młotek</option><option>wiertarka</option><option>śruba, wkręt</option><option>śrubokręt</option></select>
+<span class="w">en drill</span><select id="m22_2"><option value="">wybierz…</option><option>drabina</option><option>gwóźdź</option><option>młotek</option><option>wiertarka</option><option>śruba, wkręt</option><option>śrubokręt</option></select>
+<span class="w">en stige</span><select id="m22_3"><option value="">wybierz…</option><option>drabina</option><option>gwóźdź</option><option>młotek</option><option>wiertarka</option><option>śruba, wkręt</option><option>śrubokręt</option></select>
+<span class="w">en spiker</span><select id="m22_4"><option value="">wybierz…</option><option>drabina</option><option>gwóźdź</option><option>młotek</option><option>wiertarka</option><option>śruba, wkręt</option><option>śrubokręt</option></select>
+<span class="w">en skrue</span><select id="m22_5"><option value="">wybierz…</option><option>drabina</option><option>gwóźdź</option><option>młotek</option><option>wiertarka</option><option>śruba, wkręt</option><option>śrubokręt</option></select>
+</div>
+<button class="btn" onclick="checkMatch(22,{&quot;m22_0&quot;: &quot;młotek&quot;, &quot;m22_1&quot;: &quot;śrubokręt&quot;, &quot;m22_2&quot;: &quot;wiertarka&quot;, &quot;m22_3&quot;: &quot;drabina&quot;, &quot;m22_4&quot;: &quot;gwóźdź&quot;, &quot;m22_5&quot;: &quot;śruba, wkręt&quot;})">Sprawdź</button><div class="fb" id="f22"></div>
+</section>
+<section class="task" data-id="23">
+<h2>23. Połącz w pary</h2>
+<p class="hint">Malowanie i remont</p>
+<div class="match">
+<span class="w">å male</span><select id="m23_0"><option value="">wybierz…</option><option>farba</option><option>malować</option><option>pędzel</option><option>remontować</option><option>tapeta</option><option>wałek</option></select>
+<span class="w">å pusse opp</span><select id="m23_1"><option value="">wybierz…</option><option>farba</option><option>malować</option><option>pędzel</option><option>remontować</option><option>tapeta</option><option>wałek</option></select>
+<span class="w">en pensel</span><select id="m23_2"><option value="">wybierz…</option><option>farba</option><option>malować</option><option>pędzel</option><option>remontować</option><option>tapeta</option><option>wałek</option></select>
+<span class="w">en malerrull</span><select id="m23_3"><option value="">wybierz…</option><option>farba</option><option>malować</option><option>pędzel</option><option>remontować</option><option>tapeta</option><option>wałek</option></select>
+<span class="w">maling</span><select id="m23_4"><option value="">wybierz…</option><option>farba</option><option>malować</option><option>pędzel</option><option>remontować</option><option>tapeta</option><option>wałek</option></select>
+<span class="w">tapet</span><select id="m23_5"><option value="">wybierz…</option><option>farba</option><option>malować</option><option>pędzel</option><option>remontować</option><option>tapeta</option><option>wałek</option></select>
+</div>
+<button class="btn" onclick="checkMatch(23,{&quot;m23_0&quot;: &quot;malować&quot;, &quot;m23_1&quot;: &quot;remontować&quot;, &quot;m23_2&quot;: &quot;pędzel&quot;, &quot;m23_3&quot;: &quot;wałek&quot;, &quot;m23_4&quot;: &quot;farba&quot;, &quot;m23_5&quot;: &quot;tapeta&quot;})">Sprawdź</button><div class="fb" id="f23"></div>
+</section>
+<section class="task" data-id="24">
+<h2>24. Uzupełnij</h2>
+<p class="hint">(wiertarka)</p>
+<div class="inline sent">Jeg trenger en <input type="text" id="t24" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> for å henge opp hylla.</div>
+<div class="row"><button class="btn" onclick="checkText(24,[&quot;drill&quot;],&quot;Dobrze: drill.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(24)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f24"></div><div class="sol" id="s24">Wzorcowa odpowiedź: <b>drill</b></div>
+</section>
+<section class="task" data-id="25">
+<h2>25. Uzupełnij</h2>
+<p class="hint">(drabina)</p>
+<div class="inline sent">Lyspæra sitter høyt. Har du en <input type="text" id="t25" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> ?</div>
+<div class="row"><button class="btn" onclick="checkText(25,[&quot;stige&quot;],&quot;Dobrze: stige.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(25)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f25"></div><div class="sol" id="s25">Wzorcowa odpowiedź: <b>stige</b></div>
+</section>
+<section class="task" data-id="26">
+<h2>26. Uzupełnij</h2>
+<p class="hint">(wbić gwóźdź)</p>
+<div class="inline sent">Jeg skal <input type="text" id="t26" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> inn en spiker og henge opp bildet.</div>
+<div class="row"><button class="btn" onclick="checkText(26,[&quot;slå&quot;],&quot;Dobrze: slå inn en spiker.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(26)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f26"></div><div class="sol" id="s26">Wzorcowa odpowiedź: <b>slå</b></div>
+</section>
+<section class="task" data-id="27">
+<h2>27. Uzupełnij</h2>
+<p class="hint">(remontujemy)</p>
+<div class="inline sent">Vi <input type="text" id="t27" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> badet i år.</div>
+<div class="row"><button class="btn" onclick="checkText(27,[&quot;pusser opp&quot;],&quot;Dobrze: pusser opp.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(27)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f27"></div><div class="sol" id="s27">Wzorcowa odpowiedź: <b>pusser opp</b></div>
+</section>
+<section class="task" data-id="28">
+<h2>28. Uzupełnij</h2>
+<p class="hint">(dwie warstwy farby)</p>
+<div class="inline sent">Veggen trenger to strøk <input type="text" id="t28" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> .</div>
+<div class="row"><button class="btn" onclick="checkText(28,[&quot;maling&quot;],&quot;Dobrze: maling.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(28)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f28"></div><div class="sol" id="s28">Wzorcowa odpowiedź: <b>maling</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Et strøk = jedna warstwa (farby).</p></details>
+</section>
+<section class="task" data-id="29">
+<h2>29. Uzupełnij</h2>
+<p class="hint">(skrzynka z narzędziami)</p>
+<div class="inline sent">Skrutrekkeren ligger i <input type="text" id="t29" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> .</div>
+<div class="row"><button class="btn" onclick="checkText(29,[&quot;verktøykassa&quot;, &quot;verktøykassen&quot;],&quot;Dobrze: verktøykassa.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(29)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f29"></div><div class="sol" id="s29">Wzorcowa odpowiedź: <b>verktøykassa</b></div>
+</section>
+<section class="task" data-id="30">
+<h2>30. Wybierz pasujące słowo</h2>
+<p class="hint">Hylla henger skjevt. Jeg må ___ skruene.</p>
+<div class="opts" data-q="30" data-correct="stramme" data-ok="Dobrze. Å stramme = dokręcić.">
+<button class="opt">stramme</button>
+<button class="opt">male</button>
+<button class="opt">lade</button>
+</div><div class="fb" id="f30"></div>
+</section>
+<section class="task" data-id="31">
+<h2>31. Wybierz pasujące słowo</h2>
+<p class="hint">Veggene er skitne. Vi skal ___ dem hvite.</p>
+<div class="opts" data-q="31" data-correct="male" data-ok="Dobrze.">
+<button class="opt">pusse</button>
+<button class="opt">stryke</button>
+<button class="opt">male</button>
+</div><div class="fb" id="f31"></div>
+</section>
+<h2 class="part">Część D: Ogród i kuchnia</h2>
+<section class="task" data-id="32">
+<h2>32. Połącz w pary</h2>
+<p class="hint">W ogrodzie</p>
+<div class="match">
+<span class="w">å klippe plenen</span><select id="m32_0"><option value="">wybierz…</option><option>grabić liście</option><option>kosić trawnik</option><option>odśnieżać</option><option>pielić</option><option>podlewać kwiaty</option><option>sadzić</option></select>
+<span class="w">å rake løv</span><select id="m32_1"><option value="">wybierz…</option><option>grabić liście</option><option>kosić trawnik</option><option>odśnieżać</option><option>pielić</option><option>podlewać kwiaty</option><option>sadzić</option></select>
+<span class="w">å luke</span><select id="m32_2"><option value="">wybierz…</option><option>grabić liście</option><option>kosić trawnik</option><option>odśnieżać</option><option>pielić</option><option>podlewać kwiaty</option><option>sadzić</option></select>
+<span class="w">å vanne blomstene</span><select id="m32_3"><option value="">wybierz…</option><option>grabić liście</option><option>kosić trawnik</option><option>odśnieżać</option><option>pielić</option><option>podlewać kwiaty</option><option>sadzić</option></select>
+<span class="w">å måke snø</span><select id="m32_4"><option value="">wybierz…</option><option>grabić liście</option><option>kosić trawnik</option><option>odśnieżać</option><option>pielić</option><option>podlewać kwiaty</option><option>sadzić</option></select>
+<span class="w">å plante</span><select id="m32_5"><option value="">wybierz…</option><option>grabić liście</option><option>kosić trawnik</option><option>odśnieżać</option><option>pielić</option><option>podlewać kwiaty</option><option>sadzić</option></select>
+</div>
+<button class="btn" onclick="checkMatch(32,{&quot;m32_0&quot;: &quot;kosić trawnik&quot;, &quot;m32_1&quot;: &quot;grabić liście&quot;, &quot;m32_2&quot;: &quot;pielić&quot;, &quot;m32_3&quot;: &quot;podlewać kwiaty&quot;, &quot;m32_4&quot;: &quot;odśnieżać&quot;, &quot;m32_5&quot;: &quot;sadzić&quot;})">Sprawdź</button><div class="fb" id="f32"></div>
+</section>
+<section class="task" data-id="33">
+<h2>33. Połącz w pary</h2>
+<p class="hint">W kuchni</p>
+<div class="match">
+<span class="w">å lage middag</span><select id="m33_0"><option value="">wybierz…</option><option>gotować obiad</option><option>nakryć do stołu</option><option>odgrzać</option><option>pozmywać</option><option>robić zakupy</option><option>sprzątnąć ze stołu</option></select>
+<span class="w">å dekke på bordet</span><select id="m33_1"><option value="">wybierz…</option><option>gotować obiad</option><option>nakryć do stołu</option><option>odgrzać</option><option>pozmywać</option><option>robić zakupy</option><option>sprzątnąć ze stołu</option></select>
+<span class="w">å rydde av bordet</span><select id="m33_2"><option value="">wybierz…</option><option>gotować obiad</option><option>nakryć do stołu</option><option>odgrzać</option><option>pozmywać</option><option>robić zakupy</option><option>sprzątnąć ze stołu</option></select>
+<span class="w">å ta oppvasken</span><select id="m33_3"><option value="">wybierz…</option><option>gotować obiad</option><option>nakryć do stołu</option><option>odgrzać</option><option>pozmywać</option><option>robić zakupy</option><option>sprzątnąć ze stołu</option></select>
+<span class="w">å handle</span><select id="m33_4"><option value="">wybierz…</option><option>gotować obiad</option><option>nakryć do stołu</option><option>odgrzać</option><option>pozmywać</option><option>robić zakupy</option><option>sprzątnąć ze stołu</option></select>
+<span class="w">å varme opp</span><select id="m33_5"><option value="">wybierz…</option><option>gotować obiad</option><option>nakryć do stołu</option><option>odgrzać</option><option>pozmywać</option><option>robić zakupy</option><option>sprzątnąć ze stołu</option></select>
+</div>
+<button class="btn" onclick="checkMatch(33,{&quot;m33_0&quot;: &quot;gotować obiad&quot;, &quot;m33_1&quot;: &quot;nakryć do stołu&quot;, &quot;m33_2&quot;: &quot;sprzątnąć ze stołu&quot;, &quot;m33_3&quot;: &quot;pozmywać&quot;, &quot;m33_4&quot;: &quot;robić zakupy&quot;, &quot;m33_5&quot;: &quot;odgrzać&quot;})">Sprawdź</button><div class="fb" id="f33"></div>
+</section>
+<section class="task" data-id="34">
+<h2>34. Uzupełnij</h2>
+<p class="hint">(kosiarka)</p>
+<div class="inline sent"><input type="text" id="t34" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> er gammel og vil ikke starte.</div>
+<div class="row"><button class="btn" onclick="checkText(34,[&quot;Gressklipperen&quot;],&quot;Dobrze: Gressklipperen.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(34)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f34"></div><div class="sol" id="s34">Wzorcowa odpowiedź: <b>Gressklipperen</b></div>
+</section>
+<section class="task" data-id="35">
+<h2>35. Uzupełnij</h2>
+<p class="hint">(odśnieżać)</p>
+<div class="inline sent">Om vinteren må vi <input type="text" id="t35" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> snø hver morgen.</div>
+<div class="row"><button class="btn" onclick="checkText(35,[&quot;måke&quot;],&quot;Dobrze: måke.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(35)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f35"></div><div class="sol" id="s35">Wzorcowa odpowiedź: <b>måke</b></div>
+</section>
+<section class="task" data-id="36">
+<h2>36. Uzupełnij</h2>
+<p class="hint">(grabie)</p>
+<div class="inline sent">Hvor er <input type="text" id="t36" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> ? Jeg skal rake løv.</div>
+<div class="row"><button class="btn" onclick="checkText(36,[&quot;riva&quot;, &quot;riven&quot;],&quot;Dobrze: riva.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(36)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f36"></div><div class="sol" id="s36">Wzorcowa odpowiedź: <b>riva</b></div>
+</section>
+<section class="task" data-id="37">
+<h2>37. Uzupełnij</h2>
+<p class="hint">(pozmywać)</p>
+<div class="inline sent">Jeg lagde mat, så du kan <input type="text" id="t37" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> oppvasken.</div>
+<div class="row"><button class="btn" onclick="checkText(37,[&quot;ta&quot;],&quot;Dobrze: ta oppvasken.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(37)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f37"></div><div class="sol" id="s37">Wzorcowa odpowiedź: <b>ta</b></div>
+</section>
+<section class="task" data-id="38">
+<h2>38. Uzupełnij</h2>
+<p class="hint">(nakryć do stołu)</p>
+<div class="inline sent">Kan du <input type="text" id="t38" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> på bordet? Gjestene kommer snart.</div>
+<div class="row"><button class="btn" onclick="checkText(38,[&quot;dekke&quot;],&quot;Dobrze: dekke på bordet.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(38)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f38"></div><div class="sol" id="s38">Wzorcowa odpowiedź: <b>dekke</b></div>
+</section>
+<section class="task" data-id="39">
+<h2>39. Wybierz pasujące słowo</h2>
+<p class="hint">Blomstene er tørre. Jeg må ___ dem.</p>
+<div class="opts" data-q="39" data-correct="vanne" data-ok="Dobrze.">
+<button class="opt">luke</button>
+<button class="opt">rake</button>
+<button class="opt">vanne</button>
+</div><div class="fb" id="f39"></div>
+</section>
+<h2 class="part">Część E: Przetłumacz</h2>
+<section class="task" data-id="40">
+<h2>40. Przetłumacz</h2>
+<p class="given">Kapie z kranu w łazience.</p>
+<div class="rw"><span></span><input type="text" id="t40" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(40,[&quot;Kranen på badet drypper&quot;, &quot;Det drypper fra kranen på badet&quot;],&quot;Dobrze: Kranen på badet drypper.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(40)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f40"></div><div class="sol" id="s40">Wzorcowa odpowiedź: <b>Kranen på badet drypper</b></div>
+</section>
+<section class="task" data-id="41">
+<h2>41. Przetłumacz</h2>
+<p class="given">Toaleta jest zatkana.</p>
+<div class="rw"><span></span><input type="text" id="t41" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(41,[&quot;Toalettet er tett&quot;, &quot;Doen er tett&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(41)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f41"></div><div class="sol" id="s41">Wzorcowa odpowiedź: <b>Toalettet er tett</b></div>
+</section>
+<section class="task" data-id="42">
+<h2>42. Przetłumacz</h2>
+<p class="given">Nie ma prądu w całym domu.</p>
+<div class="rw"><span></span><input type="text" id="t42" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(42,[&quot;Strømmen er gått i hele huset&quot;, &quot;Det er ikke strøm i hele huset&quot;, &quot;Strømmen har gått i hele huset&quot;],&quot;Dobrze: Strømmen er gått i hele huset.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(42)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f42"></div><div class="sol" id="s42">Wzorcowa odpowiedź: <b>Strømmen er gått i hele huset</b></div>
+</section>
+<section class="task" data-id="43">
+<h2>43. Przetłumacz</h2>
+<p class="given">Musimy pomalować ściany w sypialni.</p>
+<div class="rw"><span></span><input type="text" id="t43" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(43,[&quot;Vi må male veggene på soverommet&quot;, &quot;Vi må male veggene i soverommet&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(43)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f43"></div><div class="sol" id="s43">Wzorcowa odpowiedź: <b>Vi må male veggene på soverommet</b></div>
+</section>
+<section class="task" data-id="44">
+<h2>44. Przetłumacz</h2>
+<p class="given">Rozwieś pranie, proszę.</p>
+<div class="rw"><span></span><input type="text" id="t44" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(44,[&quot;Heng opp klesvasken er du snill&quot;, &quot;Heng opp klesvasken, er du snill&quot;, &quot;Kan du henge opp klesvasken&quot;, &quot;Heng opp klesvasken&quot;],&quot;Dobrze: Kan du henge opp klesvasken?&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(44)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f44"></div><div class="sol" id="s44">Wzorcowa odpowiedź: <b>Heng opp klesvasken er du snill</b></div>
+</section>
+<section class="task" data-id="45">
+<h2>45. Przetłumacz</h2>
+<p class="given">W sobotę zmieniam pościel.</p>
+<div class="rw"><span>På lørdag</span><input type="text" id="t45" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(45,[&quot;skifter jeg sengetøy&quot;, &quot;skifter jeg sengetøyet&quot;, &quot;bytter jeg sengetøy&quot;, &quot;bytter jeg sengetøyet&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(45)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f45"></div><div class="sol" id="s45">Wzorcowa odpowiedź: <b>På lørdag skifter jeg sengetøy</b></div>
+</section>
+<section class="task" data-id="46">
+<h2>46. Przetłumacz</h2>
+<p class="given">Kto skosi trawnik?</p>
+<div class="rw"><span></span><input type="text" id="t46" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(46,[&quot;Hvem skal klippe plenen&quot;, &quot;Hvem klipper plenen&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(46)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f46"></div><div class="sol" id="s46">Wzorcowa odpowiedź: <b>Hvem skal klippe plenen</b></div>
+</section>
+<section class="task" data-id="47">
+<h2>47. Przetłumacz</h2>
+<p class="given">Przepaliła się żarówka w przedpokoju.</p>
+<div class="rw"><span></span><input type="text" id="t47" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(47,[&quot;Lyspæra i gangen er gått&quot;, &quot;Lyspæren i gangen er gått&quot;, &quot;Lyspæra i gangen har gått&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(47)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f47"></div><div class="sol" id="s47">Wzorcowa odpowiedź: <b>Lyspæra i gangen er gått</b></div>
+</section>
+<h2 class="part">Część F: Tekst</h2>
+<div class="text"><h2>Et hus må stelles</h2><p>Å ha eget hus er fint, men det er mye arbeid. Om våren må man rake løv, plante blomster og vaske terrassen. Om sommeren må plenen klippes hver uke, og blomstene må vannes når det er tørt.</p><p>Inne er det også alltid noe å gjøre. En lyspære går, kranen begynner å dryppe, eller vaskemaskinen lager rare lyder. Mange nordmenn liker å fikse ting selv. De har en verktøykasse med hammer, skrutrekker og drill, og de ser videoer på nettet for å lære hvordan man gjør det.</p><p>Når problemet er stort, ringer man en håndverker. En rørlegger eller en elektriker kan være dyr, men det er bedre enn en vannlekkasje i hele kjelleren.</p></div>
+<section class="task" data-id="48">
+<h2>48. Wybierz odpowiedź</h2>
+<p class="hint">Hva gjør man om våren?</p>
+<div class="opts" data-q="48" data-correct="Raker løv og planter blomster." data-ok="Dobrze.">
+<button class="opt">Måker snø.</button>
+<button class="opt">Klipper plenen hver dag.</button>
+<button class="opt">Raker løv og planter blomster.</button>
+</div><div class="fb" id="f48"></div>
+</section>
+<section class="task" data-id="49">
+<h2>49. Wybierz odpowiedź</h2>
+<p class="hint">Hvordan lærer mange å fikse ting?</p>
+<div class="opts" data-q="49" data-correct="De ser videoer på nettet." data-ok="Dobrze.">
+<button class="opt">De går på kurs hos rørleggeren.</button>
+<button class="opt">De ser videoer på nettet.</button>
+<button class="opt">De spør naboen.</button>
+</div><div class="fb" id="f49"></div>
+</section>
+<section class="task" data-id="50">
+<h2>50. Znajdź w tekście słowo</h2>
+<p class="hint">(wyciek wody)</p>
+<div class="inline sent">Det er bedre enn en <input type="text" id="t50" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> i hele kjelleren.</div>
+<div class="row"><button class="btn" onclick="checkText(50,[&quot;vannlekkasje&quot;],&quot;Dobrze: vannlekkasje.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(50)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f50"></div><div class="sol" id="s50">Wzorcowa odpowiedź: <b>vannlekkasje</b></div>
+</section>
+<section class="task" data-id="51">
+<h2>51. Znajdź w tekście słowo</h2>
+<p class="hint">(dziwne dźwięki)</p>
+<div class="inline sent">Vaskemaskinen lager <input type="text" id="t51" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> lyder.</div>
+<div class="row"><button class="btn" onclick="checkText(51,[&quot;rare&quot;],&quot;Dobrze: rare.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(51)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f51"></div><div class="sol" id="s51">Wzorcowa odpowiedź: <b>rare</b></div>
+</section>
+<section class="task" data-id="52">
+<h2>52. Odpowiedz pełnym zdaniem</h2>
+<p class="given">Hva har mange nordmenn i verktøykassa?</p>
+<div class="rw"><span>De har</span><input type="text" id="t52" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(52,[&quot;en hammer, en skrutrekker og en drill&quot;, &quot;en hammer, en skrutrekker og drill&quot;, &quot;en hammer, skrutrekker og en drill&quot;, &quot;en hammer, skrutrekker og drill&quot;, &quot;en hammer og en skrutrekker og en drill&quot;, &quot;en hammer og en skrutrekker og drill&quot;, &quot;en hammer og skrutrekker og en drill&quot;, &quot;en hammer og skrutrekker og drill&quot;, &quot;hammer, en skrutrekker og en drill&quot;, &quot;hammer, en skrutrekker og drill&quot;, &quot;hammer, skrutrekker og en drill&quot;, &quot;hammer, skrutrekker og drill&quot;, &quot;hammer og en skrutrekker og en drill&quot;, &quot;hammer og en skrutrekker og drill&quot;, &quot;hammer og skrutrekker og en drill&quot;, &quot;hammer og skrutrekker og drill&quot;],&quot;Dobrze: De har hammer, skrutrekker og drill.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(52)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f52"></div><div class="sol" id="s52">Wzorcowa odpowiedź: <b>De har en hammer, en skrutrekker og en drill</b></div>
+</section>
+  <div class="done" id="done"><h2>Wszystko zrobione: 52 / 52</h2><p>Pokaż ten wynik lektorce na następnej lekcji.</p></div>
+</main>
+<script>
+const TOTAL=52;const solved=new Set();
+function mark(n,ok,msg){
+  const f=document.getElementById('f'+n);
+  f.className='fb '+(ok?'ok':'bad');f.textContent=msg;
+  if(ok)solved.add(n);
+  document.getElementById('score').textContent=solved.size;
+  document.getElementById('done').style.display=solved.size===TOTAL?'block':'none';
+}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:"«»„”'’]/g,' ').replace(/\s+/g,' ').trim()}
+function checkText(n,answers,okMsg){
+  const v=norm(document.getElementById('t'+n).value);
+  if(!v){mark(n,false,'Wpisz odpowiedź.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź formę i szyk, spróbuj ponownie albo kliknij „Pokaż odpowiedź”.');
+}
+function showSol(n){document.getElementById('s'+n).style.display='block'}
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const n=+g.dataset.q, ok=b.textContent===g.dataset.correct;
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));
+    b.classList.add(ok?'ok':'bad');
+    if(ok)g.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    mark(n,ok,ok?g.dataset.ok:'Jeszcze nie. Spróbuj inną opcję.');
+  }));
+});
+function checkMatch(n,key){
+  let good=0;const all=Object.keys(key).length;
+  for(const id in key){const s=document.getElementById(id);const ok=s.value===key[id];if(ok)good++;
+    s.style.borderColor=s.value?(ok?'var(--ok)':'var(--bad)'):'var(--border)';}
+  mark(n,good===all,good===all?'Dobrze. Wszystkie pary pasują.':'Poprawnie: '+good+' z '+all+'. Popraw zaznaczone na czerwono.');
+}
+function pick(n,b){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);(b.parentNode===l?p:l).appendChild(b)}
+function clearOrder(n){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);[...l.children].forEach(b=>p.appendChild(b))}
+function checkOrder(n,answers,okMsg){
+  const v=norm([...document.getElementById('l'+n).children].map(b=>b.textContent).join(' '));
+  if(!v){mark(n,false,'Kliknij słowa w poprawnej kolejności.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź, gdzie stoi czasownik, i spróbuj ponownie.');
+}
+</script>
+
+</body>
+</html>
