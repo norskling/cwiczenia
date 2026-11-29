@@ -5,7 +5,7 @@ Muntlig drill = quiz rozmowy na czas. Jedno pytanie na ekranie, przycisk do nast
 osobne przyciski do słów kluczowych i pytań pomocniczych (oppfølgingsspørsmål), stoper 2 lub 4 min.
 
 Użycie: python3 generuj_drill.py spec.json wynik.html
-Spec: {"pill","title","title_hl","intro","meta":[...],"how":"...","default_min":2,"timers":[2,4]?,
+Spec: {"pill","title","title_hl","intro","meta":[...],"how":"..."? (opcjonalne, bez poleceń dla lektorki),"fin":"..."?,"default_min":2,"timers":[2,4]?,
        "cards":[{"q":"pytanie po norwesku","pl":"tłumaczenie (opcjonalnie)","role":"opis sytuacji (opcjonalnie)",
                  "words":["słowo","..."],"followups":["pytanie","..."],"min":3?}]}
       "timers" = przyciski stopera (domyślnie 2 i 4 min); "min" na karcie ustawia stoper przy tej karcie.
@@ -107,11 +107,11 @@ def main(sp, out):
   <div class="bar"></div>
   <p class="intro">{E(s["intro"])}</p>
   <div class="meta">{meta}</div>
-  <div class="how">{E(s["how"])}</div>
+{('  <div class="how">' + E(s["how"]) + '</div>') if s.get("how") else ""}
   <div class="quiz">
     <div class="qtop"><span class="num" id="lab">Pytanie 1 z {N}</span><span class="dots">{dots}</span></div>
 {chr(10).join(body)}
-    <div class="fin" id="fin"><p>Koniec pytań</p><span class="muted">Dobra robota! Lektorka zapisuje uwagi do kolejnej lekcji.</span></div>
+    <div class="fin" id="fin"><p>Koniec pytań</p><span class="muted">{E(s.get("fin", "Dobra robota!"))}</span></div>
     <div id="ctl">
       <div class="helpers"><button class="ghost" id="bw" onclick="tog('w')">Słowa kluczowe</button><button class="ghost" id="bf" onclick="tog('f')">Pytania pomocnicze</button></div>
       <div class="timer"><span class="clock" id="k">{dm:02d}:00</span>
