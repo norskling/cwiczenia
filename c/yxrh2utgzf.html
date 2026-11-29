@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zadanie domowe B2/C1 Norskling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --natt:#0D1F2D;--fjord:#1B4F72;--is:#00B4D8;--polarlys:#90E0EF;--skygge:#4A6070;
+  --border:#E2EDF2;--tint:#EAF7FB;--card:#FFFFFF;--bg1:#F7FBFD;--bg2:#EFF7FA;
+  --ok:#1E7F4F;--okbg:#E6F5EC;--bad:#B3261E;--badbg:#FCEBEA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+    --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+  }
+}
+:root[data-theme="dark"]{
+  --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+  --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);background-color:var(--bg1);
+  font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--skygge);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:100px;
+  padding:6px 14px;color:var(--natt);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--is)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:clamp(1.8rem,5vw,2.6rem);
+  line-height:1.12;letter-spacing:-.035em;margin:18px 0 10px}
+h1 span{background-image:linear-gradient(transparent 82%,var(--polarlys) 82%,var(--polarlys) 100%,transparent 100%)}
+.bar{width:88px;height:4px;border-radius:2px;background:var(--is);margin:0 0 18px}
+.intro{margin:0 0 28px}
+.progress{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:14px 22px;margin-bottom:20px;color:var(--natt);font-weight:600}
+.progress b{font-family:"Space Grotesk",sans-serif;font-size:1.3rem}
+.task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.task h2{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:1.15rem;letter-spacing:-.01em;margin:0 0 4px}
+.task .hint{font-size:.9rem;margin:0 0 14px}
+.sent{color:var(--natt);font-size:1.1rem;margin:0 0 12px}
+input[type=text],select{font:inherit;font-size:1rem;color:var(--natt);background:var(--card);border:1.5px solid var(--border);
+  border-radius:8px;padding:8px 12px;min-width:120px}
+input[type=text]:focus,select:focus{outline:2px solid var(--is);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);
+  border-radius:8px;padding:10px 18px;min-height:44px}
+.opt:hover{border-color:var(--is)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.match .w{color:var(--natt);font-weight:600}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--fjord);color:#fff;border:0;border-radius:8px;padding:11px 24px;
+  margin-top:14px;min-height:44px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,79,114,.22)}
+:root[data-theme="dark"] .btn{color:#0B1822}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0B1822}}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);
+  border-radius:16px;padding:24px;color:var(--natt)}
+.done h2{font-family:"Space Grotesk",sans-serif;margin:0 0 6px}
+@media (max-width:600px){.wrap{padding-top:28px}.match{grid-template-columns:1fr}.btn{width:100%}}
+
+.sent b{color:var(--natt);text-decoration:underline;text-decoration-color:var(--is);text-decoration-thickness:2px}
+.given{color:var(--natt);font-size:1.05rem;margin:0 0 8px;padding:10px 14px;background:var(--tint);border-radius:8px}
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--natt);font-size:1.05rem}
+.rw input[type=text]{flex:1 1 260px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{margin-top:14px}
+.ghost{font:inherit;font-size:.95rem;cursor:pointer;background:none;border:1.5px solid var(--border);color:var(--fjord);
+  border-radius:8px;padding:10px 16px;margin-top:14px;min-height:44px}
+.sol{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--natt);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.meta span{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:.85rem;color:var(--natt)}
+.text{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);border-radius:16px;padding:22px;margin-bottom:20px;color:var(--natt)}
+.text h2{font-family:"Space Grotesk",sans-serif;margin:0 0 8px;font-size:1.2rem}
+.text p{margin:0 0 10px}
+.part{font-family:"Space Grotesk",sans-serif;color:var(--natt);font-size:1.4rem;letter-spacing:-.02em;margin:40px 0 6px;padding-top:12px;border-top:2px solid var(--border)}
+.partintro{margin:0 0 16px}
+.progress{position:sticky;top:8px;z-index:5}
+.ord .line{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1.5px dashed var(--border);border-radius:8px;margin-bottom:10px}
+.ord .tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;min-height:44px}
+.tile:hover{border-color:var(--is)}
+.ord .line .tile{background:var(--card);border-color:var(--is)}
+</style>
+
+<style>.why{margin-top:12px}.why summary{cursor:pointer;color:var(--fjord);font-weight:600;font-size:.92rem;min-height:32px}.why p{background:var(--tint);border-radius:8px;padding:10px 14px;margin:6px 0 0;color:var(--natt)}</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="pill">Norskling · B2/C1 · Lekcja 2 · zadanie domowe</span>
+  <h1>Beredskap i kommunene: <span>ord i aktiv bruk</span></h1>
+  <div class="bar"></div>
+  <p class="intro">Słowa i wyrażenia ze slajdów 1–7 prezentacji o beredskap, ćwiczone na kilka sposobów: fiszki, zasady w konkretnych sytuacjach, luki w zdaniach, przejście na rejestr formalny, zwroty do komentowania danych i układanie zdań. Część F wraca do punktów z lekcji: tror i synes, ikke w zdaniu podrzędnym, strona bierna po må, gjemme seg.</p>
+  <div class="meta"><span>Słownictwo B2/C1 + punkty z lekcji</span><span>ok. 30 min</span><span>39 zadań</span></div>
+  <div class="progress"><span>Twój wynik</span><b><span id="score">0</span> / 39</b></div>
+<h2 class="part">Część A: Fiszki</h2>
+<p class="partintro">Dobierz polskie znaczenie albo wersję C1. Najpierw spróbuj z pamięci, bez zaglądania do prezentacji.</p>
+<section class="task" data-id="1">
+<h2>1. Fiszki 1: regelverket</h2>
+<p class="hint">Wybierz polskie znaczenie.</p>
+<div class="match">
+<span class="w">lovpålagt</span><select id="m1_0"><option value="">wybierz…</option><option>całościowy</option><option>nadrzędny</option><option>nadzór</option><option>nałożony ustawą</option><option>podatność na zagrożenia</option><option>skoordynowany</option></select>
+<span class="w">helhetlig</span><select id="m1_1"><option value="">wybierz…</option><option>całościowy</option><option>nadrzędny</option><option>nadzór</option><option>nałożony ustawą</option><option>podatność na zagrożenia</option><option>skoordynowany</option></select>
+<span class="w">en sårbarhet</span><select id="m1_2"><option value="">wybierz…</option><option>całościowy</option><option>nadrzędny</option><option>nadzór</option><option>nałożony ustawą</option><option>podatność na zagrożenia</option><option>skoordynowany</option></select>
+<span class="w">overordnet</span><select id="m1_3"><option value="">wybierz…</option><option>całościowy</option><option>nadrzędny</option><option>nadzór</option><option>nałożony ustawą</option><option>podatność na zagrożenia</option><option>skoordynowany</option></select>
+<span class="w">samordnet</span><select id="m1_4"><option value="">wybierz…</option><option>całościowy</option><option>nadrzędny</option><option>nadzór</option><option>nałożony ustawą</option><option>podatność na zagrożenia</option><option>skoordynowany</option></select>
+<span class="w">et tilsyn</span><select id="m1_5"><option value="">wybierz…</option><option>całościowy</option><option>nadrzędny</option><option>nadzór</option><option>nałożony ustawą</option><option>podatność na zagrożenia</option><option>skoordynowany</option></select>
+</div>
+<button class="btn" onclick="checkMatch(1,{&quot;m1_0&quot;: &quot;nałożony ustawą&quot;, &quot;m1_1&quot;: &quot;całościowy&quot;, &quot;m1_2&quot;: &quot;podatność na zagrożenia&quot;, &quot;m1_3&quot;: &quot;nadrzędny&quot;, &quot;m1_4&quot;: &quot;skoordynowany&quot;, &quot;m1_5&quot;: &quot;nadzór&quot;})">Sprawdź</button><div class="fb" id="f1"></div>
+</section>
+<section class="task" data-id="2">
+<h2>2. Fiszki 2: krise og kommunikasjon</h2>
+<p class="hint">Wybierz polskie znaczenie.</p>
+<div class="match">
+<span class="w">et bortfall</span><select id="m2_0"><option value="">wybierz…</option><option>długotrwały</option><option>powiadamianie, alarmowanie</option><option>szczebel administracji</option><option>wystąpić, nastąpić</option><option>zanik, przerwa</option><option>średnio</option></select>
+<span class="w">en varsling</span><select id="m2_1"><option value="">wybierz…</option><option>długotrwały</option><option>powiadamianie, alarmowanie</option><option>szczebel administracji</option><option>wystąpić, nastąpić</option><option>zanik, przerwa</option><option>średnio</option></select>
+<span class="w">langvarig</span><select id="m2_2"><option value="">wybierz…</option><option>długotrwały</option><option>powiadamianie, alarmowanie</option><option>szczebel administracji</option><option>wystąpić, nastąpić</option><option>zanik, przerwa</option><option>średnio</option></select>
+<span class="w">i snitt</span><select id="m2_3"><option value="">wybierz…</option><option>długotrwały</option><option>powiadamianie, alarmowanie</option><option>szczebel administracji</option><option>wystąpić, nastąpić</option><option>zanik, przerwa</option><option>średnio</option></select>
+<span class="w">å inntreffe</span><select id="m2_4"><option value="">wybierz…</option><option>długotrwały</option><option>powiadamianie, alarmowanie</option><option>szczebel administracji</option><option>wystąpić, nastąpić</option><option>zanik, przerwa</option><option>średnio</option></select>
+<span class="w">et forvaltningsnivå</span><select id="m2_5"><option value="">wybierz…</option><option>długotrwały</option><option>powiadamianie, alarmowanie</option><option>szczebel administracji</option><option>wystąpić, nastąpić</option><option>zanik, przerwa</option><option>średnio</option></select>
+</div>
+<button class="btn" onclick="checkMatch(2,{&quot;m2_0&quot;: &quot;zanik, przerwa&quot;, &quot;m2_1&quot;: &quot;powiadamianie, alarmowanie&quot;, &quot;m2_2&quot;: &quot;długotrwały&quot;, &quot;m2_3&quot;: &quot;średnio&quot;, &quot;m2_4&quot;: &quot;wystąpić, nastąpić&quot;, &quot;m2_5&quot;: &quot;szczebel administracji&quot;})">Sprawdź</button><div class="fb" id="f2"></div>
+</section>
+<section class="task" data-id="3">
+<h2>3. Fiszki 3: verb i fagspråk</h2>
+<p class="hint">Wybierz polskie znaczenie.</p>
+<div class="match">
+<span class="w">å kartlegge</span><select id="m3_0"><option value="">wybierz…</option><option>osadzić, zakotwiczyć</option><option>prowadzić, eksploatować</option><option>ujawnić, wykryć</option><option>wdrożyć, uruchomić</option><option>zadbać o, chronić</option><option>zmapować, rozpoznać</option></select>
+<span class="w">å avdekke</span><select id="m3_1"><option value="">wybierz…</option><option>osadzić, zakotwiczyć</option><option>prowadzić, eksploatować</option><option>ujawnić, wykryć</option><option>wdrożyć, uruchomić</option><option>zadbać o, chronić</option><option>zmapować, rozpoznać</option></select>
+<span class="w">å ivareta</span><select id="m3_2"><option value="">wybierz…</option><option>osadzić, zakotwiczyć</option><option>prowadzić, eksploatować</option><option>ujawnić, wykryć</option><option>wdrożyć, uruchomić</option><option>zadbać o, chronić</option><option>zmapować, rozpoznać</option></select>
+<span class="w">å iverksette</span><select id="m3_3"><option value="">wybierz…</option><option>osadzić, zakotwiczyć</option><option>prowadzić, eksploatować</option><option>ujawnić, wykryć</option><option>wdrożyć, uruchomić</option><option>zadbać o, chronić</option><option>zmapować, rozpoznać</option></select>
+<span class="w">å forankre</span><select id="m3_4"><option value="">wybierz…</option><option>osadzić, zakotwiczyć</option><option>prowadzić, eksploatować</option><option>ujawnić, wykryć</option><option>wdrożyć, uruchomić</option><option>zadbać o, chronić</option><option>zmapować, rozpoznać</option></select>
+<span class="w">å drifte</span><select id="m3_5"><option value="">wybierz…</option><option>osadzić, zakotwiczyć</option><option>prowadzić, eksploatować</option><option>ujawnić, wykryć</option><option>wdrożyć, uruchomić</option><option>zadbać o, chronić</option><option>zmapować, rozpoznać</option></select>
+</div>
+<button class="btn" onclick="checkMatch(3,{&quot;m3_0&quot;: &quot;zmapować, rozpoznać&quot;, &quot;m3_1&quot;: &quot;ujawnić, wykryć&quot;, &quot;m3_2&quot;: &quot;zadbać o, chronić&quot;, &quot;m3_3&quot;: &quot;wdrożyć, uruchomić&quot;, &quot;m3_4&quot;: &quot;osadzić, zakotwiczyć&quot;, &quot;m3_5&quot;: &quot;prowadzić, eksploatować&quot;})">Sprawdź</button><div class="fb" id="f3"></div>
+</section>
+<section class="task" data-id="4">
+<h2>4. Fiszki 4: z B1 na C1</h2>
+<p class="hint">Dobierz do zwrotu z poziomu B1 jego profesjonalny odpowiednik.</p>
+<div class="match">
+<span class="w">finne svake punkter</span><select id="m4_0"><option value="">wybierz…</option><option>avdekke sårbarheter</option><option>forankre i ledelsen</option><option>ivareta sårbare grupper</option><option>iverksette tiltak</option><option>legge til rette for kunnskapsoverføring</option><option>styrke motstandsdyktigheten</option></select>
+<span class="w">sette i gang tiltak</span><select id="m4_1"><option value="">wybierz…</option><option>avdekke sårbarheter</option><option>forankre i ledelsen</option><option>ivareta sårbare grupper</option><option>iverksette tiltak</option><option>legge til rette for kunnskapsoverføring</option><option>styrke motstandsdyktigheten</option></select>
+<span class="w">passe på de svakeste</span><select id="m4_2"><option value="">wybierz…</option><option>avdekke sårbarheter</option><option>forankre i ledelsen</option><option>ivareta sårbare grupper</option><option>iverksette tiltak</option><option>legge til rette for kunnskapsoverføring</option><option>styrke motstandsdyktigheten</option></select>
+<span class="w">få ledelsen med</span><select id="m4_3"><option value="">wybierz…</option><option>avdekke sårbarheter</option><option>forankre i ledelsen</option><option>ivareta sårbare grupper</option><option>iverksette tiltak</option><option>legge til rette for kunnskapsoverføring</option><option>styrke motstandsdyktigheten</option></select>
+<span class="w">gjøre samfunnet sterkere</span><select id="m4_4"><option value="">wybierz…</option><option>avdekke sårbarheter</option><option>forankre i ledelsen</option><option>ivareta sårbare grupper</option><option>iverksette tiltak</option><option>legge til rette for kunnskapsoverføring</option><option>styrke motstandsdyktigheten</option></select>
+<span class="w">dele kunnskap</span><select id="m4_5"><option value="">wybierz…</option><option>avdekke sårbarheter</option><option>forankre i ledelsen</option><option>ivareta sårbare grupper</option><option>iverksette tiltak</option><option>legge til rette for kunnskapsoverføring</option><option>styrke motstandsdyktigheten</option></select>
+</div>
+<button class="btn" onclick="checkMatch(4,{&quot;m4_0&quot;: &quot;avdekke sårbarheter&quot;, &quot;m4_1&quot;: &quot;iverksette tiltak&quot;, &quot;m4_2&quot;: &quot;ivareta sårbare grupper&quot;, &quot;m4_3&quot;: &quot;forankre i ledelsen&quot;, &quot;m4_4&quot;: &quot;styrke motstandsdyktigheten&quot;, &quot;m4_5&quot;: &quot;legge til rette for kunnskapsoverføring&quot;})">Sprawdź</button><div class="fb" id="f4"></div>
+</section>
+<h2 class="part">Część B: Prinsippene i praksis</h2>
+<p class="partintro">Przeczytaj sytuację i wybierz zasadę, która ją opisuje.</p>
+<section class="task" data-id="5">
+<h2>5. Hvilket prinsipp?</h2>
+<p class="hint">Et strømbrudd rammer sykehjemmet. Kommunen, som eier og driver sykehjemmet, må selv sørge for nødstrøm.</p>
+<div class="opts" data-q="5" data-correct="Ansvarsprinsippet" data-ok="Dobrze.">
+<button class="opt">Nærhetsprinsippet</button>
+<button class="opt">Samvirkeprinsippet</button>
+<button class="opt">Ansvarsprinsippet</button>
+<button class="opt">Likhetsprinsippet</button>
+</div><div class="fb" id="f5"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Ten, kto odpowiada za dany obszar na co dzień, odpowiada za niego także w kryzysie. Kommunen driver sykehjemmet, więc to ona zapewnia nødstrøm.</p></details>
+</section>
+<section class="task" data-id="6">
+<h2>6. Hvilket prinsipp?</h2>
+<p class="hint">Et lokalt jordskred truer ti boliger. Det er kommunens kriseledelse, ikke departementet, som leder evakueringen.</p>
+<div class="opts" data-q="6" data-correct="Nærhetsprinsippet" data-ok="Dobrze.">
+<button class="opt">Likhetsprinsippet</button>
+<button class="opt">Nærhetsprinsippet</button>
+<button class="opt">Ansvarsprinsippet</button>
+<button class="opt">Samvirkeprinsippet</button>
+</div><div class="fb" id="f6"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Kryzys rozwiązuje się na najniższym możliwym szczeblu administracji, tu: w kommune.</p></details>
+</section>
+<section class="task" data-id="7">
+<h2>7. Hvilket prinsipp?</h2>
+<p class="hint">Politiet, Sivilforsvaret, kommunen og Røde Kors øver sammen, og hver aktør tar selv initiativ til å koordinere med de andre.</p>
+<div class="opts" data-q="7" data-correct="Samvirkeprinsippet" data-ok="Dobrze.">
+<button class="opt">Samvirkeprinsippet</button>
+<button class="opt">Ansvarsprinsippet</button>
+<button class="opt">Nærhetsprinsippet</button>
+<button class="opt">Likhetsprinsippet</button>
+</div><div class="fb" id="f7"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Każdy podmiot ma samodzielny obowiązek zadbać o jak najlepszą współpracę z innymi.</p></details>
+</section>
+<section class="task" data-id="8">
+<h2>8. Hvilket prinsipp?</h2>
+<p class="hint">I kriseorganisasjonen beholder kommunen de samme lederne og ansvarslinjene som i den daglige driften.</p>
+<div class="opts" data-q="8" data-correct="Likhetsprinsippet" data-ok="Dobrze.">
+<button class="opt">Nærhetsprinsippet</button>
+<button class="opt">Samvirkeprinsippet</button>
+<button class="opt">Likhetsprinsippet</button>
+<button class="opt">Ansvarsprinsippet</button>
+</div><div class="fb" id="f8"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Organizacja w kryzysie ma być jak najbardziej zbliżona do codziennej (ligge så tett opp til den daglige organiseringen som mulig).</p></details>
+</section>
+<h2 class="part">Część C: Ord i kontekst</h2>
+<p class="partintro">Wpisz brakujące słowo. Pod zdaniem jest jego polskie znaczenie.</p>
+<section class="task" data-id="9">
+<h2>9. Uzupełnij</h2>
+<p class="hint">nałożony ustawą</p>
+<div class="inline sent">Alle kommuner har en <input type="text" id="t9" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> beredskapsplikt.</div>
+<div class="row"><button class="btn" onclick="checkText(9,[&quot;lovpålagt&quot;],&quot;Dobrze. En lovpålagt plikt = obowiązek wynikający z ustawy.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(9)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f9"></div><div class="sol" id="s9">Wzorcowa odpowiedź: <b>lovpålagt</b></div>
+</section>
+<section class="task" data-id="10">
+<h2>10. Uzupełnij</h2>
+<p class="hint">nadzór</p>
+<div class="inline sent">Statsforvalteren fører <input type="text" id="t10" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> med at kommunene etterlever forskriften.</div>
+<div class="row"><button class="btn" onclick="checkText(10,[&quot;tilsyn&quot;],&quot;Dobrze. Å føre tilsyn med noe = sprawować nadzór nad czymś.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(10)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f10"></div><div class="sol" id="s10">Wzorcowa odpowiedź: <b>tilsyn</b></div>
+</section>
+<section class="task" data-id="11">
+<h2>11. Uzupełnij</h2>
+<p class="hint">zanik, przerwa</p>
+<div class="inline sent">Ved langvarig <input type="text" id="t11" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> av strøm må kommunen kunne nå innbyggerne på andre måter.</div>
+<div class="row"><button class="btn" onclick="checkText(11,[&quot;bortfall&quot;],&quot;Dobrze. Bortfall av strøm og e-kom.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(11)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f11"></div><div class="sol" id="s11">Wzorcowa odpowiedź: <b>bortfall</b></div>
+</section>
+<section class="task" data-id="12">
+<h2>12. Uzupełnij</h2>
+<p class="hint">średnio</p>
+<div class="inline sent">De som har lagret vann, har <input type="text" id="t12" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> 15,5 liter per person.</div>
+<div class="row"><button class="btn" onclick="checkText(12,[&quot;i snitt&quot;, &quot;i gjennomsnitt&quot;],&quot;Dobrze. I snitt = i gjennomsnitt.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(12)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f12"></div><div class="sol" id="s12">Wzorcowa odpowiedź: <b>i snitt</b></div>
+</section>
+<section class="task" data-id="13">
+<h2>13. Uzupełnij</h2>
+<p class="hint">zmapować, rozpoznać</p>
+<div class="inline sent">Kommunen må <input type="text" id="t13" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> risiko og sårbarhet på tvers av sektorer.</div>
+<div class="row"><button class="btn" onclick="checkText(13,[&quot;kartlegge&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(13)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f13"></div><div class="sol" id="s13">Wzorcowa odpowiedź: <b>kartlegge</b></div>
+</section>
+<section class="task" data-id="14">
+<h2>14. Uzupełnij</h2>
+<p class="hint">ujawnić, wykryć</p>
+<div class="inline sent">Fellesøvelsen med den polske partnerkommunen i fjor <input type="text" id="t14" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> flere sårbarheter i varslingen.</div>
+<div class="row"><button class="btn" onclick="checkText(14,[&quot;avdekket&quot;, &quot;avdekte&quot;],&quot;Dobrze. Øvelsen avdekket sårbarheter.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(14)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f14"></div><div class="sol" id="s14">Wzorcowa odpowiedź: <b>avdekket</b></div>
+</section>
+<section class="task" data-id="15">
+<h2>15. Uzupełnij</h2>
+<p class="hint">zadbać o, chronić</p>
+<div class="inline sent">Planen må <input type="text" id="t15" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> sårbare grupper, for eksempel eldre som bor alene.</div>
+<div class="row"><button class="btn" onclick="checkText(15,[&quot;ivareta&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(15)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f15"></div><div class="sol" id="s15">Wzorcowa odpowiedź: <b>ivareta</b></div>
+</section>
+<section class="task" data-id="16">
+<h2>16. Uzupełnij</h2>
+<p class="hint">wdrożyć</p>
+<div class="inline sent">Kommunen <input type="text" id="t16" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> tiltak så snart varselet kom.</div>
+<div class="row"><button class="btn" onclick="checkText(16,[&quot;iverksatte&quot;],&quot;Dobrze. Å iverksette, iverksatte, har iverksatt.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(16)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f16"></div><div class="sol" id="s16">Wzorcowa odpowiedź: <b>iverksatte</b></div>
+</section>
+<section class="task" data-id="17">
+<h2>17. Uzupełnij</h2>
+<p class="hint">osadzony, zakotwiczony</p>
+<div class="inline sent">Et samarbeidsprosjekt må være godt <input type="text" id="t17" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> i ledelsen i begge kommunene.</div>
+<div class="row"><button class="btn" onclick="checkText(17,[&quot;forankret&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(17)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f17"></div><div class="sol" id="s17">Wzorcowa odpowiedź: <b>forankret</b></div>
+</section>
+<section class="task" data-id="18">
+<h2>18. Uzupełnij</h2>
+<p class="hint">transfer wiedzy</p>
+<div class="inline sent">Prosjektet skal legge til rette for <input type="text" id="t18" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> mellom norske og polske kommuner.</div>
+<div class="row"><button class="btn" onclick="checkText(18,[&quot;kunnskapsoverføring&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(18)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f18"></div><div class="sol" id="s18">Wzorcowa odpowiedź: <b>kunnskapsoverføring</b></div>
+</section>
+<h2 class="part">Część D: Registerløft</h2>
+<p class="partintro">Przeredaguj zdanie na formalny język fachowy z kolokacjami ze slajdu 7. Początek jest podany. Możliwych jest kilka wersji, porównaj swoją z wzorcową.</p>
+<section class="task" data-id="19">
+<h2>19. Powiedz to jak ekspertka</h2>
+<p class="given">Vi må finne de svake punktene i planen.</p>
+<div class="rw"><span>Vi må</span><input type="text" id="t19" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(19,[&quot;avdekke sårbarhetene i planen&quot;, &quot;avdekke sårbarheter i planen&quot;, &quot;avdekke svakhetene i planen&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(19)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f19"></div><div class="sol" id="s19">Wzorcowa odpowiedź: <b>Vi må avdekke sårbarhetene i planen.</b></div>
+</section>
+<section class="task" data-id="20">
+<h2>20. Powiedz to jak ekspertka</h2>
+<p class="given">Kommunen satte i gang tiltak med en gang.</p>
+<div class="rw"><span>Kommunen</span><input type="text" id="t20" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(20,[&quot;iverksatte tiltak umiddelbart&quot;, &quot;iverksatte tiltakene umiddelbart&quot;, &quot;iverksatte tiltak straks&quot;, &quot;iverksatte umiddelbart tiltak&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(20)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f20"></div><div class="sol" id="s20">Wzorcowa odpowiedź: <b>Kommunen iverksatte tiltak umiddelbart.</b></div>
+</section>
+<section class="task" data-id="21">
+<h2>21. Powiedz to jak ekspertka</h2>
+<p class="given">Prosjektet skal gjøre lokalsamfunnet sterkere.</p>
+<div class="rw"><span>Prosjektet skal</span><input type="text" id="t21" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(21,[&quot;styrke motstandsdyktigheten i lokalsamfunnet&quot;, &quot;styrke lokalsamfunnets motstandsdyktighet&quot;, &quot;styrke motstandsdyktigheten lokalt&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(21)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f21"></div><div class="sol" id="s21">Wzorcowa odpowiedź: <b>Prosjektet skal styrke motstandsdyktigheten i lokalsamfunnet.</b></div>
+</section>
+<section class="task" data-id="22">
+<h2>22. Powiedz to jak ekspertka</h2>
+<p class="given">Ledelsen må være med på prosjektet.</p>
+<div class="rw"><span>Prosjektet må</span><input type="text" id="t22" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(22,[&quot;forankres i ledelsen&quot;, &quot;være forankret i ledelsen&quot;, &quot;bli forankret i ledelsen&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(22)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f22"></div><div class="sol" id="s22">Wzorcowa odpowiedź: <b>Prosjektet må forankres i ledelsen.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Strona bierna po må: må forankres albo må bli forankret. Możesz też powiedzieć: må være forankret i ledelsen (stan).</p></details>
+</section>
+<section class="task" data-id="23">
+<h2>23. Powiedz to jak ekspertka</h2>
+<p class="given">Vi lærte mye av samarbeidet med de rumenske kommunene.</p>
+<div class="rw"><span>Vi</span><input type="text" id="t23" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(23,[&quot;høstet verdifulle erfaringer fra samarbeidet med de rumenske kommunene&quot;, &quot;høstet mange erfaringer fra samarbeidet med de rumenske kommunene&quot;, &quot;høstet erfaringer fra samarbeidet med de rumenske kommunene&quot;, &quot;høstet viktige erfaringer fra samarbeidet med de rumenske kommunene&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(23)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f23"></div><div class="sol" id="s23">Wzorcowa odpowiedź: <b>Vi høstet verdifulle erfaringer fra samarbeidet med de rumenske kommunene.</b></div>
+</section>
+<h2 class="part">Część E: Slik kommenterer du tall</h2>
+<p class="partintro">Zwroty ze slajdu 5, potrzebne, gdy komentujesz dane przed publicznością.</p>
+<section class="task" data-id="24">
+<h2>24. Wybierz poprawny zwrot</h2>
+<p class="hint">Bare én av tre innbyggere vet hvor de finner kommunens informasjon. ___ at kommunene må informere bedre før en krise.</p>
+<div class="opts" data-q="24" data-correct="Dette tilsier" data-ok="Dobrze. Dette tilsier at … = to wskazuje, że … / z tego wynika, że …">
+<button class="opt">Dette tilsier seg</button>
+<button class="opt">Dette sier til</button>
+<button class="opt">Dette tilsier</button>
+</div><div class="fb" id="f24"></div>
+</section>
+<section class="task" data-id="25">
+<h2>25. Uzupełnij</h2>
+<p class="hint">w świetle</p>
+<div class="inline sent"><input type="text" id="t25" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> Egenberedskapsuka 2026 bør kommunene øve på informasjonspunkter.</div>
+<div class="row"><button class="btn" onclick="checkText(25,[&quot;sett i lys av&quot;, &quot;i lys av&quot;],&quot;Dobrze. Sett i lys av … = w świetle …&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(25)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f25"></div><div class="sol" id="s25">Wzorcowa odpowiedź: <b>sett i lys av</b></div>
+</section>
+<section class="task" data-id="26">
+<h2>26. Uzupełnij</h2>
+<p class="hint">przypuszczać, zakładać</p>
+<div class="inline sent">Det er grunn til å <input type="text" id="t26" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> at mange husholdninger ikke har nok vann.</div>
+<div class="row"><button class="btn" onclick="checkText(26,[&quot;anta&quot;],&quot;Dobrze. Ostrożne sformułowanie (hedging).&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(26)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f26"></div><div class="sol" id="s26">Wzorcowa odpowiedź: <b>anta</b></div>
+</section>
+<section class="task" data-id="27">
+<h2>27. Uzupełnij</h2>
+<p class="hint">wskazywać (na)</p>
+<div class="inline sent">Tallene <input type="text" id="t27" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> på at mange innbyggere ikke vet hvor de skal henvende seg.</div>
+<div class="row"><button class="btn" onclick="checkText(27,[&quot;tyder&quot;],&quot;Dobrze. Å tyde på = wskazywać na.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(27)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f27"></div><div class="sol" id="s27">Wzorcowa odpowiedź: <b>tyder</b></div>
+</section>
+<h2 class="part">Część F: Z lekcji</h2>
+<p class="partintro">Punkty, które wyszły w rozmowie na lekcji.</p>
+<section class="task" data-id="28">
+<h2>28. Tror czy synes?</h2>
+<p class="hint">Jeg ___ at møtet med statsforvalteren er flyttet til torsdag, men jeg må sjekke.</p>
+<div class="opts" data-q="28" data-correct="tror" data-ok="Dobrze.">
+<button class="opt">synes</button>
+<button class="opt">tror</button>
+</div><div class="fb" id="f28"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Tror: uważasz, że coś jest prawdą, ale nie masz pewności (fakt do sprawdzenia). Synes: Twoja opinia albo odczucie na podstawie tego, co sama widziałaś, słyszałaś lub przeżyłaś.</p></details>
+</section>
+<section class="task" data-id="29">
+<h2>29. Tror czy synes?</h2>
+<p class="hint">Jeg ___ presentasjonen hennes var svært overbevisende.</p>
+<div class="opts" data-q="29" data-correct="synes" data-ok="Dobrze.">
+<button class="opt">synes</button>
+<button class="opt">tror</button>
+</div><div class="fb" id="f29"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Oceniasz coś, co sama słyszałaś: to opinia, więc synes.</p></details>
+</section>
+<section class="task" data-id="30">
+<h2>30. Tror czy synes?</h2>
+<p class="hint">___ du at kommunen klarer å opprette informasjonspunkter før neste øvelse?</p>
+<div class="opts" data-q="30" data-correct="Tror" data-ok="Dobrze.">
+<button class="opt">Synes</button>
+<button class="opt">Tror</button>
+</div><div class="fb" id="f30"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Pytasz o przewidywanie, czegoś jeszcze nie ma i nie da się tego ocenić z doświadczenia, więc tror.</p></details>
+</section>
+<section class="task" data-id="31">
+<h2>31. Które zdanie jest poprawne?</h2>
+<div class="opts" data-q="31" data-correct="Det er viktig at kommunen ikke undervurderer risikoen." data-ok="Dobrze.">
+<button class="opt">Det er viktig at kommunen undervurderer ikke risikoen.</button>
+<button class="opt">Det er viktig at kommunen ikke undervurderer risikoen.</button>
+<button class="opt">Det er viktig at ikke kommunen undervurderer risikoen.</button>
+</div><div class="fb" id="f31"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, som, hvis, når, selv om …) ikke stoi przed odmienionym czasownikiem: at kommunen ikke undervurderer.</p></details>
+</section>
+<section class="task" data-id="32">
+<h2>32. Połącz w jedno zdanie</h2>
+<p class="given">Kommunen har ikke en oppdatert beredskapsplan.</p>
+<div class="rw"><span>Statsforvalteren påpekte at kommunen</span><input type="text" id="t32" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(32,[&quot;ikke har en oppdatert beredskapsplan&quot;, &quot;ikke hadde en oppdatert beredskapsplan&quot;, &quot;ikke har noen oppdatert beredskapsplan&quot;, &quot;ikke hadde noen oppdatert beredskapsplan&quot;],&quot;Dobrze. W zdaniu z at: ikke przed czasownikiem.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(32)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f32"></div><div class="sol" id="s32">Wzorcowa odpowiedź: <b>Statsforvalteren påpekte at kommunen ikke har en oppdatert beredskapsplan.</b></div>
+</section>
+<section class="task" data-id="33">
+<h2>33. Ułóż zdanie</h2>
+<div class="ord" id="o33"><div class="line" id="l33" aria-label="Twoje zdanie"></div><div class="tiles" id="p33">
+<button class="tile" onclick="pick(33,this)">e-kom.</button>
+<button class="tile" onclick="pick(33,this)">av</button>
+<button class="tile" onclick="pick(33,this)">kommuner</button>
+<button class="tile" onclick="pick(33,this)">Mange</button>
+<button class="tile" onclick="pick(33,this)">har</button>
+<button class="tile" onclick="pick(33,this)">er</button>
+<button class="tile" onclick="pick(33,this)">fordi</button>
+<button class="tile" onclick="pick(33,this)">de</button>
+<button class="tile" onclick="pick(33,this)">sårbare</button>
+<button class="tile" onclick="pick(33,this)">øvd</button>
+<button class="tile" onclick="pick(33,this)">ikke</button>
+<button class="tile" onclick="pick(33,this)">bortfall</button>
+<button class="tile" onclick="pick(33,this)">på</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(33,[&quot;Mange kommuner er sårbare fordi de ikke har øvd på bortfall av e-kom.&quot;],&quot;Dobrze. Fordi de ikke har øvd: ikke przed har.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(33)">Od nowa</button><button class="ghost" onclick="showSol(33)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f33"></div><div class="sol" id="s33">Wzorcowa odpowiedź: <b>Mange kommuner er sårbare fordi de ikke har øvd på bortfall av e-kom.</b></div>
+</section>
+<section class="task" data-id="34">
+<h2>34. Które zdanie jest poprawne?</h2>
+<div class="opts" data-q="34" data-correct="Innbyggerne må inkluderes i prosessen." data-ok="Dobrze.">
+<button class="opt">Innbyggerne må bli inkluderes i prosessen.</button>
+<button class="opt">Innbyggerne må å inkluderes i prosessen.</button>
+<button class="opt">Innbyggerne må inkluderes i prosessen.</button>
+</div><div class="fb" id="f34"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Strona bierna po czasowniku modalnym: må + forma na -s (må inkluderes) albo må bli + imiesłów (må bli inkludert). Połączenie bli z formą na -s jest błędne.</p></details>
+</section>
+<section class="task" data-id="35">
+<h2>35. Uzupełnij</h2>
+<p class="hint">zostać uwzględnione</p>
+<div class="inline sent">Sårbare grupper må <input type="text" id="t35" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> i planleggingen fra starten av.</div>
+<div class="row"><button class="btn" onclick="checkText(35,[&quot;inkluderes&quot;, &quot;bli inkludert&quot;, &quot;bli inkluderte&quot;, &quot;tas med&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(35)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f35"></div><div class="sol" id="s35">Wzorcowa odpowiedź: <b>inkluderes</b></div>
+</section>
+<section class="task" data-id="36">
+<h2>36. Uzupełnij</h2>
+<p class="hint">chować się</p>
+<div class="inline sent">Kommunen kan ikke <input type="text" id="t36" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> bak regelverket når innbyggerne mangler informasjon.</div>
+<div class="row"><button class="btn" onclick="checkText(36,[&quot;gjemme seg&quot;],&quot;Dobrze. Å gjemme seg (bak noe) = chować się (za czymś). Bez seg: å gjemme noe = schować coś.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(36)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f36"></div><div class="sol" id="s36">Wzorcowa odpowiedź: <b>gjemme seg</b></div>
+</section>
+<h2 class="part">Część G: Ułóż zdanie</h2>
+<p class="partintro">Zdania z prezentacji. Kliknij słowa w poprawnej kolejności.</p>
+<section class="task" data-id="37">
+<h2>37. Ułóż zdanie</h2>
+<div class="ord" id="o37"><div class="line" id="l37" aria-label="Twoje zdanie"></div><div class="tiles" id="p37">
+<button class="tile" onclick="pick(37,this)">Den</button>
+<button class="tile" onclick="pick(37,this)">øves</button>
+<button class="tile" onclick="pick(37,this)">overordnede</button>
+<button class="tile" onclick="pick(37,this)">minst</button>
+<button class="tile" onclick="pick(37,this)">beredskapsplanen</button>
+<button class="tile" onclick="pick(37,this)">skal</button>
+<button class="tile" onclick="pick(37,this)">annethvert</button>
+<button class="tile" onclick="pick(37,this)">år.</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(37,[&quot;Den overordnede beredskapsplanen skal øves minst annethvert år.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(37)">Od nowa</button><button class="ghost" onclick="showSol(37)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f37"></div><div class="sol" id="s37">Wzorcowa odpowiedź: <b>Den overordnede beredskapsplanen skal øves minst annethvert år.</b></div>
+</section>
+<section class="task" data-id="38">
+<h2>38. Ułóż zdanie</h2>
+<div class="ord" id="o38"><div class="line" id="l38" aria-label="Twoje zdanie"></div><div class="tiles" id="p38">
+<button class="tile" onclick="pick(38,this)">samarbeide.</button>
+<button class="tile" onclick="pick(38,this)">Alle</button>
+<button class="tile" onclick="pick(38,this)">å</button>
+<button class="tile" onclick="pick(38,this)">for</button>
+<button class="tile" onclick="pick(38,this)">aktører</button>
+<button class="tile" onclick="pick(38,this)">selvstendig</button>
+<button class="tile" onclick="pick(38,this)">ansvar</button>
+<button class="tile" onclick="pick(38,this)">har</button>
+<button class="tile" onclick="pick(38,this)">et</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(38,[&quot;Alle aktører har et selvstendig ansvar for å samarbeide.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(38)">Od nowa</button><button class="ghost" onclick="showSol(38)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f38"></div><div class="sol" id="s38">Wzorcowa odpowiedź: <b>Alle aktører har et selvstendig ansvar for å samarbeide.</b></div>
+</section>
+<section class="task" data-id="39">
+<h2>39. Ułóż zdanie</h2>
+<div class="ord" id="o39"><div class="line" id="l39" aria-label="Twoje zdanie"></div><div class="tiles" id="p39">
+<button class="tile" onclick="pick(39,this)">i</button>
+<button class="tile" onclick="pick(39,this)">av</button>
+<button class="tile" onclick="pick(39,this)">bør</button>
+<button class="tile" onclick="pick(39,this)">lys</button>
+<button class="tile" onclick="pick(39,this)">tallene</button>
+<button class="tile" onclick="pick(39,this)">krisekommunikasjonen.</button>
+<button class="tile" onclick="pick(39,this)">kommunen</button>
+<button class="tile" onclick="pick(39,this)">styrke</button>
+<button class="tile" onclick="pick(39,this)">Sett</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(39,[&quot;Sett i lys av tallene bør kommunen styrke krisekommunikasjonen.&quot;],&quot;Dobrze. Po wyrażeniu na początku zdania czasownik bør stoi na 2. miejscu.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(39)">Od nowa</button><button class="ghost" onclick="showSol(39)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f39"></div><div class="sol" id="s39">Wzorcowa odpowiedź: <b>Sett i lys av tallene bør kommunen styrke krisekommunikasjonen.</b></div>
+</section>
+  <div class="done" id="done"><h2>Wszystko zrobione: 39 / 39</h2><p>Pokaż ten wynik lektorce na następnej lekcji.</p></div>
+</main>
+<script>
+const TOTAL=39;const solved=new Set();
+function mark(n,ok,msg){
+  const f=document.getElementById('f'+n);
+  f.className='fb '+(ok?'ok':'bad');f.textContent=msg;
+  if(ok)solved.add(n);
+  document.getElementById('score').textContent=solved.size;
+  document.getElementById('done').style.display=solved.size===TOTAL?'block':'none';
+}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:"«»„”'’]/g,' ').replace(/\s+/g,' ').trim()}
+function checkText(n,answers,okMsg){
+  const v=norm(document.getElementById('t'+n).value);
+  if(!v){mark(n,false,'Wpisz odpowiedź.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź formę i szyk, spróbuj ponownie albo kliknij „Pokaż odpowiedź”.');
+}
+function showSol(n){document.getElementById('s'+n).style.display='block'}
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const n=+g.dataset.q, ok=b.textContent===g.dataset.correct;
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));
+    b.classList.add(ok?'ok':'bad');
+    if(ok)g.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    mark(n,ok,ok?g.dataset.ok:'Jeszcze nie. Spróbuj inną opcję.');
+  }));
+});
+function checkMatch(n,key){
+  let good=0;const all=Object.keys(key).length;
+  for(const id in key){const s=document.getElementById(id);const ok=s.value===key[id];if(ok)good++;
+    s.style.borderColor=s.value?(ok?'var(--ok)':'var(--bad)'):'var(--border)';}
+  mark(n,good===all,good===all?'Dobrze. Wszystkie pary pasują.':'Poprawnie: '+good+' z '+all+'. Popraw zaznaczone na czerwono.');
+}
+function pick(n,b){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);(b.parentNode===l?p:l).appendChild(b)}
+function clearOrder(n){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);[...l.children].forEach(b=>p.appendChild(b))}
+function checkOrder(n,answers,okMsg){
+  const v=norm([...document.getElementById('l'+n).children].map(b=>b.textContent).join(' '));
+  if(!v){mark(n,false,'Kliknij słowa w poprawnej kolejności.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź, gdzie stoi czasownik, i spróbuj ponownie.');
+}
+</script>
+
+</body>
+</html>
