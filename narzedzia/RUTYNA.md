@@ -8,6 +8,7 @@ Narzędzia: Google Drive (connector), repo `norskling/cwiczenia` (ten katalog), 
 - Shared drive „Automatyczne materiały”, folder **Kursanci indywidualni**: `1QO0JccYarRyCCEx76uD37k5yzI90anhk`
 - Folder **Feedback lektorek** (baza zasad od lektorek): `1zXGjNNPxGWc6zUErT4dtp_gw_7cd80i4` (w katalogu głównym shared drive)
 - Folder **Raporty rutyny** (raport z każdego przebiegu): `1Ij4U5MD2norAN4IRNA7i0JxieoaKEoa-` (w katalogu głównym shared drive)
+- Arkusz **Rejestr ćwiczeń online** (Google Sheets, katalog główny shared drive): `1vhcnDtDfmhN1eIbHTuUk2gvKGkv1MlAjjxRbdFZDOZA`. Każda nowa strona z `c/` dostaje w nim wiersz (sekcja 4g).
 - Strony online: `https://norskling.github.io/cwiczenia/c/<slug>.html`
 - Wzorzec jakości (A2, Marta Przykładowa): `narzedzia/przyklady/*.json`, prezentacja Slides `1zpSR6Mgqh2Jfz_B0lNg8NPtm3zA-onQPCMKLIqLBZaM`
 - Styl: skill `norskling-new-brand` (jasne tło, granatowe nagłówki Space Grotesk, niebieskie podkreślenie, białe karty). Generatory mają ten styl wbudowany.
@@ -132,6 +133,15 @@ Spec dla `pomocnicze.py dokument` z jedną sekcją `links` (prezentacja, muntlig
 Wgranie: `create_file`, `parentId` = `Folder lektorki / Lekcja M`, `title` dokładnie „Lekcja M: materiały na lekcję”, `textContent` = HTML, `contentMimeType` `text/html`.
 Ten dokument tworzysz NA KOŃCU kroku, bo jego istnienie oznacza „zrobione”.
 
+### 4g. Rejestr ćwiczeń online (po każdym pushu stron, także w kroku PO)
+Arkusz `1vhcnDtDfmhN1eIbHTuUk2gvKGkv1MlAjjxRbdFZDOZA`, karta pierwsza. Kolumny:
+A Data utworzenia (RRRR-MM-DD, Europe/Oslo) · B Kursant (tylko imię albo „Grupa X”) · C Lekcja (numer) · D Typ (Ćwiczenia, Słownictwo, Muntlig drill, Praca domowa, Sprawdzian, Test…) · E Poziom · F Zakres gramatyczny · G Słownictwo (temat) · H Czas wykonania (min, liczba) · I Link (pełny URL github.io) · J Uwagi · K Wyróżnienie ★.
+
+1. Jeden wiersz na każdą nową stronę `c/<slug>.html` opublikowaną w tym przebiegu. Gdy F lub G nie dotyczy, wpisz „–”. Czas = czas podany na stronie. W J zapisz np. „nowa wersja, zastępuje <slug>”, gdy strona zastępuje wcześniejszą.
+2. Dopisywanie konektorem Google Sheets: najpierw odczytaj kolumnę I (`get_values` A:K), znajdź pierwszy pusty wiersz pod danymi i wpisz wartości `update_values` w zakres **A:J tego wiersza** (`valueInputOption` USER_ENTERED). Linku, który już jest w kolumnie I, nie dopisuj drugi raz.
+3. **Kolumna K (Wyróżnienie) należy do Moniki.** Nigdy jej nie zapisuj, nie czyść i nie nadpisuj. Nie zmieniaj, nie sortuj i nie usuwaj istniejących wierszy. Gdy strona zastępuje wcześniejszą, dopisz tylko nowy wiersz (starego nie ruszaj).
+4. Brak konektora Google Sheets albo błąd zapisu: nie zakładaj nowego arkusza. W raporcie (sekcja 6) dodaj sekcję „Do dopisania w rejestrze” z gotowymi wierszami (kolumny A–J). Gdy przy kolejnym przebiegu konektor działa, dopisz wiersze z tych sekcji w raportach, których linków brakuje w kolumnie I.
+
 ## 5. Krok PO lekcji N
 
 1. Zrzuty ekranu: pliki graficzne w `Folder kursanta / Lekcja N` oraz w `Folder lektorki / Lekcja N`, jeśli tam są (`mimeType contains 'image/'`). Każdy przeczytaj (`read_file_content`), zwróć uwagę na dopiski lektorki.
@@ -139,12 +149,13 @@ Ten dokument tworzysz NA KOŃCU kroku, bo jego istnienie oznacza „zrobione”.
 2. Słownictwo: tabela Norsk / Polski / Przykład (przykład z profilu kursanta), 8–20 pozycji, tylko słowa, które były na lekcji.
 3. Zadanie domowe (gdy ZADANIE DOMOWE = TAK albo gdy w wolnym tekście pod notatkami z lekcji N jest polecenie zadania domowego): wg INSTRUKCJI z „Praca domowa do lekcji N” na stronie LEKCJA N. Część do zrobienia online publikujesz jako osobną stronę ćwiczeń
    (lub linkujesz istniejące ćwiczenia z lekcji, gdy instrukcja tak mówi). Część pisemną/ustną opisz jako krok listy. Czas wg CZAS ZADANIA DOMOWEGO.
-4. Dokument „Lekcja N: słownictwo i zadania” w `Folder kursanta / Lekcja N`: sekcja `table` (słownictwo) + sekcja `steps` (zadanie domowe z linkami). Tworzysz go na końcu.
+4. Strony zadania domowego publikujesz jak w 4d i dopisujesz do rejestru jak w 4g.
+5. Dokument „Lekcja N: słownictwo i zadania” w `Folder kursanta / Lekcja N`: sekcja `table` (słownictwo) + sekcja `steps` (zadanie domowe z linkami). Tworzysz go na końcu.
 
 ## 6. Raport
 
 Na koniec przebiegu utwórz w folderze **Raporty rutyny** dokument „Raport rutyny RRRR-MM-DD” (tylko gdy coś powstało albo wystąpił problem):
-dla każdego kursanta: co powstało (linki), zastosowane wpisy feedbacku, co pominięto i dlaczego (np. brak PLAN GOTOWY lub PRACA DOMOWA GOTOWA, pakiet wykorzystany, brak zrzutów, błąd wgrania).
+dla każdego kursanta: co powstało (linki), czy wiersze trafiły do rejestru ćwiczeń (4g), zastosowane wpisy feedbacku, co pominięto i dlaczego (np. brak PLAN GOTOWY lub PRACA DOMOWA GOTOWA, pakiet wykorzystany, brak zrzutów, błąd wgrania).
 Bez danych kontaktowych kursantów.
 
 ## 7. Czego nie robić
@@ -153,4 +164,5 @@ Bez danych kontaktowych kursantów.
 - Nie twórz materiałów PO lekcji przed lekcją (bez PRACA DOMOWA GOTOWA na stronie LEKCJA N nic nie powstaje).
 - Nie czekaj z pracą domową na plan następnej lekcji.
 - Nie twórz prezentacji, gdy nie jest zaznaczona.
+- Nie ruszaj kolumny Wyróżnienie ani istniejących wierszy w rejestrze ćwiczeń.
 - Nie publikuj nazwisk ani notatek lektorki w repo (repo jest publiczne). Specyfikacje JSON trzymaj w /tmp, nie w repo.
