@@ -134,7 +134,7 @@ Wgranie: `create_file`, `parentId` = `Folder lektorki / Lekcja M`, `title` dokł
 Ten dokument tworzysz NA KOŃCU kroku, bo jego istnienie oznacza „zrobione”.
 
 ### 4g. Rejestr ćwiczeń online (po każdym pushu stron, także w kroku PO)
-Arkusz `1vhcnDtDfmhN1eIbHTuUk2gvKGkv1MlAjjxRbdFZDOZA`, karta pierwsza. Kolumny:
+Arkusz `1vhcnDtDfmhN1eIbHTuUk2gvKGkv1MlAjjxRbdFZDOZA`, karta „Rejestr” (zakresy np. `Rejestr!A47:J47`). Kolumny:
 A Data utworzenia (RRRR-MM-DD, Europe/Oslo) · B Kursant (tylko imię albo „Grupa X”) · C Lekcja (numer) · D Typ (Ćwiczenia, Słownictwo, Muntlig drill, Praca domowa, Sprawdzian, Test…) · E Poziom · F Zakres gramatyczny · G Słownictwo (temat) · H Czas wykonania (min, liczba) · I Link (pełny URL github.io) · J Uwagi · K Wyróżnienie ★.
 
 1. Jeden wiersz na każdą nową stronę `c/<slug>.html` opublikowaną w tym przebiegu. Gdy F lub G nie dotyczy, wpisz „–”. Czas = czas podany na stronie. W J zapisz np. „nowa wersja, zastępuje <slug>”, gdy strona zastępuje wcześniejszą.
