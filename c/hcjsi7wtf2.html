@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zaimki osobowe · Norskling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --natt:#0D1F2D;--fjord:#1B4F72;--is:#00B4D8;--polarlys:#90E0EF;--skygge:#4A6070;
+  --border:#E2EDF2;--tint:#EAF7FB;--card:#FFFFFF;--bg1:#F7FBFD;--bg2:#EFF7FA;
+  --ok:#1E7F4F;--okbg:#E6F5EC;--bad:#B3261E;--badbg:#FCEBEA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+    --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+  }
+}
+:root[data-theme="dark"]{
+  --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+  --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);background-color:var(--bg1);
+  font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--skygge);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:100px;
+  padding:6px 14px;color:var(--natt);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--is)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:clamp(1.8rem,5vw,2.6rem);
+  line-height:1.12;letter-spacing:-.035em;margin:18px 0 10px}
+h1 span{background-image:linear-gradient(transparent 82%,var(--polarlys) 82%,var(--polarlys) 100%,transparent 100%)}
+.bar{width:88px;height:4px;border-radius:2px;background:var(--is);margin:0 0 18px}
+.intro{margin:0 0 28px}
+.progress{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:14px 22px;margin-bottom:20px;color:var(--natt);font-weight:600}
+.progress b{font-family:"Space Grotesk",sans-serif;font-size:1.3rem}
+.task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.task h2{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:1.15rem;letter-spacing:-.01em;margin:0 0 4px}
+.task .hint{font-size:.9rem;margin:0 0 14px}
+.sent{color:var(--natt);font-size:1.1rem;margin:0 0 12px}
+input[type=text],select{font:inherit;font-size:1rem;color:var(--natt);background:var(--card);border:1.5px solid var(--border);
+  border-radius:8px;padding:8px 12px;min-width:120px}
+input[type=text]:focus,select:focus{outline:2px solid var(--is);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);
+  border-radius:8px;padding:10px 18px;min-height:44px}
+.opt:hover{border-color:var(--is)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.match .w{color:var(--natt);font-weight:600}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--fjord);color:#fff;border:0;border-radius:8px;padding:11px 24px;
+  margin-top:14px;min-height:44px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,79,114,.22)}
+:root[data-theme="dark"] .btn{color:#0B1822}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0B1822}}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);
+  border-radius:16px;padding:24px;color:var(--natt)}
+.done h2{font-family:"Space Grotesk",sans-serif;margin:0 0 6px}
+@media (max-width:600px){.wrap{padding-top:28px}.match{grid-template-columns:1fr}.btn{width:100%}}
+
+.sent b{color:var(--natt);text-decoration:underline;text-decoration-color:var(--is);text-decoration-thickness:2px}
+.given{color:var(--natt);font-size:1.05rem;margin:0 0 8px;padding:10px 14px;background:var(--tint);border-radius:8px}
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--natt);font-size:1.05rem}
+.rw input[type=text]{flex:1 1 260px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{margin-top:14px}
+.ghost{font:inherit;font-size:.95rem;cursor:pointer;background:none;border:1.5px solid var(--border);color:var(--fjord);
+  border-radius:8px;padding:10px 16px;margin-top:14px;min-height:44px}
+.sol{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--natt);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.meta span{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:.85rem;color:var(--natt)}
+.text{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);border-radius:16px;padding:22px;margin-bottom:20px;color:var(--natt)}
+.text h2{font-family:"Space Grotesk",sans-serif;margin:0 0 8px;font-size:1.2rem}
+.text p{margin:0 0 10px}
+.part{font-family:"Space Grotesk",sans-serif;color:var(--natt);font-size:1.4rem;letter-spacing:-.02em;margin:40px 0 6px;padding-top:12px;border-top:2px solid var(--border)}
+.partintro{margin:0 0 16px}
+.progress{position:sticky;top:8px;z-index:5}
+.ord .line{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1.5px dashed var(--border);border-radius:8px;margin-bottom:10px}
+.ord .tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;min-height:44px}
+.tile:hover{border-color:var(--is)}
+.ord .line .tile{background:var(--card);border-color:var(--is)}
+</style>
+
+<style>.why{margin-top:12px}.why summary{cursor:pointer;color:var(--fjord);font-weight:600;font-size:.92rem;min-height:32px}.why p{background:var(--tint);border-radius:8px;padding:10px 14px;margin:6px 0 0;color:var(--natt)}</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="pill">Norskling · A2 · Lekcja 4</span>
+  <h1>Personlige pronomen: <span>jeg, meg, de, dem</span></h1>
+  <div class="bar"></div>
+  <p class="intro">Zaimki osobowe: kto? (jeg, du, han, hun, vi, dere, de) i kogo? / komu? (meg, deg, ham, henne, oss, dere, dem). Najpierw wybór, potem wpisywanie, zamiana imion na zaimki i układanie zdań.</p>
+  <div class="meta"><span>Zaimki osobowe</span><span>ok. 30 min</span><span>40 zadań</span></div>
+  <div class="progress"><span>Twój wynik</span><b><span id="score">0</span> / 40</b></div>
+<h2 class="part">Część A: Wybierz zaimek</h2>
+<p class="partintro">Zastanów się, czy osoba coś robi (kto?), czy coś dzieje się z nią (kogo? komu? z kim?).</p>
+<section class="task" data-id="1">
+<h2>1. Wybierz zaimek</h2>
+<p class="hint">Ola og Kari kommer i kveld. Jeg skal lage middag til ___.</p>
+<div class="opts" data-q="1" data-correct="dem" data-ok="Dobrze. Ola i Kari to „oni”, a po „til” stoi forma dopełnienia: dem.">
+<button class="opt">de</button>
+<button class="opt">dere</button>
+<button class="opt">dem</button>
+</div><div class="fb" id="f1"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>„De” stoi tylko na początku jako podmiot (De kommer). Po przyimku (til, med, for) i po czasowniku jest „dem”.</p></details>
+</section>
+<section class="task" data-id="2">
+<h2>2. Wybierz zaimek</h2>
+<p class="hint">Hei, Silje og Nora! Kan jeg hjelpe ___ med kaka?</p>
+<div class="opts" data-q="2" data-correct="dere" data-ok="Dobrze. Mówisz bezpośrednio do dwóch osób: „wam” = dere.">
+<button class="opt">dere</button>
+<button class="opt">dem</button>
+<button class="opt">de</button>
+</div><div class="fb" id="f2"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>„Dere” to „wy / was / wam”: forma jest taka sama jako podmiot i dopełnienie. „Dem” to „ich / im” (o kimś, nie do kogoś).</p></details>
+</section>
+<section class="task" data-id="3">
+<h2>3. Wybierz zaimek</h2>
+<p class="hint">Barna til familien Dahl er hjemme. ___ spiser frokost nå.</p>
+<div class="opts" data-q="3" data-correct="De" data-ok="Dobrze. Barna = oni, a „oni” robią coś, więc podmiot: De.">
+<button class="opt">Dem</button>
+<button class="opt">De</button>
+<button class="opt">Dere</button>
+</div><div class="fb" id="f3"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Podmiot (kto? co?) w liczbie mnogiej to „de”. „Dem” jest dopełnieniem: Jeg ser dem.</p></details>
+</section>
+<section class="task" data-id="4">
+<h2>4. Wybierz zaimek</h2>
+<p class="hint">Sønnen min har en ny lærer, Ingrid. Han liker ___ godt.</p>
+<div class="opts" data-q="4" data-correct="henne" data-ok="Dobrze. Lubi kogo? ją = henne.">
+<button class="opt">hun</button>
+<button class="opt">henne</button>
+<button class="opt">hennes</button>
+</div><div class="fb" id="f4"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>„Hun” to „ona” (podmiot). Po czasowniku, gdy pytamy „kogo?”, mówimy „henne”. „Hennes” znaczy „jej” w sensie czyja (hennes bil).</p></details>
+</section>
+<section class="task" data-id="5">
+<h2>5. Wybierz zaimek</h2>
+<p class="hint">Herr Berg ringte i går. Jeg snakket med ___ i ti minutter.</p>
+<div class="opts" data-q="5" data-correct="ham" data-ok="Dobrze. Rozmawiałam z kim? z nim = med ham.">
+<button class="opt">hans</button>
+<button class="opt">ham</button>
+<button class="opt">hun</button>
+</div><div class="fb" id="f5"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Po przyimku „med” stoi forma dopełnienia. Dla „on” jest to „ham”. „Hans” znaczy „jego” w sensie czyj (hans bil).</p></details>
+</section>
+<section class="task" data-id="6">
+<h2>6. Wybierz zaimek</h2>
+<p class="hint">Vi bor i Bergen. Vennene våre besøker ___ i juli.</p>
+<div class="opts" data-q="6" data-correct="oss" data-ok="Dobrze. Odwiedzają kogo? nas = oss.">
+<button class="opt">oss</button>
+<button class="opt">vi</button>
+<button class="opt">våre</button>
+</div><div class="fb" id="f6"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>„Vi” to „my” (podmiot), „oss” to „nas / nam”, „våre” to „nasi / nasze” (czyje).</p></details>
+</section>
+<section class="task" data-id="7">
+<h2>7. Wybierz zaimek</h2>
+<p class="hint">Kan du ringe ___ i morgen? Jeg er hjemme etter klokka fire.</p>
+<div class="opts" data-q="7" data-correct="meg" data-ok="Dobrze. Zadzwonić do kogo? do mnie = meg.">
+<button class="opt">jeg</button>
+<button class="opt">min</button>
+<button class="opt">meg</button>
+</div><div class="fb" id="f7"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>„Jeg” jest tylko podmiotem (ja). Po czasowniku, gdy pytamy „kogo?”, jest „meg”.</p></details>
+</section>
+<section class="task" data-id="8">
+<h2>8. Wybierz zaimek</h2>
+<p class="hint">Hvor er Lars og Erik? Jeg ser ___ ikke.</p>
+<div class="opts" data-q="8" data-correct="dem" data-ok="Dobrze. Widzę kogo? ich = dem. Krótki zaimek stoi przed „ikke”: Jeg ser dem ikke.">
+<button class="opt">dem</button>
+<button class="opt">de</button>
+<button class="opt">dere</button>
+</div><div class="fb" id="f8"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Lars i Erik to „oni”, ale tutaj są dopełnieniem (kogo widzę?), więc „dem”.</p></details>
+</section>
+<section class="task" data-id="9">
+<h2>9. Wybierz zaimek</h2>
+<p class="hint">Kari og jeg baker ei kake. ___ trenger mer mel.</p>
+<div class="opts" data-q="9" data-correct="Vi" data-ok="Dobrze. Kari i ja = my, a „my” coś robimy: Vi trenger.">
+<button class="opt">Oss</button>
+<button class="opt">Våre</button>
+<button class="opt">Vi</button>
+</div><div class="fb" id="f9"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Na początku zdania stoi podmiot: „vi”. „Oss” pojawia się po czasowniku albo przyimku.</p></details>
+</section>
+<section class="task" data-id="10">
+<h2>10. Wybierz zaimek</h2>
+<p class="hint">Du og Ola er så flinke! Jeg er glad i ___.</p>
+<div class="opts" data-q="10" data-correct="dere" data-ok="Dobrze. Mówisz do nich: lubię was = Jeg er glad i dere.">
+<button class="opt">dem</button>
+<button class="opt">dere</button>
+<button class="opt">de</button>
+</div><div class="fb" id="f10"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>„Du og Ola” to osoby, do których mówisz, czyli „wy”. Forma dopełnienia od „dere” to też „dere”.</p></details>
+</section>
+<section class="task" data-id="11">
+<h2>11. Wybierz zaimek</h2>
+<p class="hint">Jeg har ei ny bøtte. Jeg kjøpte ___ på Clas Ohlson.</p>
+<div class="opts" data-q="11" data-correct="den" data-ok="Dobrze. Bøtta to rzecz rodzaju żeńskiego, więc „den”.">
+<button class="opt">den</button>
+<button class="opt">det</button>
+<button class="opt">henne</button>
+</div><div class="fb" id="f11"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>O rzeczach mówimy „den” (rodzaj męski i żeński) albo „det” (rodzaj nijaki). „Henne” mówimy o kobiecie.</p></details>
+</section>
+<section class="task" data-id="12">
+<h2>12. Wybierz zaimek</h2>
+<p class="hint">Mamma til Silje er syk. Silje ringer til ___ hver dag.</p>
+<div class="opts" data-q="12" data-correct="henne" data-ok="Dobrze. Dzwoni do kogo? do niej = til henne.">
+<button class="opt">henne</button>
+<button class="opt">hun</button>
+<button class="opt">dem</button>
+</div><div class="fb" id="f12"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Po przyimku „til” stoi forma dopełnienia: henne.</p></details>
+</section>
+<h2 class="part">Część B: Wpisz zaimek</h2>
+<p class="partintro">Po polsku podane jest słowo, które ma się znaleźć w luce.</p>
+<section class="task" data-id="13">
+<h2>13. Uzupełnij</h2>
+<p class="hint">ich</p>
+<div class="inline sent">Kundene er hyggelige. Jeg liker <input type="text" id="t13" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> veldig godt.</div>
+<div class="row"><button class="btn" onclick="checkText(13,[&quot;dem&quot;],&quot;Dobrze. Lubię ich = Jeg liker dem.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(13)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f13"></div><div class="sol" id="s13">Wzorcowa odpowiedź: <b>dem</b></div>
+</section>
+<section class="task" data-id="14">
+<h2>14. Uzupełnij</h2>
+<p class="hint">was</p>
+<div class="inline sent">Takk for middagen! Neste gang inviterer vi <input type="text" id="t14" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(14,[&quot;dere&quot;],&quot;Dobrze. Zaprosimy was = vi inviterer dere.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(14)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f14"></div><div class="sol" id="s14">Wzorcowa odpowiedź: <b>dere</b></div>
+</section>
+<section class="task" data-id="15">
+<h2>15. Uzupełnij</h2>
+<p class="hint">nam</p>
+<div class="inline sent">Kan du gi <input type="text" id="t15" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> oppskriften på kaka?</div>
+<div class="row"><button class="btn" onclick="checkText(15,[&quot;oss&quot;],&quot;Dobrze. Daj nam = gi oss.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(15)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f15"></div><div class="sol" id="s15">Wzorcowa odpowiedź: <b>oss</b></div>
+</section>
+<section class="task" data-id="16">
+<h2>16. Uzupełnij</h2>
+<p class="hint">jej</p>
+<div class="inline sent">Ingrid har bursdag. Vi kjøpte en gave til <input type="text" id="t16" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(16,[&quot;henne&quot;],&quot;Dobrze. Prezent dla niej = en gave til henne.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(16)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f16"></div><div class="sol" id="s16">Wzorcowa odpowiedź: <b>henne</b></div>
+</section>
+<section class="task" data-id="17">
+<h2>17. Uzupełnij</h2>
+<p class="hint">go</p>
+<div class="inline sent">Sønnen min har en venn. Jeg kjører <input type="text" id="t17" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> hjem etter fotballen.</div>
+<div class="row"><button class="btn" onclick="checkText(17,[&quot;ham&quot;],&quot;Dobrze. Odwożę go = jeg kjører ham.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(17)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f17"></div><div class="sol" id="s17">Wzorcowa odpowiedź: <b>ham</b></div>
+</section>
+<section class="task" data-id="18">
+<h2>18. Uzupełnij</h2>
+<p class="hint">cię / do ciebie</p>
+<div class="inline sent">Jeg ringer <input type="text" id="t18" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> i kveld, ok?</div>
+<div class="row"><button class="btn" onclick="checkText(18,[&quot;deg&quot;],&quot;Dobrze. Zadzwonię do ciebie = Jeg ringer deg.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(18)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f18"></div><div class="sol" id="s18">Wzorcowa odpowiedź: <b>deg</b></div>
+</section>
+<section class="task" data-id="19">
+<h2>19. Uzupełnij</h2>
+<p class="hint">oni</p>
+<div class="inline sent">Hvor er barna? <input type="text" id="t19" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> leker i hagen.</div>
+<div class="row"><button class="btn" onclick="checkText(19,[&quot;de&quot;],&quot;Dobrze. Oni się bawią: De leker.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(19)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f19"></div><div class="sol" id="s19">Wzorcowa odpowiedź: <b>de</b></div>
+</section>
+<section class="task" data-id="20">
+<h2>20. Uzupełnij</h2>
+<p class="hint">wy</p>
+<div class="inline sent">Hvor bor <input type="text" id="t20" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> nå, i Oslo eller i Bergen?</div>
+<div class="row"><button class="btn" onclick="checkText(20,[&quot;dere&quot;],&quot;Dobrze. Gdzie wy mieszkacie = Hvor bor dere.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(20)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f20"></div><div class="sol" id="s20">Wzorcowa odpowiedź: <b>dere</b></div>
+</section>
+<section class="task" data-id="21">
+<h2>21. Uzupełnij</h2>
+<p class="hint">mnie</p>
+<div class="inline sent">Sjefen spurte <input type="text" id="t21" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> om jeg kan jobbe på lørdag.</div>
+<div class="row"><button class="btn" onclick="checkText(21,[&quot;meg&quot;],&quot;Dobrze. Zapytał mnie = spurte meg.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(21)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f21"></div><div class="sol" id="s21">Wzorcowa odpowiedź: <b>meg</b></div>
+</section>
+<section class="task" data-id="22">
+<h2>22. Uzupełnij</h2>
+<p class="hint">(dla) nich</p>
+<div class="inline sent">Familien Dahl er på ferie. Jeg vasker huset for <input type="text" id="t22" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> mens de er borte.</div>
+<div class="row"><button class="btn" onclick="checkText(22,[&quot;dem&quot;],&quot;Dobrze. Dla nich = for dem. Zwróć uwagę: zaraz potem „mens de er borte”, bo tam „de” jest podmiotem.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(22)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f22"></div><div class="sol" id="s22">Wzorcowa odpowiedź: <b>dem</b></div>
+</section>
+<section class="task" data-id="23">
+<h2>23. Uzupełnij</h2>
+<p class="hint">nas</p>
+<div class="inline sent">Læreren til sønnen min ringte <input type="text" id="t23" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> i går.</div>
+<div class="row"><button class="btn" onclick="checkText(23,[&quot;oss&quot;],&quot;Dobrze. Zadzwonił do nas = ringte oss.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(23)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f23"></div><div class="sol" id="s23">Wzorcowa odpowiedź: <b>oss</b></div>
+</section>
+<section class="task" data-id="24">
+<h2>24. Uzupełnij</h2>
+<p class="hint">(z) nią</p>
+<div class="inline sent">Silje svømmer hver mandag. Jeg svømmer ofte med <input type="text" id="t24" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(24,[&quot;henne&quot;],&quot;Dobrze. Z nią = med henne.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(24)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f24"></div><div class="sol" id="s24">Wzorcowa odpowiedź: <b>henne</b></div>
+</section>
+<section class="task" data-id="25">
+<h2>25. Uzupełnij</h2>
+<p class="hint">(z) nimi</p>
+<div class="inline sent">Erik og Lars spiller fotball. Sønnen min spiller med <input type="text" id="t25" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(25,[&quot;dem&quot;],&quot;Dobrze. Z nimi = med dem.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(25)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f25"></div><div class="sol" id="s25">Wzorcowa odpowiedź: <b>dem</b></div>
+</section>
+<section class="task" data-id="26">
+<h2>26. Uzupełnij</h2>
+<p class="hint">ty</p>
+<div class="inline sent">Kan <input type="text" id="t26" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> hjelpe meg med vinduene?</div>
+<div class="row"><button class="btn" onclick="checkText(26,[&quot;du&quot;],&quot;Dobrze. Pytanie: czy ty możesz = Kan du.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(26)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f26"></div><div class="sol" id="s26">Wzorcowa odpowiedź: <b>du</b></div>
+</section>
+<h2 class="part">Część C: Zamień imiona na zaimek</h2>
+<p class="partintro">Przepisz resztę zdania z zaimkiem zamiast imion.</p>
+<section class="task" data-id="27">
+<h2>27. Zamień imiona na zaimek</h2>
+<p class="hint">Zamień: Kari og Nora</p>
+<p class="given">Jeg hjelper Kari og Nora med leksene.</p>
+<div class="rw"><span>Jeg hjelper</span><input type="text" id="t27" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(27,[&quot;dem med leksene&quot;],&quot;Dobrze. Kari og Nora → dem.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(27)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f27"></div><div class="sol" id="s27">Wzorcowa odpowiedź: <b>Jeg hjelper dem med leksene.</b></div>
+</section>
+<section class="task" data-id="28">
+<h2>28. Zamień imiona na zaimek</h2>
+<p class="hint">Zamień: Ola og Kari</p>
+<p class="given">Ola og Kari kommer klokka seks.</p>
+<div class="rw"><span></span><input type="text" id="t28" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(28,[&quot;de kommer klokka seks&quot;],&quot;Dobrze. Na początku jako podmiot: De.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(28)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f28"></div><div class="sol" id="s28">Wzorcowa odpowiedź: <b>De kommer klokka seks.</b></div>
+</section>
+<section class="task" data-id="29">
+<h2>29. Zamień imiona na zaimek</h2>
+<p class="hint">Zamień: Ingrid</p>
+<p class="given">Vi besøkte Ingrid i Trondheim.</p>
+<div class="rw"><span>Vi besøkte</span><input type="text" id="t29" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(29,[&quot;henne i trondheim&quot;],&quot;Dobrze. Ingrid → henne.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(29)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f29"></div><div class="sol" id="s29">Wzorcowa odpowiedź: <b>Vi besøkte henne i Trondheim.</b></div>
+</section>
+<section class="task" data-id="30">
+<h2>30. Zamień imiona na zaimek</h2>
+<p class="hint">Zamień: sønnen min</p>
+<p class="given">Jeg snakket med sønnen min i går.</p>
+<div class="rw"><span>Jeg snakket med</span><input type="text" id="t30" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(30,[&quot;ham i går&quot;],&quot;Dobrze. Sønnen min → ham.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(30)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f30"></div><div class="sol" id="s30">Wzorcowa odpowiedź: <b>Jeg snakket med ham i går.</b></div>
+</section>
+<section class="task" data-id="31">
+<h2>31. Zamień imiona na zaimek</h2>
+<p class="hint">Zamień: Silje og jeg</p>
+<p class="given">Silje og jeg svømmer på mandag.</p>
+<div class="rw"><span></span><input type="text" id="t31" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(31,[&quot;vi svømmer på mandag&quot;],&quot;Dobrze. Silje og jeg → vi.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(31)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f31"></div><div class="sol" id="s31">Wzorcowa odpowiedź: <b>Vi svømmer på mandag.</b></div>
+</section>
+<section class="task" data-id="32">
+<h2>32. Zamień imiona na zaimek</h2>
+<p class="hint">Zamień: Kari og meg</p>
+<p class="given">Kunden ga Kari og meg nøklene.</p>
+<div class="rw"><span>Kunden ga</span><input type="text" id="t32" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(32,[&quot;oss nøklene&quot;],&quot;Dobrze. Kari og meg → oss.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(32)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f32"></div><div class="sol" id="s32">Wzorcowa odpowiedź: <b>Kunden ga oss nøklene.</b></div>
+</section>
+<section class="task" data-id="33">
+<h2>33. Zamień imiona na zaimek</h2>
+<p class="hint">Zamień: Lars og Erik</p>
+<p class="given">Ser du Lars og Erik?</p>
+<div class="rw"><span>Ser du</span><input type="text" id="t33" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(33,[&quot;dem&quot;],&quot;Dobrze. Lars og Erik → dem.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(33)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f33"></div><div class="sol" id="s33">Wzorcowa odpowiedź: <b>Ser du dem?</b></div>
+</section>
+<section class="task" data-id="34">
+<h2>34. Zamień imiona na zaimek</h2>
+<p class="hint">Zamień: deg og Ola</p>
+<p class="given">Jeg skal lage kake til deg og Ola.</p>
+<div class="rw"><span>Jeg skal lage kake til</span><input type="text" id="t34" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(34,[&quot;dere&quot;],&quot;Dobrze. Deg og Ola (do kogo mówisz) → dere.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(34)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f34"></div><div class="sol" id="s34">Wzorcowa odpowiedź: <b>Jeg skal lage kake til dere.</b></div>
+</section>
+<h2 class="part">Część D: Ułóż zdanie</h2>
+<p class="partintro">Klikaj słowa w odpowiedniej kolejności.</p>
+<section class="task" data-id="35">
+<h2>35. Ułóż zdanie</h2>
+<p class="hint">Ich nie znam.</p>
+<div class="ord" id="o35"><div class="line" id="l35" aria-label="Twoje zdanie"></div><div class="tiles" id="p35">
+<button class="tile" onclick="pick(35,this)">Jeg</button>
+<button class="tile" onclick="pick(35,this)">ikke</button>
+<button class="tile" onclick="pick(35,this)">kjenner</button>
+<button class="tile" onclick="pick(35,this)">dem</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(35,[&quot;Jeg kjenner dem ikke&quot;],&quot;Dobrze. Krótki zaimek stoi przed „ikke”.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(35)">Od nowa</button><button class="ghost" onclick="showSol(35)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f35"></div><div class="sol" id="s35">Wzorcowa odpowiedź: <b>Jeg kjenner dem ikke</b></div>
+</section>
+<section class="task" data-id="36">
+<h2>36. Ułóż zdanie</h2>
+<p class="hint">Czy możesz nam pomóc?</p>
+<div class="ord" id="o36"><div class="line" id="l36" aria-label="Twoje zdanie"></div><div class="tiles" id="p36">
+<button class="tile" onclick="pick(36,this)">oss</button>
+<button class="tile" onclick="pick(36,this)">du</button>
+<button class="tile" onclick="pick(36,this)">Kan</button>
+<button class="tile" onclick="pick(36,this)">hjelpe</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(36,[&quot;Kan du hjelpe oss&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(36)">Od nowa</button><button class="ghost" onclick="showSol(36)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f36"></div><div class="sol" id="s36">Wzorcowa odpowiedź: <b>Kan du hjelpe oss</b></div>
+</section>
+<section class="task" data-id="37">
+<h2>37. Ułóż zdanie</h2>
+<p class="hint">Wczoraj go spotkałam.</p>
+<div class="ord" id="o37"><div class="line" id="l37" aria-label="Twoje zdanie"></div><div class="tiles" id="p37">
+<button class="tile" onclick="pick(37,this)">I</button>
+<button class="tile" onclick="pick(37,this)">traff</button>
+<button class="tile" onclick="pick(37,this)">jeg</button>
+<button class="tile" onclick="pick(37,this)">går</button>
+<button class="tile" onclick="pick(37,this)">ham</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(37,[&quot;I går traff jeg ham&quot;],&quot;Dobrze. Po „i går” czasownik, potem podmiot.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(37)">Od nowa</button><button class="ghost" onclick="showSol(37)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f37"></div><div class="sol" id="s37">Wzorcowa odpowiedź: <b>I går traff jeg ham</b></div>
+</section>
+<section class="task" data-id="38">
+<h2>38. Ułóż zdanie</h2>
+<p class="hint">Lubimy was bardzo.</p>
+<div class="ord" id="o38"><div class="line" id="l38" aria-label="Twoje zdanie"></div><div class="tiles" id="p38">
+<button class="tile" onclick="pick(38,this)">Vi</button>
+<button class="tile" onclick="pick(38,this)">dere</button>
+<button class="tile" onclick="pick(38,this)">godt</button>
+<button class="tile" onclick="pick(38,this)">liker</button>
+<button class="tile" onclick="pick(38,this)">veldig</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(38,[&quot;Vi liker dere veldig godt&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(38)">Od nowa</button><button class="ghost" onclick="showSol(38)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f38"></div><div class="sol" id="s38">Wzorcowa odpowiedź: <b>Vi liker dere veldig godt</b></div>
+</section>
+<section class="task" data-id="39">
+<h2>39. Ułóż zdanie</h2>
+<p class="hint">Ona często do nich dzwoni.</p>
+<div class="ord" id="o39"><div class="line" id="l39" aria-label="Twoje zdanie"></div><div class="tiles" id="p39">
+<button class="tile" onclick="pick(39,this)">ringer</button>
+<button class="tile" onclick="pick(39,this)">Hun</button>
+<button class="tile" onclick="pick(39,this)">dem</button>
+<button class="tile" onclick="pick(39,this)">ofte</button>
+<button class="tile" onclick="pick(39,this)">til</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(39,[&quot;Hun ringer ofte til dem&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(39)">Od nowa</button><button class="ghost" onclick="showSol(39)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f39"></div><div class="sol" id="s39">Wzorcowa odpowiedź: <b>Hun ringer ofte til dem</b></div>
+</section>
+<section class="task" data-id="40">
+<h2>40. Ułóż zdanie</h2>
+<p class="hint">Dlaczego nie zadzwoniłeś do mnie?</p>
+<div class="ord" id="o40"><div class="line" id="l40" aria-label="Twoje zdanie"></div><div class="tiles" id="p40">
+<button class="tile" onclick="pick(40,this)">meg</button>
+<button class="tile" onclick="pick(40,this)">til</button>
+<button class="tile" onclick="pick(40,this)">du</button>
+<button class="tile" onclick="pick(40,this)">Hvorfor</button>
+<button class="tile" onclick="pick(40,this)">ringte</button>
+<button class="tile" onclick="pick(40,this)">ikke</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(40,[&quot;Hvorfor ringte du ikke til meg&quot;],&quot;Dobrze. W pytaniu czasownik, potem podmiot, potem „ikke”.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(40)">Od nowa</button><button class="ghost" onclick="showSol(40)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f40"></div><div class="sol" id="s40">Wzorcowa odpowiedź: <b>Hvorfor ringte du ikke til meg</b></div>
+</section>
+  <div class="done" id="done"><h2>Wszystko zrobione: 40 / 40</h2><p>Pokaż ten wynik lektorce na następnej lekcji.</p></div>
+</main>
+<script>
+const TOTAL=40;const solved=new Set();
+function mark(n,ok,msg){
+  const f=document.getElementById('f'+n);
+  f.className='fb '+(ok?'ok':'bad');f.textContent=msg;
+  if(ok)solved.add(n);
+  document.getElementById('score').textContent=solved.size;
+  document.getElementById('done').style.display=solved.size===TOTAL?'block':'none';
+}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:"«»„”'’]/g,' ').replace(/\s+/g,' ').trim()}
+function checkText(n,answers,okMsg){
+  const v=norm(document.getElementById('t'+n).value);
+  if(!v){mark(n,false,'Wpisz odpowiedź.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź formę i szyk, spróbuj ponownie albo kliknij „Pokaż odpowiedź”.');
+}
+function showSol(n){document.getElementById('s'+n).style.display='block'}
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const n=+g.dataset.q, ok=b.textContent===g.dataset.correct;
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));
+    b.classList.add(ok?'ok':'bad');
+    if(ok)g.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    mark(n,ok,ok?g.dataset.ok:'Jeszcze nie. Spróbuj inną opcję.');
+  }));
+});
+function checkMatch(n,key){
+  let good=0;const all=Object.keys(key).length;
+  for(const id in key){const s=document.getElementById(id);const ok=s.value===key[id];if(ok)good++;
+    s.style.borderColor=s.value?(ok?'var(--ok)':'var(--bad)'):'var(--border)';}
+  mark(n,good===all,good===all?'Dobrze. Wszystkie pary pasują.':'Poprawnie: '+good+' z '+all+'. Popraw zaznaczone na czerwono.');
+}
+function pick(n,b){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);(b.parentNode===l?p:l).appendChild(b)}
+function clearOrder(n){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);[...l.children].forEach(b=>p.appendChild(b))}
+function checkOrder(n,answers,okMsg){
+  const v=norm([...document.getElementById('l'+n).children].map(b=>b.textContent).join(' '));
+  if(!v){mark(n,false,'Kliknij słowa w poprawnej kolejności.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź, gdzie stoi czasownik, i spróbuj ponownie.');
+}
+</script>
+
+</body>
+</html>
