@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ćwiczenia B1 Norskling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --natt:#0D1F2D;--fjord:#1B4F72;--is:#00B4D8;--polarlys:#90E0EF;--skygge:#4A6070;
+  --border:#E2EDF2;--tint:#EAF7FB;--card:#FFFFFF;--bg1:#F7FBFD;--bg2:#EFF7FA;
+  --ok:#1E7F4F;--okbg:#E6F5EC;--bad:#B3261E;--badbg:#FCEBEA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+    --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+  }
+}
+:root[data-theme="dark"]{
+  --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+  --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);background-color:var(--bg1);
+  font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--skygge);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:100px;
+  padding:6px 14px;color:var(--natt);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--is)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:clamp(1.8rem,5vw,2.6rem);
+  line-height:1.12;letter-spacing:-.035em;margin:18px 0 10px}
+h1 span{background-image:linear-gradient(transparent 82%,var(--polarlys) 82%,var(--polarlys) 100%,transparent 100%)}
+.bar{width:88px;height:4px;border-radius:2px;background:var(--is);margin:0 0 18px}
+.intro{margin:0 0 28px}
+.progress{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:14px 22px;margin-bottom:20px;color:var(--natt);font-weight:600}
+.progress b{font-family:"Space Grotesk",sans-serif;font-size:1.3rem}
+.task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.task h2{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:1.15rem;letter-spacing:-.01em;margin:0 0 4px}
+.task .hint{font-size:.9rem;margin:0 0 14px}
+.sent{color:var(--natt);font-size:1.1rem;margin:0 0 12px}
+input[type=text],select{font:inherit;font-size:1rem;color:var(--natt);background:var(--card);border:1.5px solid var(--border);
+  border-radius:8px;padding:8px 12px;min-width:120px}
+input[type=text]:focus,select:focus{outline:2px solid var(--is);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);
+  border-radius:8px;padding:10px 18px;min-height:44px}
+.opt:hover{border-color:var(--is)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.match .w{color:var(--natt);font-weight:600}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--fjord);color:#fff;border:0;border-radius:8px;padding:11px 24px;
+  margin-top:14px;min-height:44px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,79,114,.22)}
+:root[data-theme="dark"] .btn{color:#0B1822}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0B1822}}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);
+  border-radius:16px;padding:24px;color:var(--natt)}
+.done h2{font-family:"Space Grotesk",sans-serif;margin:0 0 6px}
+@media (max-width:600px){.wrap{padding-top:28px}.match{grid-template-columns:1fr}.btn{width:100%}}
+
+.sent b{color:var(--natt);text-decoration:underline;text-decoration-color:var(--is);text-decoration-thickness:2px}
+.given{color:var(--natt);font-size:1.05rem;margin:0 0 8px;padding:10px 14px;background:var(--tint);border-radius:8px}
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--natt);font-size:1.05rem}
+.rw input[type=text]{flex:1 1 260px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{margin-top:14px}
+.ghost{font:inherit;font-size:.95rem;cursor:pointer;background:none;border:1.5px solid var(--border);color:var(--fjord);
+  border-radius:8px;padding:10px 16px;margin-top:14px;min-height:44px}
+.sol{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--natt);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.meta span{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:.85rem;color:var(--natt)}
+.text{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);border-radius:16px;padding:22px;margin-bottom:20px;color:var(--natt)}
+.text h2{font-family:"Space Grotesk",sans-serif;margin:0 0 8px;font-size:1.2rem}
+.text p{margin:0 0 10px}
+.part{font-family:"Space Grotesk",sans-serif;color:var(--natt);font-size:1.4rem;letter-spacing:-.02em;margin:40px 0 6px;padding-top:12px;border-top:2px solid var(--border)}
+.partintro{margin:0 0 16px}
+.progress{position:sticky;top:8px;z-index:5}
+.ord .line{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1.5px dashed var(--border);border-radius:8px;margin-bottom:10px}
+.ord .tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;min-height:44px}
+.tile:hover{border-color:var(--is)}
+.ord .line .tile{background:var(--card);border-color:var(--is)}
+</style>
+
+<style>.why{margin-top:12px}.why summary{cursor:pointer;color:var(--fjord);font-weight:600;font-size:.92rem;min-height:32px}.why p{background:var(--tint);border-radius:8px;padding:10px 14px;margin:6px 0 0;color:var(--natt)}</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="pill">Norskling · B1 · Lekcja 4</span>
+  <h1>Katter: <span>stopniowanie przymiotników</span></h1>
+  <div class="bar"></div>
+  <p class="intro">W zestawie: stopień wyższy i najwyższy, formy nieregularne, mer / mest, enn, som, av, jo … jo, tłumaczenie zdań, poprawianie błędów, układanie zdań.</p>
+  <div class="meta"><span>Gramatyka</span><span>ok. 40 min</span><span>51 zadań</span></div>
+  <div class="progress"><span>Twój wynik</span><b><span id="score">0</span> / 51</b></div>
+<h2 class="part">Część A: wpisz właściwą formę</h2>
+<section class="task" data-id="1">
+<h2>1. Uzupełnij</h2>
+<p class="hint">(stor)</p>
+<div class="inline sent">Hannkatten er <input type="text" id="t1" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn hunnkatten.</div>
+<div class="row"><button class="btn" onclick="checkText(1,[&quot;større&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(1)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f1"></div><div class="sol" id="s1">Wzorcowa odpowiedź: <b>større</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Stor – større – størst (nieregularne).</p></details>
+</section>
+<section class="task" data-id="2">
+<h2>2. Uzupełnij</h2>
+<p class="hint">(liten)</p>
+<div class="inline sent">Kattungen er den <input type="text" id="t2" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> i huset.</div>
+<div class="row"><button class="btn" onclick="checkText(2,[&quot;minste&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(2)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f2"></div><div class="sol" id="s2">Wzorcowa odpowiedź: <b>minste</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Liten – mindre – minst; forma określona: den minste.</p></details>
+</section>
+<section class="task" data-id="3">
+<h2>3. Uzupełnij</h2>
+<p class="hint">(gammel)</p>
+<div class="inline sent">Den grå katten er tre år <input type="text" id="t3" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn den hvite.</div>
+<div class="row"><button class="btn" onclick="checkText(3,[&quot;eldre&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(3)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f3"></div><div class="sol" id="s3">Wzorcowa odpowiedź: <b>eldre</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gammel – eldre – eldst.</p></details>
+</section>
+<section class="task" data-id="4">
+<h2>4. Uzupełnij</h2>
+<p class="hint">(ung)</p>
+<div class="inline sent">Den <input type="text" id="t4" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> katten er bare seks måneder.</div>
+<div class="row"><button class="btn" onclick="checkText(4,[&quot;yngste&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(4)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f4"></div><div class="sol" id="s4">Wzorcowa odpowiedź: <b>yngste</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Ung – yngre – yngst; den yngste.</p></details>
+</section>
+<section class="task" data-id="5">
+<h2>5. Uzupełnij</h2>
+<p class="hint">(god)</p>
+<div class="inline sent">Våtfôr er ofte <input type="text" id="t5" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> for katter som drikker lite.</div>
+<div class="row"><button class="btn" onclick="checkText(5,[&quot;bedre&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(5)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f5"></div><div class="sol" id="s5">Wzorcowa odpowiedź: <b>bedre</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>God – bedre – best.</p></details>
+</section>
+<section class="task" data-id="6">
+<h2>6. Uzupełnij</h2>
+<p class="hint">(mange)</p>
+<div class="inline sent">Det bor <input type="text" id="t6" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> katter i byen enn på landet.</div>
+<div class="row"><button class="btn" onclick="checkText(6,[&quot;flere&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(6)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f6"></div><div class="sol" id="s6">Wzorcowa odpowiedź: <b>flere</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Mange – flere – flest.</p></details>
+</section>
+<section class="task" data-id="7">
+<h2>7. Uzupełnij</h2>
+<p class="hint">(lang)</p>
+<div class="inline sent">Maine coon har <input type="text" id="t7" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> pels enn de fleste andre katter.</div>
+<div class="row"><button class="btn" onclick="checkText(7,[&quot;lengre&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(7)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f7"></div><div class="sol" id="s7">Wzorcowa odpowiedź: <b>lengre</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Lang – lengre – lengst.</p></details>
+</section>
+<section class="task" data-id="8">
+<h2>8. Uzupełnij</h2>
+<p class="hint">(tung)</p>
+<div class="inline sent">Den svarte katten er <input type="text" id="t8" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> av alle.</div>
+<div class="row"><button class="btn" onclick="checkText(8,[&quot;tyngst&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(8)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f8"></div><div class="sol" id="s8">Wzorcowa odpowiedź: <b>tyngst</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Tung – tyngre – tyngst. „Av alle” → forma nieokreślona po være: er tyngst.</p></details>
+</section>
+<section class="task" data-id="9">
+<h2>9. Uzupełnij</h2>
+<p class="hint">(få)</p>
+<div class="inline sent">Innekatter har <input type="text" id="t9" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> lopper enn utekatter.</div>
+<div class="row"><button class="btn" onclick="checkText(9,[&quot;færre&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(9)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f9"></div><div class="sol" id="s9">Wzorcowa odpowiedź: <b>færre</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Få – færre – færrest.</p></details>
+</section>
+<section class="task" data-id="10">
+<h2>10. Uzupełnij</h2>
+<p class="hint">(lite)</p>
+<div class="inline sent">Den gamle katten spiser <input type="text" id="t10" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn før.</div>
+<div class="row"><button class="btn" onclick="checkText(10,[&quot;mindre&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(10)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f10"></div><div class="sol" id="s10">Wzorcowa odpowiedź: <b>mindre</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Lite (mało, z rzeczownikami niepoliczalnymi) – mindre – minst.</p></details>
+</section>
+<section class="task" data-id="11">
+<h2>11. Uzupełnij</h2>
+<p class="hint">(mye)</p>
+<div class="inline sent">Om vinteren sover katten <input type="text" id="t11" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn om sommeren.</div>
+<div class="row"><button class="btn" onclick="checkText(11,[&quot;mer&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(11)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f11"></div><div class="sol" id="s11">Wzorcowa odpowiedź: <b>mer</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Mye – mer – mest.</p></details>
+</section>
+<section class="task" data-id="12">
+<h2>12. Uzupełnij</h2>
+<p class="hint">(dårlig)</p>
+<div class="inline sent">Hun hører <input type="text" id="t12" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> nå som hun er blitt gammel.</div>
+<div class="row"><button class="btn" onclick="checkText(12,[&quot;dårligere&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(12)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f12"></div><div class="sol" id="s12">Wzorcowa odpowiedź: <b>dårligere</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Dårlig – dårligere – dårligst.</p></details>
+</section>
+<section class="task" data-id="13">
+<h2>13. Uzupełnij</h2>
+<p class="hint">(rask)</p>
+<div class="inline sent">Den unge katten er <input type="text" id="t13" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn den gamle når de leker.</div>
+<div class="row"><button class="btn" onclick="checkText(13,[&quot;raskere&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(13)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f13"></div><div class="sol" id="s13">Wzorcowa odpowiedź: <b>raskere</b></div>
+</section>
+<section class="task" data-id="14">
+<h2>14. Uzupełnij</h2>
+<p class="hint">(myk)</p>
+<div class="inline sent">Den hvite katten har den <input type="text" id="t14" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> pelsen.</div>
+<div class="row"><button class="btn" onclick="checkText(14,[&quot;mykeste&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(14)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f14"></div><div class="sol" id="s14">Wzorcowa odpowiedź: <b>mykeste</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Myk – mykere – mykest; den mykeste pelsen.</p></details>
+</section>
+<section class="task" data-id="15">
+<h2>15. Uzupełnij</h2>
+<p class="hint">(rolig)</p>
+<div class="inline sent">Om kvelden er katten mye <input type="text" id="t15" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn om morgenen.</div>
+<div class="row"><button class="btn" onclick="checkText(15,[&quot;roligere&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(15)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f15"></div><div class="sol" id="s15">Wzorcowa odpowiedź: <b>roligere</b></div>
+</section>
+<section class="task" data-id="16">
+<h2>16. Uzupełnij</h2>
+<p class="hint">(lat)</p>
+<div class="inline sent">Den eldste katten er også den <input type="text" id="t16" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(16,[&quot;lateste&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(16)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f16"></div><div class="sol" id="s16">Wzorcowa odpowiedź: <b>lateste</b></div>
+</section>
+<section class="task" data-id="17">
+<h2>17. Uzupełnij</h2>
+<p class="hint">(nysgjerrig)</p>
+<div class="inline sent">Kattunger er <input type="text" id="t17" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn voksne katter.</div>
+<div class="row"><button class="btn" onclick="checkText(17,[&quot;mer nysgjerrige&quot;, &quot;nysgjerrigere&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(17)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f17"></div><div class="sol" id="s17">Wzorcowa odpowiedź: <b>mer nysgjerrige</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Oba warianty są poprawne: mer nysgjerrige / nysgjerrigere. Kattunger (l. mnoga) → -e.</p></details>
+</section>
+<section class="task" data-id="18">
+<h2>18. Uzupełnij</h2>
+<p class="hint">(praktisk)</p>
+<div class="inline sent">Et klorestativ er <input type="text" id="t18" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn et klorebrett for en stor katt.</div>
+<div class="row"><button class="btn" onclick="checkText(18,[&quot;mer praktisk&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(18)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f18"></div><div class="sol" id="s18">Wzorcowa odpowiedź: <b>mer praktisk</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Przymiotniki na -isk stopniujemy z mer / mest.</p></details>
+</section>
+<section class="task" data-id="19">
+<h2>19. Uzupełnij</h2>
+<p class="hint">(typisk)</p>
+<div class="inline sent">Å sove i en pappeske er det <input type="text" id="t19" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> katter gjør.</div>
+<div class="row"><button class="btn" onclick="checkText(19,[&quot;mest typiske&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(19)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f19"></div><div class="sol" id="s19">Wzorcowa odpowiedź: <b>mest typiske</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Na -isk: mest typisk; po „det” forma określona: det mest typiske.</p></details>
+</section>
+<section class="task" data-id="20">
+<h2>20. Uzupełnij</h2>
+<p class="hint">(interessant)</p>
+<div class="inline sent">Den <input type="text" id="t20" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> boka om katter har jeg lånt på biblioteket.</div>
+<div class="row"><button class="btn" onclick="checkText(20,[&quot;mest interessante&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(20)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f20"></div><div class="sol" id="s20">Wzorcowa odpowiedź: <b>mest interessante</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Długie przymiotniki: mer / mest; den mest interessante boka.</p></details>
+</section>
+<section class="task" data-id="21">
+<h2>21. Uzupełnij</h2>
+<p class="hint">(kjent)</p>
+<div class="inline sent">Maine coon er en av de <input type="text" id="t21" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> katterasene i verden.</div>
+<div class="row"><button class="btn" onclick="checkText(21,[&quot;mest kjente&quot;, &quot;best kjente&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(21)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f21"></div><div class="sol" id="s21">Wzorcowa odpowiedź: <b>mest kjente</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Imiesłowy (kjent) stopniujemy z mer / mest.</p></details>
+</section>
+<section class="task" data-id="22">
+<h2>22. Uzupełnij</h2>
+<p class="hint">(kosete)</p>
+<div class="inline sent">Den grå katten er <input type="text" id="t22" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn den svarte.</div>
+<div class="row"><button class="btn" onclick="checkText(22,[&quot;mer kosete&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(22)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f22"></div><div class="sol" id="s22">Wzorcowa odpowiedź: <b>mer kosete</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Przymiotniki zakończone na -e stopniujemy z mer / mest: mer kosete.</p></details>
+</section>
+<h2 class="part">Część B: enn, som, av</h2>
+<section class="task" data-id="23">
+<h2>23. Wybierz</h2>
+<p class="hint">Den hvite katten er like stor ___ den grå.</p>
+<div class="opts" data-q="23" data-correct="som" data-ok="Dobrze.">
+<button class="opt">som</button>
+<button class="opt">enn</button>
+<button class="opt">av</button>
+<button class="opt">for</button>
+</div><div class="fb" id="f23"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Like + przymiotnik + som = tak samo … jak.</p></details>
+</section>
+<section class="task" data-id="24">
+<h2>24. Wybierz</h2>
+<p class="hint">Den grå katten er større ___ den hvite.</p>
+<div class="opts" data-q="24" data-correct="enn" data-ok="Dobrze.">
+<button class="opt">enn</button>
+<button class="opt">som</button>
+<button class="opt">av</button>
+<button class="opt">til</button>
+</div><div class="fb" id="f24"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Stopień wyższy + enn = niż.</p></details>
+</section>
+<section class="task" data-id="25">
+<h2>25. Wybierz</h2>
+<p class="hint">Han er den mest kosete ___ alle kattene.</p>
+<div class="opts" data-q="25" data-correct="av" data-ok="Dobrze.">
+<button class="opt">av</button>
+<button class="opt">enn</button>
+<button class="opt">som</button>
+<button class="opt">i</button>
+</div><div class="fb" id="f25"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Najwyższy + av alle = ze wszystkich.</p></details>
+</section>
+<section class="task" data-id="26">
+<h2>26. Wybierz</h2>
+<p class="hint">Hun er ikke så sky ___ hun var før.</p>
+<div class="opts" data-q="26" data-correct="som" data-ok="Dobrze.">
+<button class="opt">som</button>
+<button class="opt">enn</button>
+<button class="opt">av</button>
+<button class="opt">at</button>
+</div><div class="fb" id="f26"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Ikke så … som = nie tak … jak.</p></details>
+</section>
+<section class="task" data-id="27">
+<h2>27. Wybierz</h2>
+<p class="hint">Dette er den ___ katten jeg har sett!</p>
+<div class="opts" data-q="27" data-correct="største" data-ok="Dobrze.">
+<button class="opt">største</button>
+<button class="opt">størst</button>
+<button class="opt">større</button>
+<button class="opt">stor</button>
+</div><div class="fb" id="f27"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Den + forma najwyższa + rzeczownik → końcówka -e.</p></details>
+</section>
+<section class="task" data-id="28">
+<h2>28. Wybierz</h2>
+<p class="hint">Av alle kattene er hun ___.</p>
+<div class="opts" data-q="28" data-correct="minst" data-ok="Dobrze.">
+<button class="opt">minst</button>
+<button class="opt">minste</button>
+<button class="opt">mindre</button>
+<button class="opt">liten</button>
+</div><div class="fb" id="f28"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Bez rzeczownika po „er” forma nieokreślona: er minst.</p></details>
+</section>
+<section class="task" data-id="29">
+<h2>29. Wybierz</h2>
+<p class="hint">Kattene blir ___ og ___ for hver dag.</p>
+<div class="opts" data-q="29" data-correct="større / større" data-ok="Dobrze.">
+<button class="opt">større / større</button>
+<button class="opt">stor / større</button>
+<button class="opt">større / størst</button>
+<button class="opt">størst / størst</button>
+</div><div class="fb" id="f29"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Większy i większy = større og større.</p></details>
+</section>
+<section class="task" data-id="30">
+<h2>30. Wybierz</h2>
+<p class="hint">Jo eldre katten blir, ___ sover den.</p>
+<div class="opts" data-q="30" data-correct="jo mer" data-ok="Dobrze.">
+<button class="opt">jo mer</button>
+<button class="opt">jo mest</button>
+<button class="opt">desto mest</button>
+<button class="opt">mer</button>
+</div><div class="fb" id="f30"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Jo … jo / desto … = im …, tym ….</p></details>
+</section>
+<h2 class="part">Część C: przetłumacz zdania</h2>
+<section class="task" data-id="31">
+<h2>31. Przetłumacz na norweski</h2>
+<p class="given">Mój kot jest starszy niż kot córki.</p>
+<div class="rw"><span>Katten min</span><input type="text" id="t31" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(31,[&quot;er eldre enn katten til datteren min&quot;, &quot;er eldre enn datterens katt&quot;, &quot;er eldre enn katten til dattera mi&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(31)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f31"></div><div class="sol" id="s31">Wzorcowa odpowiedź: <b>Katten min er eldre enn katten til datteren min.</b></div>
+</section>
+<section class="task" data-id="32">
+<h2>32. Przetłumacz na norweski</h2>
+<p class="given">Najmniejszy kot je najwięcej.</p>
+<div class="rw"><span>Den minste katten</span><input type="text" id="t32" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(32,[&quot;spiser mest&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(32)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f32"></div><div class="sol" id="s32">Wzorcowa odpowiedź: <b>Den minste katten spiser mest.</b></div>
+</section>
+<section class="task" data-id="33">
+<h2>33. Przetłumacz na norweski</h2>
+<p class="given">Kotka jest spokojniejsza niż kocur.</p>
+<div class="rw"><span>Hunnkatten</span><input type="text" id="t33" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(33,[&quot;er roligere enn hannkatten&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(33)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f33"></div><div class="sol" id="s33">Wzorcowa odpowiedź: <b>Hunnkatten er roligere enn hannkatten.</b></div>
+</section>
+<section class="task" data-id="34">
+<h2>34. Przetłumacz na norweski</h2>
+<p class="given">Ten szary kot to najbardziej przytulaśny kot, jakiego znam.</p>
+<div class="rw"><span>Den grå katten</span><input type="text" id="t34" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(34,[&quot;er den mest kosete katten jeg kjenner&quot;, &quot;er den mest kosete katten som jeg kjenner&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(34)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f34"></div><div class="sol" id="s34">Wzorcowa odpowiedź: <b>Den grå katten er den mest kosete katten jeg kjenner.</b></div>
+</section>
+<section class="task" data-id="35">
+<h2>35. Przetłumacz na norweski</h2>
+<p class="given">Koty są bardziej niezależne niż psy.</p>
+<div class="rw"><span>Katter</span><input type="text" id="t35" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(35,[&quot;er mer selvstendige enn hunder&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(35)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f35"></div><div class="sol" id="s35">Wzorcowa odpowiedź: <b>Katter er mer selvstendige enn hunder.</b></div>
+</section>
+<section class="task" data-id="36">
+<h2>36. Przetłumacz na norweski</h2>
+<p class="given">Nowa karma jest lepsza niż stara.</p>
+<div class="rw"><span>Det nye fôret</span><input type="text" id="t36" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(36,[&quot;er bedre enn det gamle&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(36)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f36"></div><div class="sol" id="s36">Wzorcowa odpowiedź: <b>Det nye fôret er bedre enn det gamle.</b></div>
+</section>
+<section class="task" data-id="37">
+<h2>37. Przetłumacz na norweski</h2>
+<p class="given">Im starszy kot, tym więcej śpi.</p>
+<div class="rw"><span>Jo eldre katten er,</span><input type="text" id="t37" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(37,[&quot;jo mer sover den&quot;, &quot;desto mer sover den&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(37)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f37"></div><div class="sol" id="s37">Wzorcowa odpowiedź: <b>Jo eldre katten er, jo mer sover den.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Jo eldre …, jo mer + czasownik + podmiot (inwersja).</p></details>
+</section>
+<section class="task" data-id="38">
+<h2>38. Przetłumacz na norweski</h2>
+<p class="given">Mój kot nie jest tak ciekawski jak kot sąsiadów.</p>
+<div class="rw"><span>Katten min</span><input type="text" id="t38" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(38,[&quot;er ikke så nysgjerrig som katten til naboene&quot;, &quot;er ikke like nysgjerrig som katten til naboene&quot;, &quot;er ikke så nysgjerrig som naboenes katt&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(38)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f38"></div><div class="sol" id="s38">Wzorcowa odpowiedź: <b>Katten min er ikke så nysgjerrig som katten til naboene.</b></div>
+</section>
+<section class="task" data-id="39">
+<h2>39. Przetłumacz na norweski</h2>
+<p class="given">Która kotka jest najbardziej towarzyska?</p>
+<div class="rw"><span>Hvilken</span><input type="text" id="t39" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(39,[&quot;katt er mest sosial&quot;, &quot;hunnkatt er mest sosial&quot;, &quot;av kattene er mest sosial&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(39)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f39"></div><div class="sol" id="s39">Wzorcowa odpowiedź: <b>Hvilken katt er mest sosial?</b></div>
+</section>
+<section class="task" data-id="40">
+<h2>40. Przetłumacz na norweski</h2>
+<p class="given">Zimą koty są leniwsze niż latem.</p>
+<div class="rw"><span>Om vinteren</span><input type="text" id="t40" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(40,[&quot;er kattene latere enn om sommeren&quot;, &quot;er katter latere enn om sommeren&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(40)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f40"></div><div class="sol" id="s40">Wzorcowa odpowiedź: <b>Om vinteren er kattene latere enn om sommeren.</b></div>
+</section>
+<h2 class="part">Część D: popraw błąd</h2>
+<p class="partintro">Napisz całe zdanie poprawnie. Uwaga: jedno zdanie jest już poprawne.</p>
+<section class="task" data-id="41">
+<h2>41. Popraw zdanie</h2>
+<p class="given">Den grå katten er mer gammel enn den hvite.</p>
+<div class="rw"><span>Den grå katten</span><input type="text" id="t41" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(41,[&quot;er eldre enn den hvite&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(41)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f41"></div><div class="sol" id="s41">Wzorcowa odpowiedź: <b>Den grå katten er eldre enn den hvite.</b></div>
+</section>
+<section class="task" data-id="42">
+<h2>42. Popraw zdanie</h2>
+<p class="given">Hun er den beste katten som jeg har hatt.</p>
+<div class="rw"><span>Hun</span><input type="text" id="t42" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(42,[&quot;er den beste katten jeg har hatt&quot;, &quot;er den beste katten som jeg har hatt&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(42)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f42"></div><div class="sol" id="s42">Wzorcowa odpowiedź: <b>Hun er den beste katten jeg har hatt.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Uwaga: to zdanie było poprawne! Som można opuścić, ale nie trzeba.</p></details>
+</section>
+<section class="task" data-id="43">
+<h2>43. Popraw zdanie</h2>
+<p class="given">Katten er størrer enn hunden.</p>
+<div class="rw"><span>Katten</span><input type="text" id="t43" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(43,[&quot;er større enn hunden&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(43)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f43"></div><div class="sol" id="s43">Wzorcowa odpowiedź: <b>Katten er større enn hunden.</b></div>
+</section>
+<section class="task" data-id="44">
+<h2>44. Popraw zdanie</h2>
+<p class="given">Han er den minst katten i kullet.</p>
+<div class="rw"><span>Han</span><input type="text" id="t44" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(44,[&quot;er den minste katten i kullet&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(44)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f44"></div><div class="sol" id="s44">Wzorcowa odpowiedź: <b>Han er den minste katten i kullet.</b></div>
+</section>
+<section class="task" data-id="45">
+<h2>45. Popraw zdanie</h2>
+<p class="given">Den nye maten er mer god.</p>
+<div class="rw"><span>Den nye maten</span><input type="text" id="t45" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(45,[&quot;er bedre&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(45)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f45"></div><div class="sol" id="s45">Wzorcowa odpowiedź: <b>Den nye maten er bedre.</b></div>
+</section>
+<section class="task" data-id="46">
+<h2>46. Popraw zdanie</h2>
+<p class="given">Hun er like stor enn broren sin.</p>
+<div class="rw"><span>Hun</span><input type="text" id="t46" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(46,[&quot;er like stor som broren sin&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(46)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f46"></div><div class="sol" id="s46">Wzorcowa odpowiedź: <b>Hun er like stor som broren sin.</b></div>
+</section>
+<section class="task" data-id="47">
+<h2>47. Popraw zdanie</h2>
+<p class="given">Det er flest katter i byen enn på landet.</p>
+<div class="rw"><span>Det er</span><input type="text" id="t47" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(47,[&quot;flere katter i byen enn på landet&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(47)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f47"></div><div class="sol" id="s47">Wzorcowa odpowiedź: <b>Det er flere katter i byen enn på landet.</b></div>
+</section>
+<h2 class="part">Część E: ułóż zdanie</h2>
+<section class="task" data-id="48">
+<h2>48. Ułóż zdanie</h2>
+<div class="ord" id="o48"><div class="line" id="l48" aria-label="Twoje zdanie"></div><div class="tiles" id="p48">
+<button class="tile" onclick="pick(48,this)">katten</button>
+<button class="tile" onclick="pick(48,this)">Den</button>
+<button class="tile" onclick="pick(48,this)">eldste</button>
+<button class="tile" onclick="pick(48,this)">alle</button>
+<button class="tile" onclick="pick(48,this)">av</button>
+<button class="tile" onclick="pick(48,this)">sover</button>
+<button class="tile" onclick="pick(48,this)">mest</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(48,[&quot;Den eldste katten sover mest av alle&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(48)">Od nowa</button><button class="ghost" onclick="showSol(48)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f48"></div><div class="sol" id="s48">Wzorcowa odpowiedź: <b>Den eldste katten sover mest av alle</b></div>
+</section>
+<section class="task" data-id="49">
+<h2>49. Ułóż zdanie</h2>
+<div class="ord" id="o49"><div class="line" id="l49" aria-label="Twoje zdanie"></div><div class="tiles" id="p49">
+<button class="tile" onclick="pick(49,this)">kattene</button>
+<button class="tile" onclick="pick(49,this)">morgenen</button>
+<button class="tile" onclick="pick(49,this)">sultne</button>
+<button class="tile" onclick="pick(49,this)">kvelden</button>
+<button class="tile" onclick="pick(49,this)">om</button>
+<button class="tile" onclick="pick(49,this)">Om</button>
+<button class="tile" onclick="pick(49,this)">mer</button>
+<button class="tile" onclick="pick(49,this)">enn</button>
+<button class="tile" onclick="pick(49,this)">er</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(49,[&quot;Om morgenen er kattene mer sultne enn om kvelden&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(49)">Od nowa</button><button class="ghost" onclick="showSol(49)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f49"></div><div class="sol" id="s49">Wzorcowa odpowiedź: <b>Om morgenen er kattene mer sultne enn om kvelden</b></div>
+</section>
+<section class="task" data-id="50">
+<h2>50. Ułóż zdanie</h2>
+<div class="ord" id="o50"><div class="line" id="l50" aria-label="Twoje zdanie"></div><div class="tiles" id="p50">
+<button class="tile" onclick="pick(50,this)">eldre</button>
+<button class="tile" onclick="pick(50,this)">katten</button>
+<button class="tile" onclick="pick(50,this)">Jo</button>
+<button class="tile" onclick="pick(50,this)">roligere</button>
+<button class="tile" onclick="pick(50,this)">blir,</button>
+<button class="tile" onclick="pick(50,this)">den</button>
+<button class="tile" onclick="pick(50,this)">blir</button>
+<button class="tile" onclick="pick(50,this)">jo</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(50,[&quot;Jo eldre katten blir, jo roligere blir den&quot;, &quot;Jo eldre katten blir jo roligere blir den&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(50)">Od nowa</button><button class="ghost" onclick="showSol(50)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f50"></div><div class="sol" id="s50">Wzorcowa odpowiedź: <b>Jo eldre katten blir, jo roligere blir den</b></div>
+</section>
+<section class="task" data-id="51">
+<h2>51. Ułóż zdanie</h2>
+<div class="ord" id="o51"><div class="line" id="l51" aria-label="Twoje zdanie"></div><div class="tiles" id="p51">
+<button class="tile" onclick="pick(51,this)">er</button>
+<button class="tile" onclick="pick(51,this)">som</button>
+<button class="tile" onclick="pick(51,this)">ikke</button>
+<button class="tile" onclick="pick(51,this)">så</button>
+<button class="tile" onclick="pick(51,this)">hannkatten</button>
+<button class="tile" onclick="pick(51,this)">Hunnkatten</button>
+<button class="tile" onclick="pick(51,this)">modig</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(51,[&quot;Hunnkatten er ikke så modig som hannkatten&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(51)">Od nowa</button><button class="ghost" onclick="showSol(51)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f51"></div><div class="sol" id="s51">Wzorcowa odpowiedź: <b>Hunnkatten er ikke så modig som hannkatten</b></div>
+</section>
+  <div class="done" id="done"><h2>Wszystko zrobione: 51 / 51</h2><p>Pokaż ten wynik lektorce na następnej lekcji.</p></div>
+</main>
+<script>
+const TOTAL=51;const solved=new Set();
+function mark(n,ok,msg){
+  const f=document.getElementById('f'+n);
+  f.className='fb '+(ok?'ok':'bad');f.textContent=msg;
+  if(ok)solved.add(n);
+  document.getElementById('score').textContent=solved.size;
+  document.getElementById('done').style.display=solved.size===TOTAL?'block':'none';
+}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:"«»„”'’]/g,' ').replace(/\s+/g,' ').trim()}
+function checkText(n,answers,okMsg){
+  const v=norm(document.getElementById('t'+n).value);
+  if(!v){mark(n,false,'Wpisz odpowiedź.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź formę i szyk, spróbuj ponownie albo kliknij „Pokaż odpowiedź”.');
+}
+function showSol(n){document.getElementById('s'+n).style.display='block'}
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const n=+g.dataset.q, ok=b.textContent===g.dataset.correct;
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));
+    b.classList.add(ok?'ok':'bad');
+    if(ok)g.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    mark(n,ok,ok?g.dataset.ok:'Jeszcze nie. Spróbuj inną opcję.');
+  }));
+});
+function checkMatch(n,key){
+  let good=0;const all=Object.keys(key).length;
+  for(const id in key){const s=document.getElementById(id);const ok=s.value===key[id];if(ok)good++;
+    s.style.borderColor=s.value?(ok?'var(--ok)':'var(--bad)'):'var(--border)';}
+  mark(n,good===all,good===all?'Dobrze. Wszystkie pary pasują.':'Poprawnie: '+good+' z '+all+'. Popraw zaznaczone na czerwono.');
+}
+function pick(n,b){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);(b.parentNode===l?p:l).appendChild(b)}
+function clearOrder(n){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);[...l.children].forEach(b=>p.appendChild(b))}
+function checkOrder(n,answers,okMsg){
+  const v=norm([...document.getElementById('l'+n).children].map(b=>b.textContent).join(' '));
+  if(!v){mark(n,false,'Kliknij słowa w poprawnej kolejności.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź, gdzie stoi czasownik, i spróbuj ponownie.');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Praca domowa B1 Norskling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --natt:#0D1F2D;--fjord:#1B4F72;--is:#00B4D8;--polarlys:#90E0EF;--skygge:#4A6070;
+  --border:#E2EDF2;--tint:#EAF7FB;--card:#FFFFFF;--bg1:#F7FBFD;--bg2:#EFF7FA;
+  --ok:#1E7F4F;--okbg:#E6F5EC;--bad:#B3261E;--badbg:#FCEBEA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+    --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+  }
+}
+:root[data-theme="dark"]{
+  --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+  --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);background-color:var(--bg1);
+  font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--skygge);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:100px;
+  padding:6px 14px;color:var(--natt);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--is)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:clamp(1.8rem,5vw,2.6rem);
+  line-height:1.12;letter-spacing:-.035em;margin:18px 0 10px}
+h1 span{background-image:linear-gradient(transparent 82%,var(--polarlys) 82%,var(--polarlys) 100%,transparent 100%)}
+.bar{width:88px;height:4px;border-radius:2px;background:var(--is);margin:0 0 18px}
+.intro{margin:0 0 28px}
+.progress{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:14px 22px;margin-bottom:20px;color:var(--natt);font-weight:600}
+.progress b{font-family:"Space Grotesk",sans-serif;font-size:1.3rem}
+.task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.task h2{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:1.15rem;letter-spacing:-.01em;margin:0 0 4px}
+.task .hint{font-size:.9rem;margin:0 0 14px}
+.sent{color:var(--natt);font-size:1.1rem;margin:0 0 12px}
+input[type=text],select{font:inherit;font-size:1rem;color:var(--natt);background:var(--card);border:1.5px solid var(--border);
+  border-radius:8px;padding:8px 12px;min-width:120px}
+input[type=text]:focus,select:focus{outline:2px solid var(--is);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);
+  border-radius:8px;padding:10px 18px;min-height:44px}
+.opt:hover{border-color:var(--is)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.match .w{color:var(--natt);font-weight:600}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--fjord);color:#fff;border:0;border-radius:8px;padding:11px 24px;
+  margin-top:14px;min-height:44px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,79,114,.22)}
+:root[data-theme="dark"] .btn{color:#0B1822}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0B1822}}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);
+  border-radius:16px;padding:24px;color:var(--natt)}
+.done h2{font-family:"Space Grotesk",sans-serif;margin:0 0 6px}
+@media (max-width:600px){.wrap{padding-top:28px}.match{grid-template-columns:1fr}.btn{width:100%}}
+
+.sent b{color:var(--natt);text-decoration:underline;text-decoration-color:var(--is);text-decoration-thickness:2px}
+.given{color:var(--natt);font-size:1.05rem;margin:0 0 8px;padding:10px 14px;background:var(--tint);border-radius:8px}
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--natt);font-size:1.05rem}
+.rw input[type=text]{flex:1 1 260px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{margin-top:14px}
+.ghost{font:inherit;font-size:.95rem;cursor:pointer;background:none;border:1.5px solid var(--border);color:var(--fjord);
+  border-radius:8px;padding:10px 16px;margin-top:14px;min-height:44px}
+.sol{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--natt);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.meta span{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:.85rem;color:var(--natt)}
+.text{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);border-radius:16px;padding:22px;margin-bottom:20px;color:var(--natt)}
+.text h2{font-family:"Space Grotesk",sans-serif;margin:0 0 8px;font-size:1.2rem}
+.text p{margin:0 0 10px}
+.part{font-family:"Space Grotesk",sans-serif;color:var(--natt);font-size:1.4rem;letter-spacing:-.02em;margin:40px 0 6px;padding-top:12px;border-top:2px solid var(--border)}
+.partintro{margin:0 0 16px}
+.progress{position:sticky;top:8px;z-index:5}
+.ord .line{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1.5px dashed var(--border);border-radius:8px;margin-bottom:10px}
+.ord .tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;min-height:44px}
+.tile:hover{border-color:var(--is)}
+.ord .line .tile{background:var(--card);border-color:var(--is)}
+</style>
+
+<style>.why{margin-top:12px}.why summary{cursor:pointer;color:var(--fjord);font-weight:600;font-size:.92rem;min-height:32px}.why p{background:var(--tint);border-radius:8px;padding:10px 14px;margin:6px 0 0;color:var(--natt)}</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="pill">Norskling · B1 · Lekcja 3</span>
+  <h1>Praca domowa: <span>lykke og hverdagsglede</span></h1>
+  <div class="bar"></div>
+  <p class="intro">W zestawie: słówka z lekcji, glad / lykkelig / fornøyd / heldig i inne, wyrażenia z tekstu o szczęściu, tłumaczenie zdań, czasowniki z å w czasie teraźniejszym i przeszłym, poprawianie błędów.</p>
+  <div class="meta"><span>Słownictwo + gramatyka</span><span>ok. 90 min</span><span>90 zadań</span></div>
+  <div class="progress"><span>Twój wynik</span><b><span id="score">0</span> / 90</b></div>
+<h2 class="part">Część A: słówka z lekcji</h2>
+<p class="partintro">Napisz norweskie słowo lub wyrażenie.</p>
+<section class="task" data-id="1">
+<h2>1. Napisz po norwesku</h2>
+<p class="hint">wdzięczny (za)</p>
+<div class="inline sent"><input type="text" id="t1" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(1,[&quot;takknemlig for&quot;, &quot;takknemlig&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(1)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f1"></div><div class="sol" id="s1">Wzorcowa odpowiedź: <b>takknemlig for</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Takknemlig for noe = wdzięczny za coś.</p></details>
+</section>
+<section class="task" data-id="2">
+<h2>2. Napisz po norwesku</h2>
+<p class="hint">doceniać</p>
+<div class="inline sent"><input type="text" id="t2" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(2,[&quot;å sette pris på&quot;, &quot;sette pris på&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(2)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f2"></div><div class="sol" id="s2">Wzorcowa odpowiedź: <b>å sette pris på</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å sette pris på noe/noen = doceniać.</p></details>
+</section>
+<section class="task" data-id="3">
+<h2>3. Napisz po norwesku</h2>
+<p class="hint">brać coś za pewnik</p>
+<div class="inline sent"><input type="text" id="t3" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(3,[&quot;å ta noe for gitt&quot;, &quot;ta noe for gitt&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(3)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f3"></div><div class="sol" id="s3">Wzorcowa odpowiedź: <b>å ta noe for gitt</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å ta noe for gitt = traktować coś jako oczywiste.</p></details>
+</section>
+<section class="task" data-id="4">
+<h2>4. Napisz po norwesku</h2>
+<p class="hint">odpocząć, wyłączyć się (od codzienności)</p>
+<div class="inline sent"><input type="text" id="t4" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(4,[&quot;å koble av&quot;, &quot;koble av&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(4)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f4"></div><div class="sol" id="s4">Wzorcowa odpowiedź: <b>å koble av</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å koble av = zrelaksować się, odciąć się.</p></details>
+</section>
+<section class="task" data-id="5">
+<h2>5. Napisz po norwesku</h2>
+<p class="hint">zgiełk codzienności</p>
+<div class="inline sent"><input type="text" id="t5" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(5,[&quot;hverdagsmaset&quot;, &quot;maset i hverdagen&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(5)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f5"></div><div class="sol" id="s5">Wzorcowa odpowiedź: <b>hverdagsmaset</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Hverdag (codzienność) + mas (bieganina, marudzenie).</p></details>
+</section>
+<section class="task" data-id="6">
+<h2>6. Napisz po norwesku</h2>
+<p class="hint">szczyt szczęścia</p>
+<div class="inline sent"><input type="text" id="t6" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(6,[&quot;toppen av lykke&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(6)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f6"></div><div class="sol" id="s6">Wzorcowa odpowiedź: <b>toppen av lykke</b></div>
+</section>
+<section class="task" data-id="7">
+<h2>7. Napisz po norwesku</h2>
+<p class="hint">od czasu do czasu (dwa wyrażenia, wpisz jedno)</p>
+<div class="inline sent"><input type="text" id="t7" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(7,[&quot;nå og da&quot;, &quot;av og til&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(7)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f7"></div><div class="sol" id="s7">Wzorcowa odpowiedź: <b>nå og da</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Nå og da i av og til znaczą to samo.</p></details>
+</section>
+<section class="task" data-id="8">
+<h2>8. Napisz po norwesku</h2>
+<p class="hint">rzadko</p>
+<div class="inline sent"><input type="text" id="t8" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(8,[&quot;sjelden&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(8)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f8"></div><div class="sol" id="s8">Wzorcowa odpowiedź: <b>sjelden</b></div>
+</section>
+<section class="task" data-id="9">
+<h2>9. Napisz po norwesku</h2>
+<p class="hint">bezpieczeństwo</p>
+<div class="inline sent"><input type="text" id="t9" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(9,[&quot;trygghet&quot;, &quot;tryggheten&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(9)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f9"></div><div class="sol" id="s9">Wzorcowa odpowiedź: <b>trygghet</b></div>
+</section>
+<section class="task" data-id="10">
+<h2>10. Napisz po norwesku</h2>
+<p class="hint">wolność</p>
+<div class="inline sent"><input type="text" id="t10" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(10,[&quot;frihet&quot;, &quot;friheten&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(10)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f10"></div><div class="sol" id="s10">Wzorcowa odpowiedź: <b>frihet</b></div>
+</section>
+<section class="task" data-id="11">
+<h2>11. Napisz po norwesku</h2>
+<p class="hint">władze (te, które rządzą krajem)</p>
+<div class="inline sent"><input type="text" id="t11" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(11,[&quot;myndighetene&quot;, &quot;myndigheter&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(11)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f11"></div><div class="sol" id="s11">Wzorcowa odpowiedź: <b>myndighetene</b></div>
+</section>
+<section class="task" data-id="12">
+<h2>12. Napisz po norwesku</h2>
+<p class="hint">ufać komuś</p>
+<div class="inline sent"><input type="text" id="t12" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(12,[&quot;å stole på noen&quot;, &quot;stole på&quot;, &quot;å stole på&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(12)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f12"></div><div class="sol" id="s12">Wzorcowa odpowiedź: <b>å stole på noen</b></div>
+</section>
+<section class="task" data-id="13">
+<h2>13. Napisz po norwesku</h2>
+<p class="hint">rozczarowany</p>
+<div class="inline sent"><input type="text" id="t13" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(13,[&quot;skuffet&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(13)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f13"></div><div class="sol" id="s13">Wzorcowa odpowiedź: <b>skuffet</b></div>
+</section>
+<section class="task" data-id="14">
+<h2>14. Napisz po norwesku</h2>
+<p class="hint">grać w planszówki</p>
+<div class="inline sent"><input type="text" id="t14" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(14,[&quot;å spille brettspill&quot;, &quot;spille brettspill&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(14)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f14"></div><div class="sol" id="s14">Wzorcowa odpowiedź: <b>å spille brettspill</b></div>
+</section>
+<section class="task" data-id="15">
+<h2>15. Napisz po norwesku</h2>
+<p class="hint">zbliżać się</p>
+<div class="inline sent"><input type="text" id="t15" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(15,[&quot;å nærme seg&quot;, &quot;nærme seg&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(15)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f15"></div><div class="sol" id="s15">Wzorcowa odpowiedź: <b>å nærme seg</b></div>
+</section>
+<section class="task" data-id="16">
+<h2>16. Napisz po norwesku</h2>
+<p class="hint">liczyć się z czymś (spodziewać się)</p>
+<div class="inline sent"><input type="text" id="t16" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(16,[&quot;å regne med&quot;, &quot;regne med&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(16)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f16"></div><div class="sol" id="s16">Wzorcowa odpowiedź: <b>å regne med</b></div>
+</section>
+<section class="task" data-id="17">
+<h2>17. Napisz po norwesku</h2>
+<p class="hint">zdrowy i rześki</p>
+<div class="inline sent"><input type="text" id="t17" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(17,[&quot;frisk og rask&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(17)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f17"></div><div class="sol" id="s17">Wzorcowa odpowiedź: <b>frisk og rask</b></div>
+</section>
+<section class="task" data-id="18">
+<h2>18. Napisz po norwesku</h2>
+<p class="hint">uczucie</p>
+<div class="inline sent"><input type="text" id="t18" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(18,[&quot;en følelse&quot;, &quot;følelse&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(18)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f18"></div><div class="sol" id="s18">Wzorcowa odpowiedź: <b>en følelse</b></div>
+</section>
+<section class="task" data-id="19">
+<h2>19. Napisz po norwesku</h2>
+<p class="hint">trwać</p>
+<div class="inline sent"><input type="text" id="t19" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(19,[&quot;å vare&quot;, &quot;vare&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(19)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f19"></div><div class="sol" id="s19">Wzorcowa odpowiedź: <b>å vare</b></div>
+</section>
+<section class="task" data-id="20">
+<h2>20. Napisz po norwesku</h2>
+<p class="hint">babski wyjazd</p>
+<div class="inline sent"><input type="text" id="t20" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(20,[&quot;en jentetur&quot;, &quot;jentetur&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(20)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f20"></div><div class="sol" id="s20">Wzorcowa odpowiedź: <b>en jentetur</b></div>
+</section>
+<h2 class="part">Część B: szczęście, radość, zadowolenie</h2>
+<section class="task" data-id="21">
+<h2>21. Wybierz słowo</h2>
+<p class="hint">Hun ble så ___ da hun fikk en melding fra en gammel venninne.</p>
+<div class="opts" data-q="21" data-correct="glad" data-ok="Dobrze.">
+<button class="opt">glad</button>
+<button class="opt">heldig</button>
+<button class="opt">fornøyd</button>
+<button class="opt">takknemlig</button>
+</div><div class="fb" id="f21"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Glad = radosny teraz, w tej chwili, po jakimś wydarzeniu.</p></details>
+</section>
+<section class="task" data-id="22">
+<h2>22. Wybierz słowo</h2>
+<p class="hint">Vi var ___ med været på turen. Det regnet ikke en eneste dag.</p>
+<div class="opts" data-q="22" data-correct="heldige" data-ok="Dobrze.">
+<button class="opt">heldige</button>
+<button class="opt">glade i</button>
+<button class="opt">lykkelige</button>
+<button class="opt">takknemlig</button>
+</div><div class="fb" id="f22"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Heldig = mieć szczęście (los, przypadek). Vi → forma mnoga: heldige.</p></details>
+</section>
+<section class="task" data-id="23">
+<h2>23. Wybierz słowo</h2>
+<p class="hint">Jeg er veldig ___ med den nye sofaen.</p>
+<div class="opts" data-q="23" data-correct="fornøyd" data-ok="Dobrze.">
+<button class="opt">fornøyd</button>
+<button class="opt">heldig</button>
+<button class="opt">lykkelig</button>
+<button class="opt">glad i</button>
+</div><div class="fb" id="f23"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Fornøyd med noe = zadowolony z czegoś.</p></details>
+</section>
+<section class="task" data-id="24">
+<h2>24. Wybierz słowo</h2>
+<p class="hint">De har vært gift i førti år og er fortsatt ___ sammen.</p>
+<div class="opts" data-q="24" data-correct="lykkelige" data-ok="Dobrze.">
+<button class="opt">lykkelige</button>
+<button class="opt">heldige</button>
+<button class="opt">fornøyde med</button>
+<button class="opt">takknemlige for</button>
+</div><div class="fb" id="f24"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Lykkelig = szczęśliwy głębiej, na dłużej.</p></details>
+</section>
+<section class="task" data-id="25">
+<h2>25. Wybierz słowo</h2>
+<p class="hint">Jeg er ___ for alt naboene har hjulpet meg med.</p>
+<div class="opts" data-q="25" data-correct="takknemlig" data-ok="Dobrze.">
+<button class="opt">takknemlig</button>
+<button class="opt">fornøyd</button>
+<button class="opt">heldig</button>
+<button class="opt">glad i</button>
+</div><div class="fb" id="f25"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Takknemlig for = wdzięczny za.</p></details>
+</section>
+<section class="task" data-id="26">
+<h2>26. Wybierz słowo</h2>
+<p class="hint">Han er så ___ i hunden sin at han tar den med overalt.</p>
+<div class="opts" data-q="26" data-correct="glad" data-ok="Dobrze.">
+<button class="opt">glad</button>
+<button class="opt">lykkelig</button>
+<button class="opt">fornøyd</button>
+<button class="opt">heldig</button>
+</div><div class="fb" id="f26"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å være glad i noen/noe = kochać, bardzo lubić.</p></details>
+</section>
+<section class="task" data-id="27">
+<h2>27. Wybierz słowo</h2>
+<p class="hint">Hun ___ godt i den lille byen ved sjøen.</p>
+<div class="opts" data-q="27" data-correct="trives" data-ok="Dobrze.">
+<button class="opt">trives</button>
+<button class="opt">liker</button>
+<button class="opt">koser</button>
+<button class="opt">gleder</button>
+</div><div class="fb" id="f27"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å trives = dobrze się czuć gdzieś, z kimś.</p></details>
+</section>
+<section class="task" data-id="28">
+<h2>28. Wybierz słowo</h2>
+<p class="hint">Du vant tusen kroner i lotto? Så ___ du er!</p>
+<div class="opts" data-q="28" data-correct="heldig" data-ok="Dobrze.">
+<button class="opt">heldig</button>
+<button class="opt">fornøyd</button>
+<button class="opt">takknemlig</button>
+<button class="opt">lykkelig</button>
+</div><div class="fb" id="f28"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Wygrana to łut szczęścia: heldig.</p></details>
+</section>
+<section class="task" data-id="29">
+<h2>29. Wybierz słowo</h2>
+<p class="hint">En kopp kaffe i sola om morgenen er en liten ___.</p>
+<div class="opts" data-q="29" data-correct="hverdagsglede" data-ok="Dobrze.">
+<button class="opt">hverdagsglede</button>
+<button class="opt">hverdagsmas</button>
+<button class="opt">lykkefølelse</button>
+<button class="opt">flaks</button>
+</div><div class="fb" id="f29"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>En hverdagsglede = mała codzienna radość.</p></details>
+</section>
+<section class="task" data-id="30">
+<h2>30. Wybierz słowo</h2>
+<p class="hint">Vi hadde ___ og fikk de siste billettene til konserten.</p>
+<div class="opts" data-q="30" data-correct="flaks" data-ok="Dobrze.">
+<button class="opt">flaks</button>
+<button class="opt">lykke</button>
+<button class="opt">glede</button>
+<button class="opt">trygghet</button>
+</div><div class="fb" id="f30"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å ha flaks = mieć fart, szczęście (przypadek).</p></details>
+</section>
+<section class="task" data-id="31">
+<h2>31. Wybierz słowo</h2>
+<p class="hint">Barna var ___ fordi turen ble avlyst.</p>
+<div class="opts" data-q="31" data-correct="skuffet" data-ok="Dobrze.">
+<button class="opt">skuffet</button>
+<button class="opt">heldige</button>
+<button class="opt">fornøyde</button>
+<button class="opt">takknemlige</button>
+</div><div class="fb" id="f31"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Skuffet = rozczarowany.</p></details>
+</section>
+<section class="task" data-id="32">
+<h2>32. Wybierz słowo</h2>
+<p class="hint">Mange sier at god helse er den største ___ i livet.</p>
+<div class="opts" data-q="32" data-correct="lykken" data-ok="Dobrze.">
+<button class="opt">lykken</button>
+<button class="opt">flaksen</button>
+<button class="opt">fornøyelsen</button>
+<button class="opt">gleden over</button>
+</div><div class="fb" id="f32"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Lykke = szczęście (ogólnie, w życiu).</p></details>
+</section>
+<section class="task" data-id="33">
+<h2>33. Uzupełnij</h2>
+<p class="hint">(życzenie przed egzaminem)</p>
+<div class="inline sent">Du har eksamen i morgen? <input type="text" id="t33" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> til!</div>
+<div class="row"><button class="btn" onclick="checkText(33,[&quot;lykke&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(33)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f33"></div><div class="sol" id="s33">Wzorcowa odpowiedź: <b>lykke</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Lykke til! = Powodzenia!</p></details>
+</section>
+<section class="task" data-id="34">
+<h2>34. Uzupełnij</h2>
+<p class="hint">(szczęśliwsza)</p>
+<div class="inline sent">Etter flyttingen ble hun mye <input type="text" id="t34" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> enn før.</div>
+<div class="row"><button class="btn" onclick="checkText(34,[&quot;lykkeligere&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(34)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f34"></div><div class="sol" id="s34">Wzorcowa odpowiedź: <b>lykkeligere</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Lykkelig – lykkeligere – lykkeligst.</p></details>
+</section>
+<section class="task" data-id="35">
+<h2>35. Uzupełnij</h2>
+<p class="hint">(najszczęśliwsza na świecie)</p>
+<div class="inline sent">Den dagen følte jeg meg som verdens <input type="text" id="t35" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(35,[&quot;lykkeligste&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(35)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f35"></div><div class="sol" id="s35">Wzorcowa odpowiedź: <b>lykkeligste</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Verdens + forma najwyższa z -e: verdens lykkeligste.</p></details>
+</section>
+<h2 class="part">Część C: wyrażenia w zdaniach</h2>
+<section class="task" data-id="36">
+<h2>36. Uzupełnij</h2>
+<p class="hint">(doceniać)</p>
+<div class="inline sent">Jeg har lært å <input type="text" id="t36" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> de små tingene i livet.</div>
+<div class="row"><button class="btn" onclick="checkText(36,[&quot;sette pris på&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(36)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f36"></div><div class="sol" id="s36">Wzorcowa odpowiedź: <b>sette pris på</b></div>
+</section>
+<section class="task" data-id="37">
+<h2>37. Uzupełnij</h2>
+<p class="hint">(brać za pewnik)</p>
+<div class="inline sent">Mange <input type="text" id="t37" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> rent vann og strøm for gitt.</div>
+<div class="row"><button class="btn" onclick="checkText(37,[&quot;tar&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(37)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f37"></div><div class="sol" id="s37">Wzorcowa odpowiedź: <b>tar</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å ta noe for gitt: czasownik ta odmienia się, „noe” stoi w środku.</p></details>
+</section>
+<section class="task" data-id="38">
+<h2>38. Uzupełnij</h2>
+<p class="hint">(wyłączyć się)</p>
+<div class="inline sent">På hytta kan jeg <input type="text" id="t38" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> fra jobb og skjerm.</div>
+<div class="row"><button class="btn" onclick="checkText(38,[&quot;koble av&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(38)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f38"></div><div class="sol" id="s38">Wzorcowa odpowiedź: <b>koble av</b></div>
+</section>
+<section class="task" data-id="39">
+<h2>39. Uzupełnij</h2>
+<p class="hint">(od czasu do czasu)</p>
+<div class="inline sent">Vi møtes <input type="text" id="t39" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">, men ikke så ofte som før.</div>
+<div class="row"><button class="btn" onclick="checkText(39,[&quot;nå og da&quot;, &quot;av og til&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(39)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f39"></div><div class="sol" id="s39">Wzorcowa odpowiedź: <b>nå og da</b></div>
+</section>
+<section class="task" data-id="40">
+<h2>40. Uzupełnij</h2>
+<p class="hint">(nie ma wątpliwości)</p>
+<div class="inline sent">Det er ingen <input type="text" id="t40" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> om at hun er flink til å strikke.</div>
+<div class="row"><button class="btn" onclick="checkText(40,[&quot;tvil&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(40)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f40"></div><div class="sol" id="s40">Wzorcowa odpowiedź: <b>tvil</b></div>
+</section>
+<section class="task" data-id="41">
+<h2>41. Uzupełnij</h2>
+<p class="hint">(ciało daje znać)</p>
+<div class="inline sent">Når man er sliten, sier kroppen <input type="text" id="t41" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(41,[&quot;fra&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(41)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f41"></div><div class="sol" id="s41">Wzorcowa odpowiedź: <b>fra</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Å si fra = dać znać, powiedzieć (np. o problemie).</p></details>
+</section>
+<section class="task" data-id="42">
+<h2>42. Uzupełnij</h2>
+<p class="hint">(liczyć się z tym)</p>
+<div class="inline sent">Om vinteren må man <input type="text" id="t42" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> med glatte veier.</div>
+<div class="row"><button class="btn" onclick="checkText(42,[&quot;regne&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(42)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f42"></div><div class="sol" id="s42">Wzorcowa odpowiedź: <b>regne</b></div>
+</section>
+<section class="task" data-id="43">
+<h2>43. Uzupełnij</h2>
+<p class="hint">(ufać)</p>
+<div class="inline sent">Det er vanskelig å <input type="text" id="t43" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> på folk man ikke kjenner.</div>
+<div class="row"><button class="btn" onclick="checkText(43,[&quot;stole&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(43)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f43"></div><div class="sol" id="s43">Wzorcowa odpowiedź: <b>stole</b></div>
+</section>
+<section class="task" data-id="44">
+<h2>44. Uzupełnij</h2>
+<p class="hint">(trwać)</p>
+<div class="inline sent">Den gode følelsen <input type="text" id="t44" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> dessverre ikke så lenge.</div>
+<div class="row"><button class="btn" onclick="checkText(44,[&quot;varer&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(44)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f44"></div><div class="sol" id="s44">Wzorcowa odpowiedź: <b>varer</b></div>
+</section>
+<section class="task" data-id="45">
+<h2>45. Uzupełnij</h2>
+<p class="hint">(zbliżać się)</p>
+<div class="inline sent">Når det <input type="text" id="t45" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> seg jul, baker vi pepperkaker.</div>
+<div class="row"><button class="btn" onclick="checkText(45,[&quot;nærmer&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(45)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f45"></div><div class="sol" id="s45">Wzorcowa odpowiedź: <b>nærmer</b></div>
+</section>
+<section class="task" data-id="46">
+<h2>46. Uzupełnij</h2>
+<p class="hint">(balsam dla duszy)</p>
+<div class="inline sent">En tur i skogen er <input type="text" id="t46" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> for sjelen.</div>
+<div class="row"><button class="btn" onclick="checkText(46,[&quot;balsam&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(46)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f46"></div><div class="sol" id="s46">Wzorcowa odpowiedź: <b>balsam</b></div>
+</section>
+<section class="task" data-id="47">
+<h2>47. Uzupełnij</h2>
+<p class="hint">(gadanie, plotkowanie)</p>
+<div class="inline sent">Vi satt i kjøkkenet med te og <input type="text" id="t47" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> til langt på natt.</div>
+<div class="row"><button class="btn" onclick="checkText(47,[&quot;skravling&quot;, &quot;skravlet&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(47)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f47"></div><div class="sol" id="s47">Wzorcowa odpowiedź: <b>skravling</b></div>
+</section>
+<section class="task" data-id="48">
+<h2>48. Uzupełnij</h2>
+<p class="hint">(bliżej natury)</p>
+<div class="inline sent">På landet kommer man <input type="text" id="t48" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> naturen.</div>
+<div class="row"><button class="btn" onclick="checkText(48,[&quot;nærmere&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(48)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f48"></div><div class="sol" id="s48">Wzorcowa odpowiedź: <b>nærmere</b></div>
+</section>
+<section class="task" data-id="49">
+<h2>49. Uzupełnij</h2>
+<p class="hint">(zadowolony, spokojny – synonim fornøyd)</p>
+<div class="inline sent">For meg er det nok å være <input type="text" id="t49" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> med livet.</div>
+<div class="row"><button class="btn" onclick="checkText(49,[&quot;tilfreds&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(49)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f49"></div><div class="sol" id="s49">Wzorcowa odpowiedź: <b>tilfreds</b></div>
+</section>
+<h2 class="part">Część D: przetłumacz zdania</h2>
+<section class="task" data-id="50">
+<h2>50. Przetłumacz na norweski</h2>
+<p class="given">Chcę być bliżej natury.</p>
+<div class="rw"><span>Jeg vil</span><input type="text" id="t50" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(50,[&quot;komme nærmere naturen&quot;, &quot;være nærmere naturen&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(50)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f50"></div><div class="sol" id="s50">Wzorcowa odpowiedź: <b>Jeg vil komme nærmere naturen.</b></div>
+</section>
+<section class="task" data-id="51">
+<h2>51. Przetłumacz na norweski</h2>
+<p class="given">Tego dnia była najszczęśliwsza na świecie.</p>
+<div class="rw"><span>Den dagen</span><input type="text" id="t51" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(51,[&quot;var hun verdens lykkeligste&quot;, &quot;var hun den lykkeligste i verden&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(51)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f51"></div><div class="sol" id="s51">Wzorcowa odpowiedź: <b>Den dagen var hun verdens lykkeligste.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Den dagen na początku → inwersja: var hun.</p></details>
+</section>
+<section class="task" data-id="52">
+<h2>52. Przetłumacz na norweski</h2>
+<p class="given">Nie powinniśmy brać zdrowia za pewnik.</p>
+<div class="rw"><span>Vi bør ikke</span><input type="text" id="t52" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(52,[&quot;ta helsa for gitt&quot;, &quot;ta helsen for gitt&quot;, &quot;ta god helse for gitt&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(52)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f52"></div><div class="sol" id="s52">Wzorcowa odpowiedź: <b>Vi bør ikke ta helsa for gitt.</b></div>
+</section>
+<section class="task" data-id="53">
+<h2>53. Przetłumacz na norweski</h2>
+<p class="given">Ona jest w swoim pokoju.</p>
+<div class="rw"><span>Hun er</span><input type="text" id="t53" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(53,[&quot;på rommet sitt&quot;, &quot;på rommet sitt nå&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(53)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f53"></div><div class="sol" id="s53">Wzorcowa odpowiedź: <b>Hun er på rommet sitt.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sitt, bo pokój należy do podmiotu zdania (hun). Rom jest rodzaju nijakiego: rommet sitt.</p></details>
+</section>
+<section class="task" data-id="54">
+<h2>54. Przetłumacz na norweski</h2>
+<p class="given">W zimie lubimy grać w planszówki.</p>
+<div class="rw"><span>Om vinteren</span><input type="text" id="t54" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(54,[&quot;liker vi å spille brettspill&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(54)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f54"></div><div class="sol" id="s54">Wzorcowa odpowiedź: <b>Om vinteren liker vi å spille brettspill.</b></div>
+</section>
+<section class="task" data-id="55">
+<h2>55. Przetłumacz na norweski</h2>
+<p class="given">Byłam rozczarowana, bo koncert został odwołany.</p>
+<div class="rw"><span>Jeg var</span><input type="text" id="t55" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(55,[&quot;skuffet fordi konserten ble avlyst&quot;, &quot;skuffet fordi konserten ble avlyst&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(55)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f55"></div><div class="sol" id="s55">Wzorcowa odpowiedź: <b>Jeg var skuffet fordi konserten ble avlyst.</b></div>
+</section>
+<section class="task" data-id="56">
+<h2>56. Przetłumacz na norweski</h2>
+<p class="given">Doceniam przyjaciół, którzy mnie słuchają.</p>
+<div class="rw"><span>Jeg</span><input type="text" id="t56" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(56,[&quot;setter pris på venner som hører på meg&quot;, &quot;setter pris på vennene som hører på meg&quot;, &quot;setter pris på venner som lytter til meg&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(56)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f56"></div><div class="sol" id="s56">Wzorcowa odpowiedź: <b>Jeg setter pris på venner som hører på meg.</b></div>
+</section>
+<section class="task" data-id="57">
+<h2>57. Przetłumacz na norweski</h2>
+<p class="given">Od czasu do czasu odwiedzamy sąsiadów.</p>
+<div class="rw"><span>Nå og da</span><input type="text" id="t57" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(57,[&quot;besøker vi naboene&quot;, &quot;besøker vi naboene våre&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(57)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f57"></div><div class="sol" id="s57">Wzorcowa odpowiedź: <b>Nå og da besøker vi naboene.</b></div>
+</section>
+<section class="task" data-id="58">
+<h2>58. Przetłumacz na norweski</h2>
+<p class="given">Nie muszę nigdzie jechać, żeby odpocząć.</p>
+<div class="rw"><span>Jeg trenger ikke</span><input type="text" id="t58" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(58,[&quot;å reise noe sted for å slappe av&quot;, &quot;å dra noe sted for å slappe av&quot;, &quot;å reise noen steder for å slappe av&quot;, &quot;å dra noen steder for å slappe av&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(58)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f58"></div><div class="sol" id="s58">Wzorcowa odpowiedź: <b>Jeg trenger ikke å reise noe sted for å slappe av.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Trenger ikke å + bezokolicznik = nie muszę.</p></details>
+</section>
+<section class="task" data-id="59">
+<h2>59. Przetłumacz na norweski</h2>
+<p class="given">Zrelaksowałam się w domku letniskowym, daleko od zgiełku codzienności.</p>
+<div class="rw"><span>Jeg</span><input type="text" id="t59" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(59,[&quot;slappet av på hytta langt borte fra hverdagsmaset&quot;, &quot;slappet av på hytta langt fra hverdagsmaset&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(59)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f59"></div><div class="sol" id="s59">Wzorcowa odpowiedź: <b>Jeg slappet av på hytta, langt borte fra hverdagsmaset.</b></div>
+</section>
+<section class="task" data-id="60">
+<h2>60. Przetłumacz na norweski</h2>
+<p class="given">Ten serial zrobił na mnie wrażenie.</p>
+<div class="rw"><span>Denne serien</span><input type="text" id="t60" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(60,[&quot;gjorde inntrykk på meg&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(60)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f60"></div><div class="sol" id="s60">Wzorcowa odpowiedź: <b>Denne serien gjorde inntrykk på meg.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gjøre – gjorde – har gjort (nieregularny).</p></details>
+</section>
+<section class="task" data-id="61">
+<h2>61. Przetłumacz na norweski</h2>
+<p class="given">Widziałam ten wzór na Instagramie.</p>
+<div class="rw"><span>Jeg</span><input type="text" id="t61" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(61,[&quot;så dette mønsteret på instagram&quot;, &quot;så det mønsteret på instagram&quot;, &quot;så mønsteret på instagram&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(61)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f61"></div><div class="sol" id="s61">Wzorcowa odpowiedź: <b>Jeg så dette mønsteret på Instagram.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Se – så – har sett.</p></details>
+</section>
+<section class="task" data-id="62">
+<h2>62. Przetłumacz na norweski</h2>
+<p class="given">Kiedy zbliżają się święta, robię na drutach prezenty.</p>
+<div class="rw"><span>Når det nærmer seg jul,</span><input type="text" id="t62" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(62,[&quot;strikker jeg gaver&quot;, &quot;strikker jeg julegaver&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(62)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f62"></div><div class="sol" id="s62">Wzorcowa odpowiedź: <b>Når det nærmer seg jul, strikker jeg gaver.</b></div>
+</section>
+<section class="task" data-id="63">
+<h2>63. Przetłumacz na norweski</h2>
+<p class="given">Rano nie zdążyłam zjeść śniadania.</p>
+<div class="rw"><span>I morges</span><input type="text" id="t63" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(63,[&quot;rakk jeg ikke å spise frokost&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(63)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f63"></div><div class="sol" id="s63">Wzorcowa odpowiedź: <b>I morges rakk jeg ikke å spise frokost.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Rekke – rakk – har rukket.</p></details>
+</section>
+<section class="task" data-id="64">
+<h2>64. Przetłumacz na norweski</h2>
+<p class="given">Zapomniał wczoraj wyłączyć kuchenkę.</p>
+<div class="rw"><span>Han</span><input type="text" id="t64" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(64,[&quot;glemte å slå av komfyren i går&quot;, &quot;glemte i går å slå av komfyren&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(64)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f64"></div><div class="sol" id="s64">Wzorcowa odpowiedź: <b>Han glemte å slå av komfyren i går.</b></div>
+</section>
+<section class="task" data-id="65">
+<h2>65. Przetłumacz na norweski</h2>
+<p class="given">Koleżanka mamy pokazała mi, jak się to robi.</p>
+<div class="rw"><span>Venninna til mora mi</span><input type="text" id="t65" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(65,[&quot;viste meg hvordan man gjør det&quot;, &quot;viste meg hvordan det gjøres&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(65)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f65"></div><div class="sol" id="s65">Wzorcowa odpowiedź: <b>Venninna til mora mi viste meg hvordan man gjør det.</b></div>
+</section>
+<section class="task" data-id="66">
+<h2>66. Przetłumacz na norweski</h2>
+<p class="given">Poprosiłam ją o pomoc.</p>
+<div class="rw"><span>Jeg</span><input type="text" id="t66" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(66,[&quot;ba henne om hjelp&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(66)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f66"></div><div class="sol" id="s66">Wzorcowa odpowiedź: <b>Jeg ba henne om hjelp.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Be – ba – har bedt.</p></details>
+</section>
+<section class="task" data-id="67">
+<h2>67. Przetłumacz na norweski</h2>
+<p class="given">Utrzymujemy kontakt od wielu lat.</p>
+<div class="rw"><span>Vi har</span><input type="text" id="t67" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(67,[&quot;holdt kontakten i mange år&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(67)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f67"></div><div class="sol" id="s67">Wzorcowa odpowiedź: <b>Vi har holdt kontakten i mange år.</b></div>
+</section>
+<section class="task" data-id="68">
+<h2>68. Przetłumacz na norweski</h2>
+<p class="given">Spędzamy razem urodziny i święta.</p>
+<div class="rw"><span>Vi</span><input type="text" id="t68" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(68,[&quot;tilbringer bursdager og jul sammen&quot;, &quot;feirer bursdager og jul sammen&quot;, &quot;tilbringer bursdagene og julen sammen&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(68)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f68"></div><div class="sol" id="s68">Wzorcowa odpowiedź: <b>Vi tilbringer bursdager og jul sammen.</b></div>
+</section>
+<section class="task" data-id="69">
+<h2>69. Przetłumacz na norweski</h2>
+<p class="given">Lubię zarówno seriale, jak i książki.</p>
+<div class="rw"><span>Jeg liker</span><input type="text" id="t69" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(69,[&quot;både serier og bøker&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(69)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f69"></div><div class="sol" id="s69">Wzorcowa odpowiedź: <b>Jeg liker både serier og bøker.</b></div>
+</section>
+<section class="task" data-id="70">
+<h2>70. Przetłumacz na norweski</h2>
+<p class="given">Byłam w domku letniskowym tylko raz. To było dwa lata temu.</p>
+<div class="rw"><span>Jeg har</span><input type="text" id="t70" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(70,[&quot;bare vært på hytta en gang det var for to år siden&quot;, &quot;bare vært på hytta én gang det var for to år siden&quot;, &quot;bare vært på hytte en gang det var for to år siden&quot;, &quot;bare vært på ei hytte en gang det var for to år siden&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(70)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f70"></div><div class="sol" id="s70">Wzorcowa odpowiedź: <b>Jeg har bare vært på hytta én gang. Det var for to år siden.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Har vært = doświadczenie w ogóle. Konkretny czas (for to år siden) → preteritum: det var.</p></details>
+</section>
+<section class="task" data-id="71">
+<h2>71. Przetłumacz na norweski</h2>
+<p class="given">Jest leworęczna, a jej siostra jest praworęczna.</p>
+<div class="rw"><span>Hun er</span><input type="text" id="t71" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(71,[&quot;venstrehendt og søsteren hennes er høyrehendt&quot;, &quot;venstrehendt mens søsteren hennes er høyrehendt&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(71)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f71"></div><div class="sol" id="s71">Wzorcowa odpowiedź: <b>Hun er venstrehendt, og søsteren hennes er høyrehendt.</b></div>
+</section>
+<section class="task" data-id="72">
+<h2>72. Przetłumacz na norweski</h2>
+<p class="given">Dla mnie najważniejsze są wolność i bezpieczeństwo.</p>
+<div class="rw"><span>For meg</span><input type="text" id="t72" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(72,[&quot;er frihet og trygghet det viktigste&quot;, &quot;er det viktigste frihet og trygghet&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(72)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f72"></div><div class="sol" id="s72">Wzorcowa odpowiedź: <b>For meg er frihet og trygghet det viktigste.</b></div>
+</section>
+<h2 class="part">Część E: czasowniki z å</h2>
+<section class="task" data-id="73">
+<h2>73. Uzupełnij</h2>
+<p class="hint">(mieć siłę)</p>
+<div class="inline sent">I går <input type="text" id="t73" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> jeg ikke å gå tur.</div>
+<div class="row"><button class="btn" onclick="checkText(73,[&quot;orket&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(73)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f73"></div><div class="sol" id="s73">Wzorcowa odpowiedź: <b>orket</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Orke – orket – har orket.</p></details>
+</section>
+<section class="task" data-id="74">
+<h2>74. Uzupełnij</h2>
+<p class="hint">(chcieć się)</p>
+<div class="inline sent">Hun <input type="text" id="t74" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> ikke å rydde før gjestene kom.</div>
+<div class="row"><button class="btn" onclick="checkText(74,[&quot;gadd&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(74)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f74"></div><div class="sol" id="s74">Wzorcowa odpowiedź: <b>gadd</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gidde – gadd – har giddet.</p></details>
+</section>
+<section class="task" data-id="75">
+<h2>75. Uzupełnij</h2>
+<p class="hint">(przestać)</p>
+<div class="inline sent">Han <input type="text" id="t75" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> å røyke for fem år siden.</div>
+<div class="row"><button class="btn" onclick="checkText(75,[&quot;sluttet&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(75)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f75"></div><div class="sol" id="s75">Wzorcowa odpowiedź: <b>sluttet</b></div>
+</section>
+<section class="task" data-id="76">
+<h2>76. Uzupełnij</h2>
+<p class="hint">(pamiętać)</p>
+<div class="inline sent">Da du var i butikken, <input type="text" id="t76" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> du å kjøpe melk?</div>
+<div class="row"><button class="btn" onclick="checkText(76,[&quot;husket&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(76)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f76"></div><div class="sol" id="s76">Wzorcowa odpowiedź: <b>husket</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Zdanie podrzędne na początku → inwersja: husket du. Huske – husket – har husket.</p></details>
+</section>
+<section class="task" data-id="77">
+<h2>77. Uzupełnij</h2>
+<p class="hint">(mieć nadzieję)</p>
+<div class="inline sent">Jeg <input type="text" id="t77" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> å se nordlyset i vinter.</div>
+<div class="row"><button class="btn" onclick="checkText(77,[&quot;håper&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(77)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f77"></div><div class="sol" id="s77">Wzorcowa odpowiedź: <b>håper</b></div>
+</section>
+<section class="task" data-id="78">
+<h2>78. Uzupełnij</h2>
+<p class="hint">(cieszyć się na, nie móc się doczekać)</p>
+<div class="inline sent">Vi <input type="text" id="t78" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> oss til å feire jul sammen.</div>
+<div class="row"><button class="btn" onclick="checkText(78,[&quot;gleder&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(78)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f78"></div><div class="sol" id="s78">Wzorcowa odpowiedź: <b>gleder</b></div>
+</section>
+<section class="task" data-id="79">
+<h2>79. Uzupełnij</h2>
+<p class="hint">(mieć dość)</p>
+<div class="inline sent">Jeg er <input type="text" id="t79" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> av å vente på bussen.</div>
+<div class="row"><button class="btn" onclick="checkText(79,[&quot;lei&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(79)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f79"></div><div class="sol" id="s79">Wzorcowa odpowiedź: <b>lei</b></div>
+</section>
+<section class="task" data-id="80">
+<h2>80. Uzupełnij</h2>
+<p class="hint">(nauczyć się)</p>
+<div class="inline sent">Hun <input type="text" id="t80" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> å strikke av mora si.</div>
+<div class="row"><button class="btn" onclick="checkText(80,[&quot;lærte&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(80)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f80"></div><div class="sol" id="s80">Wzorcowa odpowiedź: <b>lærte</b></div>
+</section>
+<section class="task" data-id="81">
+<h2>81. Uzupełnij</h2>
+<p class="hint">(zacząć)</p>
+<div class="inline sent">Det <input type="text" id="t81" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> å snø i går kveld.</div>
+<div class="row"><button class="btn" onclick="checkText(81,[&quot;begynte&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(81)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f81"></div><div class="sol" id="s81">Wzorcowa odpowiedź: <b>begynte</b></div>
+</section>
+<section class="task" data-id="82">
+<h2>82. Uzupełnij</h2>
+<p class="hint">(dawać radę)</p>
+<div class="inline sent">Med litt hjelp <input type="text" id="t82" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> jeg å snakke norsk hos legen.</div>
+<div class="row"><button class="btn" onclick="checkText(82,[&quot;klarer&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(82)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f82"></div><div class="sol" id="s82">Wzorcowa odpowiedź: <b>klarer</b></div>
+</section>
+<h2 class="part">Część F: popraw błąd</h2>
+<p class="partintro">W każdym zdaniu jest jeden błąd. Napisz całe zdanie poprawnie.</p>
+<section class="task" data-id="83">
+<h2>83. Popraw zdanie</h2>
+<p class="given">Denne serien gjørde inntrykk på meg.</p>
+<div class="rw"><span>Denne serien</span><input type="text" id="t83" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(83,[&quot;gjorde inntrykk på meg&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(83)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f83"></div><div class="sol" id="s83">Wzorcowa odpowiedź: <b>Denne serien gjorde inntrykk på meg.</b></div>
+</section>
+<section class="task" data-id="84">
+<h2>84. Popraw zdanie</h2>
+<p class="given">Jeg er glad i strikke.</p>
+<div class="rw"><span>Jeg er</span><input type="text" id="t84" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(84,[&quot;glad i å strikke&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(84)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f84"></div><div class="sol" id="s84">Wzorcowa odpowiedź: <b>Jeg er glad i å strikke.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Po przyimku (i) czasownik ma å.</p></details>
+</section>
+<section class="task" data-id="85">
+<h2>85. Popraw zdanie</h2>
+<p class="given">Vi var heldig med været.</p>
+<div class="rw"><span>Vi var</span><input type="text" id="t85" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(85,[&quot;heldige med været&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(85)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f85"></div><div class="sol" id="s85">Wzorcowa odpowiedź: <b>Vi var heldige med været.</b></div>
+</section>
+<section class="task" data-id="86">
+<h2>86. Popraw zdanie</h2>
+<p class="given">Jeg er fornøyd av jobben min.</p>
+<div class="rw"><span>Jeg er</span><input type="text" id="t86" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(86,[&quot;fornøyd med jobben min&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(86)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f86"></div><div class="sol" id="s86">Wzorcowa odpowiedź: <b>Jeg er fornøyd med jobben min.</b></div>
+</section>
+<section class="task" data-id="87">
+<h2>87. Popraw zdanie</h2>
+<p class="given">I vinter jeg liker å spille brettspill.</p>
+<div class="rw"><span>I vinter</span><input type="text" id="t87" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(87,[&quot;liker jeg å spille brettspill&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(87)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f87"></div><div class="sol" id="s87">Wzorcowa odpowiedź: <b>I vinter liker jeg å spille brettspill.</b></div>
+</section>
+<section class="task" data-id="88">
+<h2>88. Popraw zdanie</h2>
+<p class="given">Hun er på rommet hennes.</p>
+<div class="rw"><span>Hun er</span><input type="text" id="t88" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(88,[&quot;på rommet sitt&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(88)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f88"></div><div class="sol" id="s88">Wzorcowa odpowiedź: <b>Hun er på rommet sitt.</b></div>
+</section>
+<section class="task" data-id="89">
+<h2>89. Popraw zdanie</h2>
+<p class="given">Jeg har vært på hytta for to år siden.</p>
+<div class="rw"><span>Jeg</span><input type="text" id="t89" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(89,[&quot;var på hytta for to år siden&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(89)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f89"></div><div class="sol" id="s89">Wzorcowa odpowiedź: <b>Jeg var på hytta for to år siden.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Konkretny moment w przeszłości (for to år siden) → preteritum.</p></details>
+</section>
+<section class="task" data-id="90">
+<h2>90. Popraw zdanie</h2>
+<p class="given">Jeg trenger ikke slapper av på hytta.</p>
+<div class="rw"><span>Jeg trenger ikke</span><input type="text" id="t90" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(90,[&quot;å slappe av på hytta&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(90)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f90"></div><div class="sol" id="s90">Wzorcowa odpowiedź: <b>Jeg trenger ikke å slappe av på hytta.</b></div>
+</section>
+  <div class="done" id="done"><h2>Wszystko zrobione: 90 / 90</h2><p>Pokaż ten wynik lektorce na następnej lekcji.</p></div>
+</main>
+<script>
+const TOTAL=90;const solved=new Set();
+function mark(n,ok,msg){
+  const f=document.getElementById('f'+n);
+  f.className='fb '+(ok?'ok':'bad');f.textContent=msg;
+  if(ok)solved.add(n);
+  document.getElementById('score').textContent=solved.size;
+  document.getElementById('done').style.display=solved.size===TOTAL?'block':'none';
+}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:"«»„”'’]/g,' ').replace(/\s+/g,' ').trim()}
+function checkText(n,answers,okMsg){
+  const v=norm(document.getElementById('t'+n).value);
+  if(!v){mark(n,false,'Wpisz odpowiedź.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź formę i szyk, spróbuj ponownie albo kliknij „Pokaż odpowiedź”.');
+}
+function showSol(n){document.getElementById('s'+n).style.display='block'}
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const n=+g.dataset.q, ok=b.textContent===g.dataset.correct;
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));
+    b.classList.add(ok?'ok':'bad');
+    if(ok)g.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    mark(n,ok,ok?g.dataset.ok:'Jeszcze nie. Spróbuj inną opcję.');
+  }));
+});
+function checkMatch(n,key){
+  let good=0;const all=Object.keys(key).length;
+  for(const id in key){const s=document.getElementById(id);const ok=s.value===key[id];if(ok)good++;
+    s.style.borderColor=s.value?(ok?'var(--ok)':'var(--bad)'):'var(--border)';}
+  mark(n,good===all,good===all?'Dobrze. Wszystkie pary pasują.':'Poprawnie: '+good+' z '+all+'. Popraw zaznaczone na czerwono.');
+}
+function pick(n,b){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);(b.parentNode===l?p:l).appendChild(b)}
+function clearOrder(n){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);[...l.children].forEach(b=>p.appendChild(b))}
+function checkOrder(n,answers,okMsg){
+  const v=norm([...document.getElementById('l'+n).children].map(b=>b.textContent).join(' '));
+  if(!v){mark(n,false,'Kliknij słowa w poprawnej kolejności.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź, gdzie stoi czasownik, i spróbuj ponownie.');
+}
+</script>
+
+</body>
+</html>
