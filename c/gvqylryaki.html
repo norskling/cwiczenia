@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ćwiczenia B1 Norskling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --natt:#0D1F2D;--fjord:#1B4F72;--is:#00B4D8;--polarlys:#90E0EF;--skygge:#4A6070;
+  --border:#E2EDF2;--tint:#EAF7FB;--card:#FFFFFF;--bg1:#F7FBFD;--bg2:#EFF7FA;
+  --ok:#1E7F4F;--okbg:#E6F5EC;--bad:#B3261E;--badbg:#FCEBEA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+    --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+  }
+}
+:root[data-theme="dark"]{
+  --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+  --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);background-color:var(--bg1);
+  font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--skygge);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:100px;
+  padding:6px 14px;color:var(--natt);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--is)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:clamp(1.8rem,5vw,2.6rem);
+  line-height:1.12;letter-spacing:-.035em;margin:18px 0 10px}
+h1 span{background-image:linear-gradient(transparent 82%,var(--polarlys) 82%,var(--polarlys) 100%,transparent 100%)}
+.bar{width:88px;height:4px;border-radius:2px;background:var(--is);margin:0 0 18px}
+.intro{margin:0 0 28px}
+.progress{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:14px 22px;margin-bottom:20px;color:var(--natt);font-weight:600}
+.progress b{font-family:"Space Grotesk",sans-serif;font-size:1.3rem}
+.task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.task h2{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:1.15rem;letter-spacing:-.01em;margin:0 0 4px}
+.task .hint{font-size:.9rem;margin:0 0 14px}
+.sent{color:var(--natt);font-size:1.1rem;margin:0 0 12px}
+input[type=text],select{font:inherit;font-size:1rem;color:var(--natt);background:var(--card);border:1.5px solid var(--border);
+  border-radius:8px;padding:8px 12px;min-width:120px}
+input[type=text]:focus,select:focus{outline:2px solid var(--is);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);
+  border-radius:8px;padding:10px 18px;min-height:44px}
+.opt:hover{border-color:var(--is)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.match .w{color:var(--natt);font-weight:600}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--fjord);color:#fff;border:0;border-radius:8px;padding:11px 24px;
+  margin-top:14px;min-height:44px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,79,114,.22)}
+:root[data-theme="dark"] .btn{color:#0B1822}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0B1822}}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);
+  border-radius:16px;padding:24px;color:var(--natt)}
+.done h2{font-family:"Space Grotesk",sans-serif;margin:0 0 6px}
+@media (max-width:600px){.wrap{padding-top:28px}.match{grid-template-columns:1fr}.btn{width:100%}}
+
+.sent b{color:var(--natt);text-decoration:underline;text-decoration-color:var(--is);text-decoration-thickness:2px}
+.given{color:var(--natt);font-size:1.05rem;margin:0 0 8px;padding:10px 14px;background:var(--tint);border-radius:8px}
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--natt);font-size:1.05rem}
+.rw input[type=text]{flex:1 1 260px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{margin-top:14px}
+.ghost{font:inherit;font-size:.95rem;cursor:pointer;background:none;border:1.5px solid var(--border);color:var(--fjord);
+  border-radius:8px;padding:10px 16px;margin-top:14px;min-height:44px}
+.sol{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--natt);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.meta span{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:.85rem;color:var(--natt)}
+.text{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);border-radius:16px;padding:22px;margin-bottom:20px;color:var(--natt)}
+.text h2{font-family:"Space Grotesk",sans-serif;margin:0 0 8px;font-size:1.2rem}
+.text p{margin:0 0 10px}
+.part{font-family:"Space Grotesk",sans-serif;color:var(--natt);font-size:1.4rem;letter-spacing:-.02em;margin:40px 0 6px;padding-top:12px;border-top:2px solid var(--border)}
+.partintro{margin:0 0 16px}
+.progress{position:sticky;top:8px;z-index:5}
+.ord .line{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1.5px dashed var(--border);border-radius:8px;margin-bottom:10px}
+.ord .tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;min-height:44px}
+.tile:hover{border-color:var(--is)}
+.ord .line .tile{background:var(--card);border-color:var(--is)}
+</style>
+
+<style>.why{margin-top:12px}.why summary{cursor:pointer;color:var(--fjord);font-weight:600;font-size:.92rem;min-height:32px}.why p{background:var(--tint);border-radius:8px;padding:10px 14px;margin:6px 0 0;color:var(--natt)}</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="pill">Norskling · B1 · Lekcja 5</span>
+  <h1>Min, din, sin: <span>zaimki dzierżawcze</span></h1>
+  <div class="bar"></div>
+  <p class="intro">W zestawie: zaimki dzierżawcze, sin / si / sitt / sine czy hans / hennes / deres, zaimki w podmiocie i w zdaniu podrzędnym, tłumaczenie, przekształcanie zdań, poprawianie błędów, układanie zdań.</p>
+  <div class="meta"><span>Gramatyka</span><span>ok. 40 min</span><span>54 zadań</span></div>
+  <div class="progress"><span>Twój wynik</span><b><span id="score">0</span> / 54</b></div>
+<h2 class="part">Część A: Która forma pasuje?</h2>
+<p class="partintro">Wybierz jedną odpowiedź.</p>
+<section class="task" data-id="1">
+<h2>1. Wybierz poprawną formę</h2>
+<p class="hint">Mari bruker mye tid på mobilen ___.</p>
+<div class="opts" data-q="1" data-correct="sin" data-ok="Dobrze. Mobilen sin = jej własny telefon (Mari jest podmiotem).">
+<button class="opt">hennes</button>
+<button class="opt">sin</button>
+<button class="opt">hans</button>
+</div><div class="fb" id="f1"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sin, si, sitt, sine odsyłają do podmiotu tego samego zdania w 3. osobie (han, hun, de, Ola, barna…): coś należy do osoby, która wykonuje czynność.</p></details>
+</section>
+<section class="task" data-id="2">
+<h2>2. Wybierz poprawną formę</h2>
+<p class="hint">Mari blir irritert fordi broren ___ alltid sitter med telefonen.</p>
+<div class="opts" data-q="2" data-correct="hennes" data-ok="Dobrze. Broren hennes = jej brat.">
+<button class="opt">sin</button>
+<button class="opt">hans</button>
+<button class="opt">hennes</button>
+</div><div class="fb" id="f2"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine. W zdaniu podrzędnym podmiotem jest „broren”.</p></details>
+</section>
+<section class="task" data-id="3">
+<h2>3. Wybierz poprawną formę</h2>
+<p class="hint">Lars glemte passordet ___ igjen.</p>
+<div class="opts" data-q="3" data-correct="sitt" data-ok="Dobrze. Et passord → passordet sitt.">
+<button class="opt">sin</button>
+<button class="opt">sitt</button>
+<button class="opt">hans</button>
+</div><div class="fb" id="f3"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sitt stoi przy rzeczownikach rodzaju nijakiego (et passord), sin przy męskich, sine przy liczbie mnogiej.</p></details>
+</section>
+<section class="task" data-id="4">
+<h2>4. Wybierz poprawną formę</h2>
+<p class="hint">Barna viser bestemor bildene ___ på nettbrettet.</p>
+<div class="opts" data-q="4" data-correct="sine" data-ok="Dobrze. Bildene sine = ich własne zdjęcia.">
+<button class="opt">deres</button>
+<button class="opt">sine</button>
+<button class="opt">sitt</button>
+</div><div class="fb" id="f4"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sin, si, sitt, sine odsyłają do podmiotu tego samego zdania w 3. osobie (han, hun, de, Ola, barna…): coś należy do osoby, która wykonuje czynność. Liczba mnoga → sine.</p></details>
+</section>
+<section class="task" data-id="5">
+<h2>5. Wybierz poprawną formę</h2>
+<p class="hint">Naboen har kjøpt en ny TV. TV-en ___ er enorm.</p>
+<div class="opts" data-q="5" data-correct="hans" data-ok="Dobrze. TV-en hans jest podmiotem drugiego zdania.">
+<button class="opt">hans</button>
+<button class="opt">sin</button>
+<button class="opt">sitt</button>
+</div><div class="fb" id="f5"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine.</p></details>
+</section>
+<section class="task" data-id="6">
+<h2>6. Wybierz poprawną formę</h2>
+<p class="hint">Vi slår av ruteren ___ om natta.</p>
+<div class="opts" data-q="6" data-correct="vår" data-ok="Dobrze. En ruter → ruteren vår.">
+<button class="opt">vårt</button>
+<button class="opt">sin</button>
+<button class="opt">vår</button>
+</div><div class="fb" id="f6"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Vår przy rodzaju męskim i żeńskim, vårt przy nijakim, våre w liczbie mnogiej.</p></details>
+</section>
+<section class="task" data-id="7">
+<h2>7. Wybierz poprawną formę</h2>
+<p class="hint">Kari og Ola har solgt bilen ___ og kjøpt elsykler.</p>
+<div class="opts" data-q="7" data-correct="sin" data-ok="Dobrze. Bilen sin = ich własny samochód.">
+<button class="opt">sin</button>
+<button class="opt">deres</button>
+<button class="opt">hennes</button>
+</div><div class="fb" id="f7"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sin, si, sitt, sine odsyłają do podmiotu tego samego zdania w 3. osobie (han, hun, de, Ola, barna…): coś należy do osoby, która wykonuje czynność. Działa też, gdy podmiotem są dwie osoby.</p></details>
+</section>
+<section class="task" data-id="8">
+<h2>8. Wybierz poprawną formę</h2>
+<p class="hint">Har dere oppdatert appene ___?</p>
+<div class="opts" data-q="8" data-correct="deres" data-ok="Dobrze. Dere → deres.">
+<button class="opt">sine</button>
+<button class="opt">dine</button>
+<button class="opt">deres</button>
+</div><div class="fb" id="f8"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sin/sine używamy tylko w 3. osobie. Dla „dere” zaimek dzierżawczy to deres.</p></details>
+</section>
+<section class="task" data-id="9">
+<h2>9. Wybierz poprawną formę</h2>
+<p class="hint">Hun ringer til dattera ___ på video hver søndag.</p>
+<div class="opts" data-q="9" data-correct="si" data-ok="Dobrze. Dattera si (albo datteren sin) = jej własna córka.">
+<button class="opt">si</button>
+<button class="opt">sitt</button>
+<button class="opt">hennes</button>
+</div><div class="fb" id="f9"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Przy formie żeńskiej -a używamy si. Hennes oznaczałoby córkę innej kobiety.</p></details>
+</section>
+<section class="task" data-id="10">
+<h2>10. Wybierz poprawną formę</h2>
+<p class="hint">Mannen min og jeg har én felles konto. Passordet ___ er langt.</p>
+<div class="opts" data-q="10" data-correct="vårt" data-ok="Dobrze. Passordet vårt = nasze hasło.">
+<button class="opt">sitt</button>
+<button class="opt">vårt</button>
+<button class="opt">vår</button>
+</div><div class="fb" id="f10"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Mówiąca osoba należy do „my”, więc vårt; et passord → vårt.</p></details>
+</section>
+<section class="task" data-id="11">
+<h2>11. Wybierz poprawną formę</h2>
+<p class="hint">Eleven la fra seg mobilen ___ før prøven.</p>
+<div class="opts" data-q="11" data-correct="sin" data-ok="Dobrze. Mobilen sin = swój telefon.">
+<button class="opt">hans</button>
+<button class="opt">sin</button>
+<button class="opt">sitt</button>
+</div><div class="fb" id="f11"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sin, si, sitt, sine odsyłają do podmiotu tego samego zdania w 3. osobie (han, hun, de, Ola, barna…): coś należy do osoby, która wykonuje czynność.</p></details>
+</section>
+<section class="task" data-id="12">
+<h2>12. Wybierz poprawną formę</h2>
+<p class="hint">Bestefar ble lurt på nettet. Nå passer barnebarna på kontoen ___.</p>
+<div class="opts" data-q="12" data-correct="hans" data-ok="Dobrze. Kontoen hans = konto dziadka.">
+<button class="opt">sin</button>
+<button class="opt">deres</button>
+<button class="opt">hans</button>
+</div><div class="fb" id="f12"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Podmiotem jest „barnebarna”. Sin oznaczałoby konto wnucząt, a chodzi o konto dziadka.</p></details>
+</section>
+<h2 class="part">Część B: Uzupełnij zaimek</h2>
+<p class="partintro">Nad zdaniem jest jego znaczenie po polsku.</p>
+<section class="task" data-id="13">
+<h2>13. Uzupełnij zdanie</h2>
+<p class="hint">Ona zostawiła swój telefon w autobusie.</p>
+<div class="inline sent">Hun glemte telefonen <input type="text" id="t13" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> på bussen.</div>
+<div class="row"><button class="btn" onclick="checkText(13,[&quot;sin&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(13)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f13"></div><div class="sol" id="s13">Wzorcowa odpowiedź: <b>sin</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sin, si, sitt, sine odsyłają do podmiotu tego samego zdania w 3. osobie (han, hun, de, Ola, barna…): coś należy do osoby, która wykonuje czynność.</p></details>
+</section>
+<section class="task" data-id="14">
+<h2>14. Uzupełnij zdanie</h2>
+<p class="hint">Czy to twoja ładowarka?</p>
+<div class="inline sent">Er dette laderen <input type="text" id="t14" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">?</div>
+<div class="row"><button class="btn" onclick="checkText(14,[&quot;din&quot;],&quot;Dobrze. En lader → laderen din.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(14)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f14"></div><div class="sol" id="s14">Wzorcowa odpowiedź: <b>din</b></div>
+</section>
+<section class="task" data-id="15">
+<h2>15. Uzupełnij zdanie</h2>
+<p class="hint">Nasze dzieci mają za dużo czasu przed ekranem.</p>
+<div class="inline sent">Barna <input type="text" id="t15" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> har for mye skjermtid.</div>
+<div class="row"><button class="btn" onclick="checkText(15,[&quot;våre&quot;],&quot;Dobrze. Barna våre.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(15)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f15"></div><div class="sol" id="s15">Wzorcowa odpowiedź: <b>våre</b></div>
+</section>
+<section class="task" data-id="16">
+<h2>16. Uzupełnij zdanie</h2>
+<p class="hint">Oni zmienili swoje hasła po oszustwie.</p>
+<div class="inline sent">De byttet passordene <input type="text" id="t16" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> etter svindelen.</div>
+<div class="row"><button class="btn" onclick="checkText(16,[&quot;sine&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(16)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f16"></div><div class="sol" id="s16">Wzorcowa odpowiedź: <b>sine</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sin, si, sitt, sine odsyłają do podmiotu tego samego zdania w 3. osobie (han, hun, de, Ola, barna…): coś należy do osoby, która wykonuje czynność.</p></details>
+</section>
+<section class="task" data-id="17">
+<h2>17. Uzupełnij zdanie</h2>
+<p class="hint">Jego konto zostało zhakowane.</p>
+<div class="inline sent">Kontoen <input type="text" id="t17" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> ble hacket.</div>
+<div class="row"><button class="btn" onclick="checkText(17,[&quot;hans&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(17)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f17"></div><div class="sol" id="s17">Wzorcowa odpowiedź: <b>hans</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine.</p></details>
+</section>
+<section class="task" data-id="18">
+<h2>18. Uzupełnij zdanie</h2>
+<p class="hint">Ona pokazała mi swoje nowe zdjęcia.</p>
+<div class="inline sent">Hun viste meg de nye bildene <input type="text" id="t18" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(18,[&quot;sine&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(18)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f18"></div><div class="sol" id="s18">Wzorcowa odpowiedź: <b>sine</b></div>
+</section>
+<section class="task" data-id="19">
+<h2>19. Uzupełnij zdanie</h2>
+<p class="hint">Jej syn gra w gry komputerowe całą noc.</p>
+<div class="inline sent">Sønnen <input type="text" id="t19" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> spiller dataspill hele natta.</div>
+<div class="row"><button class="btn" onclick="checkText(19,[&quot;hennes&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(19)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f19"></div><div class="sol" id="s19">Wzorcowa odpowiedź: <b>hennes</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine.</p></details>
+</section>
+<section class="task" data-id="20">
+<h2>20. Uzupełnij zdanie</h2>
+<p class="hint">Pamiętaj o swoim haśle!</p>
+<div class="inline sent">Husk passordet <input type="text" id="t20" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">!</div>
+<div class="row"><button class="btn" onclick="checkText(20,[&quot;ditt&quot;],&quot;Dobrze. W poleceniu mówimy do „du”, więc ditt.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(20)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f20"></div><div class="sol" id="s20">Wzorcowa odpowiedź: <b>ditt</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sitt odnosi się tylko do 3. osoby. W zdaniu rozkazującym podmiotem jest „du”.</p></details>
+</section>
+<section class="task" data-id="21">
+<h2>21. Uzupełnij zdanie</h2>
+<p class="hint">Moja córka uczy mnie nowych aplikacji.</p>
+<div class="inline sent">Dattera <input type="text" id="t21" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> lærer meg nye apper.</div>
+<div class="row"><button class="btn" onclick="checkText(21,[&quot;mi&quot;, &quot;min&quot;],&quot;Dobrze. Dattera mi (albo datteren min).&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(21)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f21"></div><div class="sol" id="s21">Wzorcowa odpowiedź: <b>mi</b></div>
+</section>
+<section class="task" data-id="22">
+<h2>22. Uzupełnij zdanie</h2>
+<p class="hint">Firma zmieniła swoją stronę internetową.</p>
+<div class="inline sent">Firmaet endret nettsiden <input type="text" id="t22" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(22,[&quot;sin&quot;],&quot;Dobrze. Firmaet to też 3. osoba (det).&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(22)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f22"></div><div class="sol" id="s22">Wzorcowa odpowiedź: <b>sin</b></div>
+</section>
+<section class="task" data-id="23">
+<h2>23. Uzupełnij zdanie</h2>
+<p class="hint">Czy wasz router jest nowy?</p>
+<div class="inline sent">Er ruteren <input type="text" id="t23" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> ny?</div>
+<div class="row"><button class="btn" onclick="checkText(23,[&quot;deres&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(23)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f23"></div><div class="sol" id="s23">Wzorcowa odpowiedź: <b>deres</b></div>
+</section>
+<section class="task" data-id="24">
+<h2>24. Uzupełnij zdanie</h2>
+<p class="hint">Ola uważa, że jego tablet jest za wolny.</p>
+<div class="inline sent">Ola synes at nettbrettet <input type="text" id="t24" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> er for tregt.</div>
+<div class="row"><button class="btn" onclick="checkText(24,[&quot;hans&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(24)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f24"></div><div class="sol" id="s24">Wzorcowa odpowiedź: <b>hans</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine. W zdaniu podrzędnym podmiotem jest „nettbrettet”.</p></details>
+</section>
+<section class="task" data-id="25">
+<h2>25. Uzupełnij zdanie</h2>
+<p class="hint">Babcia trzyma swój PIN w portfelu.</p>
+<div class="inline sent">Bestemor har PIN-koden <input type="text" id="t25" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> i lommeboka.</div>
+<div class="row"><button class="btn" onclick="checkText(25,[&quot;sin&quot;],&quot;Dobrze. Ale lepiej jej to odradzić!&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(25)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f25"></div><div class="sol" id="s25">Wzorcowa odpowiedź: <b>sin</b></div>
+</section>
+<section class="task" data-id="26">
+<h2>26. Uzupełnij zdanie</h2>
+<p class="hint">Dzieci sąsiadów dostały swoje pierwsze telefony.</p>
+<div class="inline sent">Naboens barn fikk de første mobilene <input type="text" id="t26" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(26,[&quot;sine&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(26)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f26"></div><div class="sol" id="s26">Wzorcowa odpowiedź: <b>sine</b></div>
+</section>
+<section class="task" data-id="27">
+<h2>27. Uzupełnij zdanie</h2>
+<p class="hint">Ich syn uczy się programowania.</p>
+<div class="inline sent">Sønnen <input type="text" id="t27" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false"> lærer seg programmering.</div>
+<div class="row"><button class="btn" onclick="checkText(27,[&quot;deres&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(27)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f27"></div><div class="sol" id="s27">Wzorcowa odpowiedź: <b>deres</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine.</p></details>
+</section>
+<section class="task" data-id="28">
+<h2>28. Uzupełnij zdanie</h2>
+<p class="hint">Usunęłam swoje konto na Facebooku.</p>
+<div class="inline sent">Jeg slettet Facebook-kontoen <input type="text" id="t28" aria-label="Odpowiedź" autocomplete="off" autocapitalize="off" spellcheck="false">.</div>
+<div class="row"><button class="btn" onclick="checkText(28,[&quot;min&quot;],&quot;Dobrze. Jeg → min.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(28)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f28"></div><div class="sol" id="s28">Wzorcowa odpowiedź: <b>min</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W 1. osobie nie ma osobnej formy zwrotnej: jeg → min/mi/mitt/mine.</p></details>
+</section>
+<h2 class="part">Część C: Tłumaczenie i przekształcanie</h2>
+<p class="partintro">Dokończ zdanie po norwesku.</p>
+<section class="task" data-id="29">
+<h2>29. Przetłumacz na norweski</h2>
+<p class="given">On zawsze zapomina swojej ładowarki.</p>
+<div class="rw"><span>Han glemmer alltid</span><input type="text" id="t29" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(29,[&quot;laderen sin&quot;, &quot;laderen sin.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(29)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f29"></div><div class="sol" id="s29">Wzorcowa odpowiedź: <b>Han glemmer alltid laderen sin.</b></div>
+</section>
+<section class="task" data-id="30">
+<h2>30. Przetłumacz na norweski</h2>
+<p class="given">Ona dzwoni do swojej mamy co wieczór.</p>
+<div class="rw"><span>Hun ringer til</span><input type="text" id="t30" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(30,[&quot;moren sin hver kveld&quot;, &quot;mora si hver kveld&quot;, &quot;moren sin hver eneste kveld&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(30)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f30"></div><div class="sol" id="s30">Wzorcowa odpowiedź: <b>Hun ringer til moren sin hver kveld.</b></div>
+</section>
+<section class="task" data-id="31">
+<h2>31. Przetłumacz na norweski</h2>
+<p class="given">Jego żona robi zakupy przez internet.</p>
+<div class="rw"><span>Kona</span><input type="text" id="t31" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(31,[&quot;hans handler på nettet&quot;, &quot;hans handler på internett&quot;, &quot;hans handler på nett&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(31)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f31"></div><div class="sol" id="s31">Wzorcowa odpowiedź: <b>Kona hans handler på nettet.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine.</p></details>
+</section>
+<section class="task" data-id="32">
+<h2>32. Przetłumacz na norweski</h2>
+<p class="given">Oni sprzedali swój stary komputer.</p>
+<div class="rw"><span>De solgte</span><input type="text" id="t32" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(32,[&quot;den gamle datamaskinen sin&quot;, &quot;den gamle PC-en sin&quot;, &quot;den gamle pc-en sin&quot;, &quot;den gamle maskinen sin&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(32)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f32"></div><div class="sol" id="s32">Wzorcowa odpowiedź: <b>De solgte den gamle datamaskinen sin.</b></div>
+</section>
+<section class="task" data-id="33">
+<h2>33. Przetłumacz na norweski</h2>
+<p class="given">Czy twój syn ma własny telefon?</p>
+<div class="rw"><span>Har</span><input type="text" id="t33" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(33,[&quot;sønnen din egen mobil&quot;, &quot;sønnen din egen telefon&quot;, &quot;sønnen din sin egen mobil&quot;, &quot;sønnen din sin egen telefon&quot;, &quot;sønnen din egen mobiltelefon&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(33)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f33"></div><div class="sol" id="s33">Wzorcowa odpowiedź: <b>Har sønnen din egen mobil?</b></div>
+</section>
+<section class="task" data-id="34">
+<h2>34. Przetłumacz na norweski</h2>
+<p class="given">Ona chroni swoją prywatność w sieci.</p>
+<div class="rw"><span>Hun beskytter</span><input type="text" id="t34" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(34,[&quot;personvernet sitt på nettet&quot;, &quot;personvernet sitt på nett&quot;, &quot;privatlivet sitt på nettet&quot;],&quot;Dobrze. Et personvern → personvernet sitt.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(34)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f34"></div><div class="sol" id="s34">Wzorcowa odpowiedź: <b>Hun beskytter personvernet sitt på nettet.</b></div>
+</section>
+<section class="task" data-id="35">
+<h2>35. Przetłumacz na norweski</h2>
+<p class="given">Ich dzieci nie mają kont w mediach społecznościowych.</p>
+<div class="rw"><span>Barna</span><input type="text" id="t35" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(35,[&quot;deres har ikke kontoer på sosiale medier&quot;, &quot;deres har ikke konto på sosiale medier&quot;, &quot;deres har ikke kontoer i sosiale medier&quot;, &quot;deres har ikke konto i sosiale medier&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(35)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f35"></div><div class="sol" id="s35">Wzorcowa odpowiedź: <b>Barna deres har ikke kontoer på sosiale medier.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine.</p></details>
+</section>
+<section class="task" data-id="36">
+<h2>36. Przetłumacz na norweski</h2>
+<p class="given">Moi rodzice nie ufają sztucznej inteligencji.</p>
+<div class="rw"><span>Foreldrene</span><input type="text" id="t36" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(36,[&quot;mine stoler ikke på kunstig intelligens&quot;, &quot;mine stoler ikke på KI&quot;, &quot;mine stoler ikke på ki&quot;],&quot;Dobrze. Å stole på = ufać.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(36)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f36"></div><div class="sol" id="s36">Wzorcowa odpowiedź: <b>Foreldrene mine stoler ikke på kunstig intelligens.</b></div>
+</section>
+<section class="task" data-id="37">
+<h2>37. Przetłumacz na norweski</h2>
+<p class="given">Sąsiad zgubił swój portfel i swoje klucze.</p>
+<div class="rw"><span>Naboen mistet</span><input type="text" id="t37" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(37,[&quot;lommeboka si og nøklene sine&quot;, &quot;lommeboken sin og nøklene sine&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(37)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f37"></div><div class="sol" id="s37">Wzorcowa odpowiedź: <b>Naboen mistet lommeboka si og nøklene sine.</b></div>
+</section>
+<section class="task" data-id="38">
+<h2>38. Przekształć zdanie</h2>
+<p class="given">Jeg glemte passordet mitt.</p>
+<div class="rw"><span>Hun glemte</span><input type="text" id="t38" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(38,[&quot;passordet sitt&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(38)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f38"></div><div class="sol" id="s38">Wzorcowa odpowiedź: <b>Hun glemte passordet sitt.</b></div>
+</section>
+<section class="task" data-id="39">
+<h2>39. Przekształć zdanie</h2>
+<p class="given">Vi har slettet kontoene våre.</p>
+<div class="rw"><span>De har slettet</span><input type="text" id="t39" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(39,[&quot;kontoene sine&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(39)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f39"></div><div class="sol" id="s39">Wzorcowa odpowiedź: <b>De har slettet kontoene sine.</b></div>
+</section>
+<section class="task" data-id="40">
+<h2>40. Przekształć zdanie</h2>
+<p class="given">Du må oppdatere telefonen din.</p>
+<div class="rw"><span>Han må oppdatere</span><input type="text" id="t40" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(40,[&quot;telefonen sin&quot;, &quot;mobilen sin&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(40)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f40"></div><div class="sol" id="s40">Wzorcowa odpowiedź: <b>Han må oppdatere telefonen sin.</b></div>
+</section>
+<section class="task" data-id="41">
+<h2>41. Przekształć zdanie</h2>
+<p class="given">Jeg ringer til datteren min.</p>
+<div class="rw"><span>Hun ringer til</span><input type="text" id="t41" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(41,[&quot;datteren sin&quot;, &quot;dattera si&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(41)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f41"></div><div class="sol" id="s41">Wzorcowa odpowiedź: <b>Hun ringer til datteren sin.</b></div>
+</section>
+<section class="task" data-id="42">
+<h2>42. Przekształć zdanie</h2>
+<p class="given">Barna mine bruker mobilene sine hele dagen.</p>
+<div class="rw"><span>Barna hennes</span><input type="text" id="t42" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(42,[&quot;bruker mobilene sine hele dagen&quot;],&quot;Dobrze. Barna hennes = jej dzieci (podmiot), mobilene sine = ich własne telefony.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(42)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f42"></div><div class="sol" id="s42">Wzorcowa odpowiedź: <b>Barna hennes bruker mobilene sine hele dagen.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine.</p></details>
+</section>
+<h2 class="part">Część D: Popraw błąd</h2>
+<p class="partintro">W każdym zdaniu jest jeden błąd. Dokończ poprawione zdanie.</p>
+<section class="task" data-id="43">
+<h2>43. Popraw błąd</h2>
+<p class="given">Han bruker hans mobil hele dagen. (chodzi o jego własny telefon)</p>
+<div class="rw"><span>Han bruker</span><input type="text" id="t43" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(43,[&quot;mobilen sin hele dagen&quot;, &quot;sin mobil hele dagen&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(43)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f43"></div><div class="sol" id="s43">Wzorcowa odpowiedź: <b>Han bruker mobilen sin hele dagen.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sin, si, sitt, sine odsyłają do podmiotu tego samego zdania w 3. osobie (han, hun, de, Ola, barna…): coś należy do osoby, która wykonuje czynność.</p></details>
+</section>
+<section class="task" data-id="44">
+<h2>44. Popraw błąd</h2>
+<p class="given">Mari og sin mann ser på serier på nettbrettet.</p>
+<div class="rw"><span>Mari og</span><input type="text" id="t44" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(44,[&quot;mannen hennes ser på serier på nettbrettet&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(44)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f44"></div><div class="sol" id="s44">Wzorcowa odpowiedź: <b>Mari og mannen hennes ser på serier på nettbrettet.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine. „Mari og mannen hennes” to razem podmiot.</p></details>
+</section>
+<section class="task" data-id="45">
+<h2>45. Popraw błąd</h2>
+<p class="given">Barna glemte laderne sitt på skolen.</p>
+<div class="rw"><span>Barna glemte</span><input type="text" id="t45" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(45,[&quot;laderne sine på skolen&quot;],&quot;Dobrze. Liczba mnoga → sine.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(45)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f45"></div><div class="sol" id="s45">Wzorcowa odpowiedź: <b>Barna glemte laderne sine på skolen.</b></div>
+</section>
+<section class="task" data-id="46">
+<h2>46. Popraw błąd</h2>
+<p class="given">Vi har byttet passordet vår.</p>
+<div class="rw"><span>Vi har byttet</span><input type="text" id="t46" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(46,[&quot;passordet vårt&quot;],&quot;Dobrze. Et passord → vårt.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(46)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f46"></div><div class="sol" id="s46">Wzorcowa odpowiedź: <b>Vi har byttet passordet vårt.</b></div>
+</section>
+<section class="task" data-id="47">
+<h2>47. Popraw błąd</h2>
+<p class="given">Ola er bekymret. Sønnen sin spiller for mye.</p>
+<div class="rw"><span>Sønnen</span><input type="text" id="t47" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(47,[&quot;hans spiller for mye&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(47)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f47"></div><div class="sol" id="s47">Wzorcowa odpowiedź: <b>Sønnen hans spiller for mye.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy rzeczownik z zaimkiem jest podmiotem zdania, mówimy hans, hennes albo deres, a nie sin/si/sitt/sine.</p></details>
+</section>
+<section class="task" data-id="48">
+<h2>48. Popraw błąd</h2>
+<p class="given">Hun la mobilen hennes i skuffen. (chodzi o jej własny telefon)</p>
+<div class="rw"><span>Hun la</span><input type="text" id="t48" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(48,[&quot;mobilen sin i skuffen&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(48)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f48"></div><div class="sol" id="s48">Wzorcowa odpowiedź: <b>Hun la mobilen sin i skuffen.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Sin, si, sitt, sine odsyłają do podmiotu tego samego zdania w 3. osobie (han, hun, de, Ola, barna…): coś należy do osoby, która wykonuje czynność.</p></details>
+</section>
+<section class="task" data-id="49">
+<h2>49. Popraw błąd</h2>
+<p class="given">Er dette nettbrettet din?</p>
+<div class="rw"><span>Er dette</span><input type="text" id="t49" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(49,[&quot;nettbrettet ditt&quot;],&quot;Dobrze. Et nettbrett → ditt.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(49)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f49"></div><div class="sol" id="s49">Wzorcowa odpowiedź: <b>Er dette nettbrettet ditt?</b></div>
+</section>
+<section class="task" data-id="50">
+<h2>50. Popraw błąd</h2>
+<p class="given">De passer godt på dataene deres. (chodzi o ich własne dane)</p>
+<div class="rw"><span>De passer godt på</span><input type="text" id="t50" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(50,[&quot;dataene sine&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(50)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f50"></div><div class="sol" id="s50">Wzorcowa odpowiedź: <b>De passer godt på dataene sine.</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W mowie potocznej słychać czasem „deres”, ale w poprawnym bokmål przy własności podmiotu w 3. osobie mówimy sine.</p></details>
+</section>
+<h2 class="part">Część E: Ułóż zdanie</h2>
+<p class="partintro">Kliknij słowa w dobrej kolejności.</p>
+<section class="task" data-id="51">
+<h2>51. Ułóż zdanie</h2>
+<div class="ord" id="o51"><div class="line" id="l51" aria-label="Twoje zdanie"></div><div class="tiles" id="p51">
+<button class="tile" onclick="pick(51,this)">ti</button>
+<button class="tile" onclick="pick(51,this)">slår</button>
+<button class="tile" onclick="pick(51,this)">av</button>
+<button class="tile" onclick="pick(51,this)">Hun</button>
+<button class="tile" onclick="pick(51,this)">mobilen</button>
+<button class="tile" onclick="pick(51,this)">klokka</button>
+<button class="tile" onclick="pick(51,this)">sin</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(51,[&quot;Hun slår av mobilen sin klokka ti&quot;, &quot;Klokka ti slår hun av mobilen sin&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(51)">Od nowa</button><button class="ghost" onclick="showSol(51)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f51"></div><div class="sol" id="s51">Wzorcowa odpowiedź: <b>Hun slår av mobilen sin klokka ti</b></div>
+</section>
+<section class="task" data-id="52">
+<h2>52. Ułóż zdanie</h2>
+<div class="ord" id="o52"><div class="line" id="l52" aria-label="Twoje zdanie"></div><div class="tiles" id="p52">
+<button class="tile" onclick="pick(52,this)">du</button>
+<button class="tile" onclick="pick(52,this)">Har</button>
+<button class="tile" onclick="pick(52,this)">lade</button>
+<button class="tile" onclick="pick(52,this)">telefonen</button>
+<button class="tile" onclick="pick(52,this)">din?</button>
+<button class="tile" onclick="pick(52,this)">husket</button>
+<button class="tile" onclick="pick(52,this)">å</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(52,[&quot;Har du husket å lade telefonen din?&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(52)">Od nowa</button><button class="ghost" onclick="showSol(52)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f52"></div><div class="sol" id="s52">Wzorcowa odpowiedź: <b>Har du husket å lade telefonen din?</b></div>
+</section>
+<section class="task" data-id="53">
+<h2>53. Ułóż zdanie</h2>
+<div class="ord" id="o53"><div class="line" id="l53" aria-label="Twoje zdanie"></div><div class="tiles" id="p53">
+<button class="tile" onclick="pick(53,this)">jobber</button>
+<button class="tile" onclick="pick(53,this)">Mannen</button>
+<button class="tile" onclick="pick(53,this)">hennes</button>
+<button class="tile" onclick="pick(53,this)">med</button>
+<button class="tile" onclick="pick(53,this)">intelligens</button>
+<button class="tile" onclick="pick(53,this)">kunstig</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(53,[&quot;Mannen hennes jobber med kunstig intelligens&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(53)">Od nowa</button><button class="ghost" onclick="showSol(53)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f53"></div><div class="sol" id="s53">Wzorcowa odpowiedź: <b>Mannen hennes jobber med kunstig intelligens</b></div>
+</section>
+<section class="task" data-id="54">
+<h2>54. Ułóż zdanie</h2>
+<div class="ord" id="o54"><div class="line" id="l54" aria-label="Twoje zdanie"></div><div class="tiles" id="p54">
+<button class="tile" onclick="pick(54,this)">sine</button>
+<button class="tile" onclick="pick(54,this)">De</button>
+<button class="tile" onclick="pick(54,this)">aldri</button>
+<button class="tile" onclick="pick(54,this)">passordene</button>
+<button class="tile" onclick="pick(54,this)">andre</button>
+<button class="tile" onclick="pick(54,this)">med</button>
+<button class="tile" onclick="pick(54,this)">deler</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(54,[&quot;De deler aldri passordene sine med andre&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(54)">Od nowa</button><button class="ghost" onclick="showSol(54)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f54"></div><div class="sol" id="s54">Wzorcowa odpowiedź: <b>De deler aldri passordene sine med andre</b></div>
+</section>
+  <div class="done" id="done"><h2>Wszystko zrobione: 54 / 54</h2><p>Pokaż ten wynik lektorce na następnej lekcji.</p></div>
+</main>
+<script>
+const TOTAL=54;const solved=new Set();
+function mark(n,ok,msg){
+  const f=document.getElementById('f'+n);
+  f.className='fb '+(ok?'ok':'bad');f.textContent=msg;
+  if(ok)solved.add(n);
+  document.getElementById('score').textContent=solved.size;
+  document.getElementById('done').style.display=solved.size===TOTAL?'block':'none';
+}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:"«»„”'’]/g,' ').replace(/\s+/g,' ').trim()}
+function checkText(n,answers,okMsg){
+  const v=norm(document.getElementById('t'+n).value);
+  if(!v){mark(n,false,'Wpisz odpowiedź.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź formę i szyk, spróbuj ponownie albo kliknij „Pokaż odpowiedź”.');
+}
+function showSol(n){document.getElementById('s'+n).style.display='block'}
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const n=+g.dataset.q, ok=b.textContent===g.dataset.correct;
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));
+    b.classList.add(ok?'ok':'bad');
+    if(ok)g.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    mark(n,ok,ok?g.dataset.ok:'Jeszcze nie. Spróbuj inną opcję.');
+  }));
+});
+function checkMatch(n,key){
+  let good=0;const all=Object.keys(key).length;
+  for(const id in key){const s=document.getElementById(id);const ok=s.value===key[id];if(ok)good++;
+    s.style.borderColor=s.value?(ok?'var(--ok)':'var(--bad)'):'var(--border)';}
+  mark(n,good===all,good===all?'Dobrze. Wszystkie pary pasują.':'Poprawnie: '+good+' z '+all+'. Popraw zaznaczone na czerwono.');
+}
+function pick(n,b){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);(b.parentNode===l?p:l).appendChild(b)}
+function clearOrder(n){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);[...l.children].forEach(b=>p.appendChild(b))}
+function checkOrder(n,answers,okMsg){
+  const v=norm([...document.getElementById('l'+n).children].map(b=>b.textContent).join(' '));
+  if(!v){mark(n,false,'Kliknij słowa w poprawnej kolejności.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź, gdzie stoi czasownik, i spróbuj ponownie.');
+}
+</script>
+
+</body>
+</html>
