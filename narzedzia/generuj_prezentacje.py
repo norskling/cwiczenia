@@ -10,7 +10,9 @@ Spec: {"label":"A2 · LEKCJA 2","slides":[...]}  Typy slajdów:
   przyklady   {"type":"przyklady","title","hl"?,"items":[...],"note"?}       (zdania z życia kursanta)
   chipy       {"type":"chipy","title","items":[...],"note"?}                 (krótkie słowa/zwroty)
   zle_dobrze  {"type":"zle_dobrze","title","pairs":[["źle","dobrze"],...]}
+  tekst       {"type":"tekst","title","hl"?,"paragraphs":[...],"size"?}          (tekst do czytania, liczy się jak teoria)
   rozmowa     {"type":"rozmowa","title","hl"?,"qs":[...],"phrases"?:[...],"tip"?}
+  sytuacje    {"type":"sytuacje","title","hl"?,"items":[{"h","text","q"},...]}   (2–3 sytuacje do omówienia, liczy się jak rozmowa)
   podsumowanie{"type":"podsumowanie","title","items":[...]}
 Zasada Moniki: po każdym slajdzie teorii (tabela, przyklady, chipy, zle_dobrze) musi wystąpić slajd rozmowy,
 zanim pojawi się kolejny slajd teorii. Skrypt przerywa pracę, gdy zasada jest złamana.
@@ -19,7 +21,8 @@ import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from norskling_pptx import *  # noqa: F401,F403  (p, slide, box, text, table, talk, kolory)
 
-THEORY = {"tabela", "przyklady", "chipy", "zle_dobrze"}
+THEORY = {"tabela", "przyklady", "chipy", "zle_dobrze", "tekst"}
+TALK = {"rozmowa", "sytuacje"}
 
 
 def check(slides):
@@ -30,7 +33,7 @@ def check(slides):
             if pending:
                 sys.exit(f"Błąd: slajd {i} ({s.get('title')}) to teoria, a po slajdzie teorii {pending} nie było slajdu rozmowy.")
             pending = f"{i} ({s.get('title')})"
-        elif t == "rozmowa":
+        elif t in TALK:
             pending = None
     if pending:
         sys.exit(f"Błąd: po slajdzie teorii {pending} brakuje slajdu rozmowy.")
@@ -89,6 +92,18 @@ def build(spec):
                 y = 2.8 + i * 0.85
                 box(sl, 0.8, y, 5.7, 0.7); text(sl, 1.05, y + 0.12, 5.3, 0.5, bad, size=19, color=BAD)
                 box(sl, 6.8, y, 5.7, 0.7); text(sl, 7.05, y + 0.12, 5.3, 0.5, good, size=19, color=OK, bold=True)
+        elif t == "tekst":
+            sl = slide(L, s["title"], s.get("hl"))
+            box(sl, 0.8, 2.35, 11.7, 4.75)
+            text(sl, 1.1, 2.5, 11.1, 4.5, s["paragraphs"], size=s.get("size", 16), color=NATT, spacing=1.25)
+        elif t == "sytuacje":
+            sl = slide(L, s["title"], s.get("hl"))
+            n = len(s["items"]); h = (4.75 - 0.15 * (n - 1)) / n
+            for i, it in enumerate(s["items"]):
+                y = 2.35 + i * (h + 0.15)
+                box(sl, 0.8, y, 11.7, h)
+                text(sl, 1.1, y + 0.12, 11.1, h - 0.2, [[(it["h"], {"font": "Space Grotesk", "bold": True, "color": FJORD, "size": 20})],
+                     [(it["text"], {"color": NATT, "size": 19})], [(it["q"], {"bold": True, "color": NATT, "size": 20})]], spacing=1.15)
         elif t == "rozmowa":
             talk(L, s["title"], s.get("hl"), s["qs"], s.get("phrases"), s.get("tip"))
         elif t == "podsumowanie":
