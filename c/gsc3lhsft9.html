@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ćwiczenia B1 Norskling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --natt:#0D1F2D;--fjord:#1B4F72;--is:#00B4D8;--polarlys:#90E0EF;--skygge:#4A6070;
+  --border:#E2EDF2;--tint:#EAF7FB;--card:#FFFFFF;--bg1:#F7FBFD;--bg2:#EFF7FA;
+  --ok:#1E7F4F;--okbg:#E6F5EC;--bad:#B3261E;--badbg:#FCEBEA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+    --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+  }
+}
+:root[data-theme="dark"]{
+  --natt:#E8F1F6;--fjord:#7CC4E8;--skygge:#A9BCC8;--border:#24394A;--tint:#16303F;
+  --card:#132331;--bg1:#0B1822;--bg2:#0E1D29;--ok:#6FD39C;--okbg:#14321F;--bad:#F2A19B;--badbg:#3A1A18;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);background-color:var(--bg1);
+  font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--skygge);min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:40px 16px 64px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:100px;
+  padding:6px 14px;color:var(--natt);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--is)}
+h1{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:clamp(1.8rem,5vw,2.6rem);
+  line-height:1.12;letter-spacing:-.035em;margin:18px 0 10px}
+h1 span{background-image:linear-gradient(transparent 82%,var(--polarlys) 82%,var(--polarlys) 100%,transparent 100%)}
+.bar{width:88px;height:4px;border-radius:2px;background:var(--is);margin:0 0 18px}
+.intro{margin:0 0 28px}
+.progress{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:14px 22px;margin-bottom:20px;color:var(--natt);font-weight:600}
+.progress b{font-family:"Space Grotesk",sans-serif;font-size:1.3rem}
+.task{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px}
+.task h2{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--natt);font-size:1.15rem;letter-spacing:-.01em;margin:0 0 4px}
+.task .hint{font-size:.9rem;margin:0 0 14px}
+.sent{color:var(--natt);font-size:1.1rem;margin:0 0 12px}
+input[type=text],select{font:inherit;font-size:1rem;color:var(--natt);background:var(--card);border:1.5px solid var(--border);
+  border-radius:8px;padding:8px 12px;min-width:120px}
+input[type=text]:focus,select:focus{outline:2px solid var(--is);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);
+  border-radius:8px;padding:10px 18px;min-height:44px}
+.opt:hover{border-color:var(--is)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr auto;gap:10px 14px;align-items:center}
+.match .w{color:var(--natt);font-weight:600}
+.btn{font:inherit;font-weight:600;cursor:pointer;background:var(--fjord);color:#fff;border:0;border-radius:8px;padding:11px 24px;
+  margin-top:14px;min-height:44px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,79,114,.22)}
+:root[data-theme="dark"] .btn{color:#0B1822}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#0B1822}}
+.fb{margin-top:12px;padding:10px 14px;border-radius:8px;font-size:.95rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:var(--ok)}
+.fb.bad{display:block;background:var(--badbg);color:var(--bad)}
+.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.done{display:none;text-align:center;background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);
+  border-radius:16px;padding:24px;color:var(--natt)}
+.done h2{font-family:"Space Grotesk",sans-serif;margin:0 0 6px}
+@media (max-width:600px){.wrap{padding-top:28px}.match{grid-template-columns:1fr}.btn{width:100%}}
+
+.sent b{color:var(--natt);text-decoration:underline;text-decoration-color:var(--is);text-decoration-thickness:2px}
+.given{color:var(--natt);font-size:1.05rem;margin:0 0 8px;padding:10px 14px;background:var(--tint);border-radius:8px}
+.rw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--natt);font-size:1.05rem}
+.rw input[type=text]{flex:1 1 260px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{margin-top:14px}
+.ghost{font:inherit;font-size:.95rem;cursor:pointer;background:none;border:1.5px solid var(--border);color:var(--fjord);
+  border-radius:8px;padding:10px 16px;margin-top:14px;min-height:44px}
+.sol{display:none;margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--tint);color:var(--natt);font-size:.95rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.meta span{background:var(--card);border:1px solid var(--border);border-radius:100px;padding:4px 12px;font-size:.85rem;color:var(--natt)}
+.text{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--is);border-radius:16px;padding:22px;margin-bottom:20px;color:var(--natt)}
+.text h2{font-family:"Space Grotesk",sans-serif;margin:0 0 8px;font-size:1.2rem}
+.text p{margin:0 0 10px}
+.part{font-family:"Space Grotesk",sans-serif;color:var(--natt);font-size:1.4rem;letter-spacing:-.02em;margin:40px 0 6px;padding-top:12px;border-top:2px solid var(--border)}
+.partintro{margin:0 0 16px}
+.progress{position:sticky;top:8px;z-index:5}
+.ord .line{min-height:52px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px;border:1.5px dashed var(--border);border-radius:8px;margin-bottom:10px}
+.ord .tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{font:inherit;font-size:1rem;cursor:pointer;background:var(--tint);color:var(--natt);border:1.5px solid var(--border);border-radius:8px;padding:8px 14px;min-height:44px}
+.tile:hover{border-color:var(--is)}
+.ord .line .tile{background:var(--card);border-color:var(--is)}
+</style>
+
+<style>.why{margin-top:12px}.why summary{cursor:pointer;color:var(--fjord);font-weight:600;font-size:.92rem;min-height:32px}.why p{background:var(--tint);border-radius:8px;padding:10px 14px;margin:6px 0 0;color:var(--natt)}</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="pill">Norskling · B1 · Lekcja 7</span>
+  <h1>Leddsetninger: <span>gramatyka</span></h1>
+  <div class="bar"></div>
+  <p class="intro">W zestawie: zdania z at, fordi, hvis, når, da, selv om, om, som, mens, før; wybór zdania z poprawnym szykiem, układanie zdań, łączenie zdań, zdanie podrzędne na początku, tłumaczenie.</p>
+  <div class="meta"><span>Gramatyka</span><span>ok. 45 min</span><span>58 zadań</span></div>
+  <div class="progress"><span>Twój wynik</span><b><span id="score">0</span> / 58</b></div>
+<h2 class="part">Część A: który szyk jest poprawny?</h2>
+<section class="task" data-id="1">
+<h2>1. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="1" data-correct="Jeg vet at hun ikke liker marsipan." data-ok="Dobrze. Jeg vet at hun ikke liker marsipan.">
+<button class="opt">Jeg vet at hun ikke liker marsipan.</button>
+<button class="opt">Jeg vet at hun liker ikke marsipan.</button>
+<button class="opt">Jeg vet at ikke hun liker marsipan.</button>
+</div><div class="fb" id="f1"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem.</p></details>
+</section>
+<section class="task" data-id="2">
+<h2>2. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="2" data-correct="Når gjestene kommer, skal vi spise." data-ok="Dobrze. Når gjestene kommer, skal vi spise.">
+<button class="opt">Når kommer gjestene, skal vi spise.</button>
+<button class="opt">Når gjestene kommer, skal vi spise.</button>
+<button class="opt">Når gjestene kommer, vi skal spise.</button>
+</div><div class="fb" id="f2"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="3">
+<h2>3. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="3" data-correct="Vi pynter treet sammen fordi barna alltid vil hjelpe." data-ok="Dobrze. Vi pynter treet sammen fordi barna alltid vil hjelpe.">
+<button class="opt">Vi pynter treet sammen fordi barna alltid vil hjelpe.</button>
+<button class="opt">Vi pynter treet sammen fordi barna vil alltid hjelpe.</button>
+<button class="opt">Vi pynter treet sammen fordi alltid barna vil hjelpe.</button>
+</div><div class="fb" id="f3"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem.</p></details>
+</section>
+<section class="task" data-id="4">
+<h2>4. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="4" data-correct="Hvis det snør på julaften, blir jeg glad." data-ok="Dobrze. Hvis det snør på julaften, blir jeg glad.">
+<button class="opt">Hvis det snør på julaften, blir jeg glad.</button>
+<button class="opt">Hvis det snør på julaften, jeg blir glad.</button>
+<button class="opt">Hvis snør det på julaften, blir jeg glad.</button>
+</div><div class="fb" id="f4"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="5">
+<h2>5. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="5" data-correct="Selv om hun er sliten, baker hun sju slag." data-ok="Dobrze. Selv om hun er sliten, baker hun sju slag.">
+<button class="opt">Selv om hun er sliten, hun baker sju slag.</button>
+<button class="opt">Selv om hun er sliten, baker hun sju slag.</button>
+<button class="opt">Selv om er hun sliten, baker hun sju slag.</button>
+</div><div class="fb" id="f5"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="6">
+<h2>6. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="6" data-correct="Jeg lurer på om du også feirer jul." data-ok="Dobrze. Jeg lurer på om du også feirer jul.">
+<button class="opt">Jeg lurer på om du også feirer jul.</button>
+<button class="opt">Jeg lurer på om feirer du også jul.</button>
+<button class="opt">Jeg lurer på om du feirer også jul.</button>
+</div><div class="fb" id="f6"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem. Om = czy (w pytaniu zależnym).</p></details>
+</section>
+<section class="task" data-id="7">
+<h2>7. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="7" data-correct="Da jeg var liten, spiste vi karpe på julaften." data-ok="Dobrze. Da jeg var liten, spiste vi karpe på julaften.">
+<button class="opt">Da jeg var liten, vi spiste karpe på julaften.</button>
+<button class="opt">Da jeg var liten, spiste vi karpe på julaften.</button>
+<button class="opt">Da var jeg liten, spiste vi karpe på julaften.</button>
+</div><div class="fb" id="f7"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="8">
+<h2>8. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="8" data-correct="Hun sier at hun aldri har smakt lutefisk." data-ok="Dobrze. Hun sier at hun aldri har smakt lutefisk.">
+<button class="opt">Hun sier at hun aldri har smakt lutefisk.</button>
+<button class="opt">Hun sier at hun har aldri smakt lutefisk.</button>
+<button class="opt">Hun sier at aldri hun har smakt lutefisk.</button>
+</div><div class="fb" id="f8"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem.</p></details>
+</section>
+<section class="task" data-id="9">
+<h2>9. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="9" data-correct="Vi ville gå på tur, men vi hadde ikke tid." data-ok="Dobrze. Vi ville gå på tur, men vi hadde ikke tid.">
+<button class="opt">Vi ville gå på tur, men vi ikke hadde tid.</button>
+<button class="opt">Vi ville gå på tur, men vi hadde ikke tid.</button>
+<button class="opt">Vi ville gå på tur, men hadde vi ikke tid.</button>
+</div><div class="fb" id="f9"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Og, men, eller, for, så łączą dwa zdania główne, więc w obu jest zwykły szyk zdania głównego (ikke po czasowniku).</p></details>
+</section>
+<section class="task" data-id="10">
+<h2>10. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="10" data-correct="Jeg ringer deg når jeg har pakket inn gavene." data-ok="Dobrze. Jeg ringer deg når jeg har pakket inn gavene.">
+<button class="opt">Jeg ringer deg når jeg har pakket inn gavene.</button>
+<button class="opt">Jeg ringer deg når har jeg pakket inn gavene.</button>
+<button class="opt">Jeg ringer deg når jeg pakket har inn gavene.</button>
+</div><div class="fb" id="f10"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym podmiot stoi przed czasownikiem, także gdy zdanie zaczyna się od innego słowa niż podmiot w zdaniu głównym.</p></details>
+</section>
+<section class="task" data-id="11">
+<h2>11. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="11" data-correct="Det er en tradisjon som vi alltid følger." data-ok="Dobrze. Det er en tradisjon som vi alltid følger.">
+<button class="opt">Det er en tradisjon som vi alltid følger.</button>
+<button class="opt">Det er en tradisjon som vi følger alltid.</button>
+<button class="opt">Det er en tradisjon som alltid vi følger.</button>
+</div><div class="fb" id="f11"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem. Som zaczyna zdanie względne (który, która, które).</p></details>
+</section>
+<section class="task" data-id="12">
+<h2>12. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="12" data-correct="Fordi butikkene er stengt, handler vi på lørdag." data-ok="Dobrze. Fordi butikkene er stengt, handler vi på lørdag.">
+<button class="opt">Fordi butikkene er stengt, vi handler på lørdag.</button>
+<button class="opt">Fordi butikkene er stengt, handler vi på lørdag.</button>
+<button class="opt">Fordi er butikkene stengt, handler vi på lørdag.</button>
+</div><div class="fb" id="f12"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="13">
+<h2>13. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="13" data-correct="Mens vi spiser, synger barna julesanger." data-ok="Dobrze. Mens vi spiser, synger barna julesanger.">
+<button class="opt">Mens vi spiser, synger barna julesanger.</button>
+<button class="opt">Mens spiser vi, synger barna julesanger.</button>
+<button class="opt">Mens vi spiser, barna synger julesanger.</button>
+</div><div class="fb" id="f13"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="14">
+<h2>14. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="14" data-correct="Jeg håper at det ikke blir for mye stress i år." data-ok="Dobrze. Jeg håper at det ikke blir for mye stress i år.">
+<button class="opt">Jeg håper at det ikke blir for mye stress i år.</button>
+<button class="opt">Jeg håper at det blir ikke for mye stress i år.</button>
+<button class="opt">Jeg håper at ikke det blir for mye stress i år.</button>
+</div><div class="fb" id="f14"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem.</p></details>
+</section>
+<section class="task" data-id="15">
+<h2>15. Wybierz zdanie z poprawnym szykiem</h2>
+<div class="opts" data-q="15" data-correct="Vi drar til Polen i jula, for familien vår bor der." data-ok="Dobrze. Vi drar til Polen i jula, for familien vår bor der.">
+<button class="opt">Vi drar til Polen i jula, for familien vår bor der.</button>
+<button class="opt">Vi drar til Polen i jula, for familien vår der bor.</button>
+<button class="opt">Vi drar til Polen i jula, for bor familien vår der.</button>
+</div><div class="fb" id="f15"></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>For (bo, ponieważ) łączy dwa zdania główne, więc szyk jest zwykły: podmiot, czasownik, reszta.</p></details>
+</section>
+<h2 class="part">Część B: ułóż zdanie</h2>
+<section class="task" data-id="16">
+<h2>16. Ułóż zdanie</h2>
+<div class="ord" id="o16"><div class="line" id="l16" aria-label="Twoje zdanie"></div><div class="tiles" id="p16">
+<button class="tile" onclick="pick(16,this)">på</button>
+<button class="tile" onclick="pick(16,this)">tror</button>
+<button class="tile" onclick="pick(16,this)">at</button>
+<button class="tile" onclick="pick(16,this)">hun</button>
+<button class="tile" onclick="pick(16,this)">ikke</button>
+<button class="tile" onclick="pick(16,this)">kommer</button>
+<button class="tile" onclick="pick(16,this)">Jeg</button>
+<button class="tile" onclick="pick(16,this)">julebordet.</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(16,[&quot;Jeg tror at hun ikke kommer på julebordet.&quot;],&quot;Dobrze. Ikke przed czasownikiem w zdaniu z at.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(16)">Od nowa</button><button class="ghost" onclick="showSol(16)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f16"></div><div class="sol" id="s16">Wzorcowa odpowiedź: <b>Jeg tror at hun ikke kommer på julebordet.</b></div>
+</section>
+<section class="task" data-id="17">
+<h2>17. Ułóż zdanie</h2>
+<div class="ord" id="o17"><div class="line" id="l17" aria-label="Twoje zdanie"></div><div class="tiles" id="p17">
+<button class="tile" onclick="pick(17,this)">vi</button>
+<button class="tile" onclick="pick(17,this)">vi</button>
+<button class="tile" onclick="pick(17,this)">har</button>
+<button class="tile" onclick="pick(17,this)">juletreet.</button>
+<button class="tile" onclick="pick(17,this)">går</button>
+<button class="tile" onclick="pick(17,this)">spist</button>
+<button class="tile" onclick="pick(17,this)">rundt</button>
+<button class="tile" onclick="pick(17,this)">Når</button>
+<button class="tile" onclick="pick(17,this)">middag,</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(17,[&quot;Når vi har spist middag, går vi rundt juletreet.&quot;, &quot;Vi går rundt juletreet når vi har spist middag.&quot;],&quot;Dobrze. Zdanie z når na początku, potem czasownik.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(17)">Od nowa</button><button class="ghost" onclick="showSol(17)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f17"></div><div class="sol" id="s17">Wzorcowa odpowiedź: <b>Når vi har spist middag, går vi rundt juletreet.</b></div>
+</section>
+<section class="task" data-id="18">
+<h2>18. Ułóż zdanie</h2>
+<div class="ord" id="o18"><div class="line" id="l18" aria-label="Twoje zdanie"></div><div class="tiles" id="p18">
+<button class="tile" onclick="pick(18,this)">hvis</button>
+<button class="tile" onclick="pick(18,this)">kommer.</button>
+<button class="tile" onclick="pick(18,this)">glade</button>
+<button class="tile" onclick="pick(18,this)">Barna</button>
+<button class="tile" onclick="pick(18,this)">nissen</button>
+<button class="tile" onclick="pick(18,this)">blir</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(18,[&quot;Barna blir glade hvis nissen kommer.&quot;, &quot;Hvis nissen kommer, blir barna glade.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(18)">Od nowa</button><button class="ghost" onclick="showSol(18)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f18"></div><div class="sol" id="s18">Wzorcowa odpowiedź: <b>Barna blir glade hvis nissen kommer.</b></div>
+</section>
+<section class="task" data-id="19">
+<h2>19. Ułóż zdanie</h2>
+<div class="ord" id="o19"><div class="line" id="l19" aria-label="Twoje zdanie"></div><div class="tiles" id="p19">
+<button class="tile" onclick="pick(19,this)">meg</button>
+<button class="tile" onclick="pick(19,this)">gleder</button>
+<button class="tile" onclick="pick(19,this)">er</button>
+<button class="tile" onclick="pick(19,this)">jeg</button>
+<button class="tile" onclick="pick(19,this)">mye</button>
+<button class="tile" onclick="pick(19,this)">om</button>
+<button class="tile" onclick="pick(19,this)">Selv</button>
+<button class="tile" onclick="pick(19,this)">til</button>
+<button class="tile" onclick="pick(19,this)">det</button>
+<button class="tile" onclick="pick(19,this)">jul.</button>
+<button class="tile" onclick="pick(19,this)">gjøre,</button>
+<button class="tile" onclick="pick(19,this)">å</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(19,[&quot;Selv om det er mye å gjøre, gleder jeg meg til jul.&quot;, &quot;Jeg gleder meg til jul selv om det er mye å gjøre.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(19)">Od nowa</button><button class="ghost" onclick="showSol(19)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f19"></div><div class="sol" id="s19">Wzorcowa odpowiedź: <b>Selv om det er mye å gjøre, gleder jeg meg til jul.</b></div>
+</section>
+<section class="task" data-id="20">
+<h2>20. Ułóż zdanie</h2>
+<div class="ord" id="o20"><div class="line" id="l20" aria-label="Twoje zdanie"></div><div class="tiles" id="p20">
+<button class="tile" onclick="pick(20,this)">adventskalender.</button>
+<button class="tile" onclick="pick(20,this)">Hun</button>
+<button class="tile" onclick="pick(20,this)">spør</button>
+<button class="tile" onclick="pick(20,this)">om</button>
+<button class="tile" onclick="pick(20,this)">vi</button>
+<button class="tile" onclick="pick(20,this)">har</button>
+<button class="tile" onclick="pick(20,this)">også</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(20,[&quot;Hun spør om vi også har adventskalender.&quot;],&quot;Dobrze. Om = czy; også przed czasownikiem.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(20)">Od nowa</button><button class="ghost" onclick="showSol(20)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f20"></div><div class="sol" id="s20">Wzorcowa odpowiedź: <b>Hun spør om vi også har adventskalender.</b></div>
+</section>
+<section class="task" data-id="21">
+<h2>21. Ułóż zdanie</h2>
+<div class="ord" id="o21"><div class="line" id="l21" aria-label="Twoje zdanie"></div><div class="tiles" id="p21">
+<button class="tile" onclick="pick(21,this)">tradisjon.</button>
+<button class="tile" onclick="pick(21,this)">er</button>
+<button class="tile" onclick="pick(21,this)">gammel</button>
+<button class="tile" onclick="pick(21,this)">det</button>
+<button class="tile" onclick="pick(21,this)">Vi</button>
+<button class="tile" onclick="pick(21,this)">fordi</button>
+<button class="tile" onclick="pick(21,this)">en</button>
+<button class="tile" onclick="pick(21,this)">spiser</button>
+<button class="tile" onclick="pick(21,this)">risengrynsgrøt</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(21,[&quot;Vi spiser risengrynsgrøt fordi det er en gammel tradisjon.&quot;, &quot;Fordi det er en gammel tradisjon, spiser vi risengrynsgrøt.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(21)">Od nowa</button><button class="ghost" onclick="showSol(21)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f21"></div><div class="sol" id="s21">Wzorcowa odpowiedź: <b>Vi spiser risengrynsgrøt fordi det er en gammel tradisjon.</b></div>
+</section>
+<section class="task" data-id="22">
+<h2>22. Ułóż zdanie</h2>
+<div class="ord" id="o22"><div class="line" id="l22" aria-label="Twoje zdanie"></div><div class="tiles" id="p22">
+<button class="tile" onclick="pick(22,this)">jeg</button>
+<button class="tile" onclick="pick(22,this)">julemusikk.</button>
+<button class="tile" onclick="pick(22,this)">Jeg</button>
+<button class="tile" onclick="pick(22,this)">elsker</button>
+<button class="tile" onclick="pick(22,this)">ikke</button>
+<button class="tile" onclick="pick(22,this)">liker</button>
+<button class="tile" onclick="pick(22,this)">men</button>
+<button class="tile" onclick="pick(22,this)">julestress,</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(22,[&quot;Jeg liker ikke julestress, men jeg elsker julemusikk.&quot;],&quot;Dobrze. Men łączy dwa zdania główne.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(22)">Od nowa</button><button class="ghost" onclick="showSol(22)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f22"></div><div class="sol" id="s22">Wzorcowa odpowiedź: <b>Jeg liker ikke julestress, men jeg elsker julemusikk.</b></div>
+</section>
+<section class="task" data-id="23">
+<h2>23. Ułóż zdanie</h2>
+<div class="ord" id="o23"><div class="line" id="l23" aria-label="Twoje zdanie"></div><div class="tiles" id="p23">
+<button class="tile" onclick="pick(23,this)">hun</button>
+<button class="tile" onclick="pick(23,this)">overrasket.</button>
+<button class="tile" onclick="pick(23,this)">ble</button>
+<button class="tile" onclick="pick(23,this)">veldig</button>
+<button class="tile" onclick="pick(23,this)">Da</button>
+<button class="tile" onclick="pick(23,this)">hun</button>
+<button class="tile" onclick="pick(23,this)">åpnet</button>
+<button class="tile" onclick="pick(23,this)">gaven,</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(23,[&quot;Da hun åpnet gaven, ble hun veldig overrasket.&quot;, &quot;Hun ble veldig overrasket da hun åpnet gaven.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(23)">Od nowa</button><button class="ghost" onclick="showSol(23)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f23"></div><div class="sol" id="s23">Wzorcowa odpowiedź: <b>Da hun åpnet gaven, ble hun veldig overrasket.</b></div>
+</section>
+<section class="task" data-id="24">
+<h2>24. Ułóż zdanie</h2>
+<div class="ord" id="o24"><div class="line" id="l24" aria-label="Twoje zdanie"></div><div class="tiles" id="p24">
+<button class="tile" onclick="pick(24,this)">viktig</button>
+<button class="tile" onclick="pick(24,this)">tar</button>
+<button class="tile" onclick="pick(24,this)">er</button>
+<button class="tile" onclick="pick(24,this)">at</button>
+<button class="tile" onclick="pick(24,this)">Det</button>
+<button class="tile" onclick="pick(24,this)">hverandre.</button>
+<button class="tile" onclick="pick(24,this)">til</button>
+<button class="tile" onclick="pick(24,this)">alle</button>
+<button class="tile" onclick="pick(24,this)">hensyn</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(24,[&quot;Det er viktig at alle tar hensyn til hverandre.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(24)">Od nowa</button><button class="ghost" onclick="showSol(24)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f24"></div><div class="sol" id="s24">Wzorcowa odpowiedź: <b>Det er viktig at alle tar hensyn til hverandre.</b></div>
+</section>
+<section class="task" data-id="25">
+<h2>25. Ułóż zdanie</h2>
+<div class="ord" id="o25"><div class="line" id="l25" aria-label="Twoje zdanie"></div><div class="tiles" id="p25">
+<button class="tile" onclick="pick(25,this)">Pepperkakene</button>
+<button class="tile" onclick="pick(25,this)">som</button>
+<button class="tile" onclick="pick(25,this)">går,</button>
+<button class="tile" onclick="pick(25,this)">bakte</button>
+<button class="tile" onclick="pick(25,this)">kjempegodt.</button>
+<button class="tile" onclick="pick(25,this)">smaker</button>
+<button class="tile" onclick="pick(25,this)">vi</button>
+<button class="tile" onclick="pick(25,this)">i</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(25,[&quot;Pepperkakene som vi bakte i går, smaker kjempegodt.&quot;],&quot;Dobrze. Zdanie z som opisuje pepperkakene.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(25)">Od nowa</button><button class="ghost" onclick="showSol(25)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f25"></div><div class="sol" id="s25">Wzorcowa odpowiedź: <b>Pepperkakene som vi bakte i går, smaker kjempegodt.</b></div>
+</section>
+<section class="task" data-id="26">
+<h2>26. Ułóż zdanie</h2>
+<div class="ord" id="o26"><div class="line" id="l26" aria-label="Twoje zdanie"></div><div class="tiles" id="p26">
+<button class="tile" onclick="pick(26,this)">Jeg</button>
+<button class="tile" onclick="pick(26,this)">kommer</button>
+<button class="tile" onclick="pick(26,this)">sent.</button>
+<button class="tile" onclick="pick(26,this)">ikke</button>
+<button class="tile" onclick="pick(26,this)">hvorfor</button>
+<button class="tile" onclick="pick(26,this)">vet</button>
+<button class="tile" onclick="pick(26,this)">han</button>
+<button class="tile" onclick="pick(26,this)">for</button>
+<button class="tile" onclick="pick(26,this)">alltid</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(26,[&quot;Jeg vet ikke hvorfor han alltid kommer for sent.&quot;],&quot;Dobrze. Hvorfor zaczyna pytanie zależne, więc alltid stoi przed czasownikiem.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(26)">Od nowa</button><button class="ghost" onclick="showSol(26)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f26"></div><div class="sol" id="s26">Wzorcowa odpowiedź: <b>Jeg vet ikke hvorfor han alltid kommer for sent.</b></div>
+</section>
+<section class="task" data-id="27">
+<h2>27. Ułóż zdanie</h2>
+<div class="ord" id="o27"><div class="line" id="l27" aria-label="Twoje zdanie"></div><div class="tiles" id="p27">
+<button class="tile" onclick="pick(27,this)">kjøkkenet.</button>
+<button class="tile" onclick="pick(27,this)">Mens</button>
+<button class="tile" onclick="pick(27,this)">i</button>
+<button class="tile" onclick="pick(27,this)">ovnen,</button>
+<button class="tile" onclick="pick(27,this)">kakene</button>
+<button class="tile" onclick="pick(27,this)">vi</button>
+<button class="tile" onclick="pick(27,this)">står</button>
+<button class="tile" onclick="pick(27,this)">rydder</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(27,[&quot;Mens kakene står i ovnen, rydder vi kjøkkenet.&quot;, &quot;Vi rydder kjøkkenet mens kakene står i ovnen.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(27)">Od nowa</button><button class="ghost" onclick="showSol(27)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f27"></div><div class="sol" id="s27">Wzorcowa odpowiedź: <b>Mens kakene står i ovnen, rydder vi kjøkkenet.</b></div>
+</section>
+<section class="task" data-id="28">
+<h2>28. Ułóż zdanie</h2>
+<div class="ord" id="o28"><div class="line" id="l28" aria-label="Twoje zdanie"></div><div class="tiles" id="p28">
+<button class="tile" onclick="pick(28,this)">handle</button>
+<button class="tile" onclick="pick(28,this)">du</button>
+<button class="tile" onclick="pick(28,this)">morgen.</button>
+<button class="tile" onclick="pick(28,this)">Hvis</button>
+<button class="tile" onclick="pick(28,this)">kan</button>
+<button class="tile" onclick="pick(28,this)">har</button>
+<button class="tile" onclick="pick(28,this)">ikke</button>
+<button class="tile" onclick="pick(28,this)">tid,</button>
+<button class="tile" onclick="pick(28,this)">vi</button>
+<button class="tile" onclick="pick(28,this)">i</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(28,[&quot;Hvis du ikke har tid, kan vi handle i morgen.&quot;, &quot;Vi kan handle i morgen hvis du ikke har tid.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(28)">Od nowa</button><button class="ghost" onclick="showSol(28)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f28"></div><div class="sol" id="s28">Wzorcowa odpowiedź: <b>Hvis du ikke har tid, kan vi handle i morgen.</b></div>
+</section>
+<section class="task" data-id="29">
+<h2>29. Ułóż zdanie</h2>
+<div class="ord" id="o29"><div class="line" id="l29" aria-label="Twoje zdanie"></div><div class="tiles" id="p29">
+<button class="tile" onclick="pick(29,this)">mye</button>
+<button class="tile" onclick="pick(29,this)">sett</button>
+<button class="tile" onclick="pick(29,this)">at</button>
+<button class="tile" onclick="pick(29,this)">sa</button>
+<button class="tile" onclick="pick(29,this)">så</button>
+<button class="tile" onclick="pick(29,this)">hadde</button>
+<button class="tile" onclick="pick(29,this)">snø.</button>
+<button class="tile" onclick="pick(29,this)">hun</button>
+<button class="tile" onclick="pick(29,this)">Hun</button>
+<button class="tile" onclick="pick(29,this)">aldri</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(29,[&quot;Hun sa at hun aldri hadde sett så mye snø.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(29)">Od nowa</button><button class="ghost" onclick="showSol(29)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f29"></div><div class="sol" id="s29">Wzorcowa odpowiedź: <b>Hun sa at hun aldri hadde sett så mye snø.</b></div>
+</section>
+<section class="task" data-id="30">
+<h2>30. Ułóż zdanie</h2>
+<div class="ord" id="o30"><div class="line" id="l30" aria-label="Twoje zdanie"></div><div class="tiles" id="p30">
+<button class="tile" onclick="pick(30,this)">vi</button>
+<button class="tile" onclick="pick(30,this)">gjestene</button>
+<button class="tile" onclick="pick(30,this)">Før</button>
+<button class="tile" onclick="pick(30,this)">tenne</button>
+<button class="tile" onclick="pick(30,this)">må</button>
+<button class="tile" onclick="pick(30,this)">lysene.</button>
+<button class="tile" onclick="pick(30,this)">kommer,</button>
+</div></div>
+<div class="row"><button class="btn" onclick="checkOrder(30,[&quot;Før gjestene kommer, må vi tenne lysene.&quot;, &quot;Vi må tenne lysene før gjestene kommer.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="clearOrder(30)">Od nowa</button><button class="ghost" onclick="showSol(30)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f30"></div><div class="sol" id="s30">Wzorcowa odpowiedź: <b>Før gjestene kommer, må vi tenne lysene.</b></div>
+</section>
+<h2 class="part">Część C: połącz zdania</h2>
+<section class="task" data-id="31">
+<h2>31. Połącz zdania podanym słowem</h2>
+<p class="given">Hun kommer ikke. Hun er syk. (fordi)</p>
+<div class="rw"><span>Hun kommer ikke</span><input type="text" id="t31" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(31,[&quot;fordi hun er syk.&quot;, &quot;Hun kommer ikke fordi hun er syk.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(31)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f31"></div><div class="sol" id="s31">Wzorcowa odpowiedź: <b>Hun kommer ikke fordi hun er syk</b></div>
+</section>
+<section class="task" data-id="32">
+<h2>32. Połącz zdania podanym słowem</h2>
+<p class="given">Jeg vet det. Han liker ikke pinnekjøtt. (at)</p>
+<div class="rw"><span>Jeg vet</span><input type="text" id="t32" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(32,[&quot;at han ikke liker pinnekjøtt.&quot;, &quot;Jeg vet at han ikke liker pinnekjøtt.&quot;],&quot;Dobrze. … at han ikke liker …&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(32)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f32"></div><div class="sol" id="s32">Wzorcowa odpowiedź: <b>Jeg vet at han ikke liker pinnekjøtt</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem.</p></details>
+</section>
+<section class="task" data-id="33">
+<h2>33. Połącz zdania podanym słowem</h2>
+<p class="given">Vi pynter treet. Barna sover. (mens)</p>
+<div class="rw"><span>Vi pynter treet</span><input type="text" id="t33" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(33,[&quot;mens barna sover.&quot;, &quot;Vi pynter treet mens barna sover.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(33)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f33"></div><div class="sol" id="s33">Wzorcowa odpowiedź: <b>Vi pynter treet mens barna sover</b></div>
+</section>
+<section class="task" data-id="34">
+<h2>34. Połącz zdania podanym słowem</h2>
+<p class="given">Hun baker alltid pepperkaker. Hun har dårlig tid. (selv om)</p>
+<div class="rw"><span>Hun baker alltid pepperkaker</span><input type="text" id="t34" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(34,[&quot;selv om hun har dårlig tid.&quot;, &quot;Hun baker alltid pepperkaker selv om hun har dårlig tid.&quot;],&quot;Dobrze. Selv om = chociaż, mimo że.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(34)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f34"></div><div class="sol" id="s34">Wzorcowa odpowiedź: <b>Hun baker alltid pepperkaker selv om hun har dårlig tid</b></div>
+</section>
+<section class="task" data-id="35">
+<h2>35. Połącz zdania podanym słowem</h2>
+<p class="given">Jeg blir glad. Du ringer. (hvis)</p>
+<div class="rw"><span>Jeg blir glad</span><input type="text" id="t35" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(35,[&quot;hvis du ringer.&quot;, &quot;Jeg blir glad hvis du ringer.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(35)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f35"></div><div class="sol" id="s35">Wzorcowa odpowiedź: <b>Jeg blir glad hvis du ringer</b></div>
+</section>
+<section class="task" data-id="36">
+<h2>36. Połącz zdania podanym słowem</h2>
+<p class="given">Jeg lurer på noe. Feirer de jul? (om)</p>
+<div class="rw"><span>Jeg lurer på</span><input type="text" id="t36" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(36,[&quot;om de feirer jul.&quot;, &quot;Jeg lurer på om de feirer jul.&quot;],&quot;Dobrze. Pytanie „Feirer de jul?” po „om” ma szyk zdania podrzędnego: om de feirer.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(36)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f36"></div><div class="sol" id="s36">Wzorcowa odpowiedź: <b>Jeg lurer på om de feirer jul</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym podmiot stoi przed czasownikiem, także gdy zdanie zaczyna się od innego słowa niż podmiot w zdaniu głównym.</p></details>
+</section>
+<section class="task" data-id="37">
+<h2>37. Połącz zdania podanym słowem</h2>
+<p class="given">Han sier det. Han har aldri vært i Polen. (at)</p>
+<div class="rw"><span>Han sier</span><input type="text" id="t37" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(37,[&quot;at han aldri har vært i Polen.&quot;, &quot;Han sier at han aldri har vært i Polen.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(37)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f37"></div><div class="sol" id="s37">Wzorcowa odpowiedź: <b>Han sier at han aldri har vært i Polen</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem.</p></details>
+</section>
+<section class="task" data-id="38">
+<h2>38. Połącz zdania podanym słowem</h2>
+<p class="given">Det er en sang. Alle kan den. (som)</p>
+<div class="rw"><span>Det er en sang</span><input type="text" id="t38" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(38,[&quot;som alle kan.&quot;, &quot;Det er en sang som alle kan.&quot;],&quot;Dobrze. Som zastępuje „den”, więc „den” znika.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(38)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f38"></div><div class="sol" id="s38">Wzorcowa odpowiedź: <b>Det er en sang som alle kan</b></div>
+</section>
+<section class="task" data-id="39">
+<h2>39. Połącz zdania podanym słowem</h2>
+<p class="given">Vi må vaske huset. Gjestene kommer. (før)</p>
+<div class="rw"><span>Vi må vaske huset</span><input type="text" id="t39" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(39,[&quot;før gjestene kommer.&quot;, &quot;Vi må vaske huset før gjestene kommer.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(39)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f39"></div><div class="sol" id="s39">Wzorcowa odpowiedź: <b>Vi må vaske huset før gjestene kommer</b></div>
+</section>
+<section class="task" data-id="40">
+<h2>40. Połącz zdania podanym słowem</h2>
+<p class="given">Jeg spør henne. Hvorfor kommer hun ikke? (hvorfor)</p>
+<div class="rw"><span>Jeg spør henne</span><input type="text" id="t40" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(40,[&quot;hvorfor hun ikke kommer.&quot;, &quot;Jeg spør henne hvorfor hun ikke kommer.&quot;],&quot;Dobrze. W pytaniu zależnym: hvorfor hun ikke kommer.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(40)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f40"></div><div class="sol" id="s40">Wzorcowa odpowiedź: <b>Jeg spør henne hvorfor hun ikke kommer</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem.</p></details>
+</section>
+<section class="task" data-id="41">
+<h2>41. Połącz zdania podanym słowem</h2>
+<p class="given">Vi åpner gavene. Vi har spist middag. (etter at)</p>
+<div class="rw"><span>Vi åpner gavene</span><input type="text" id="t41" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(41,[&quot;etter at vi har spist middag.&quot;, &quot;Vi åpner gavene etter at vi har spist middag.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(41)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f41"></div><div class="sol" id="s41">Wzorcowa odpowiedź: <b>Vi åpner gavene etter at vi har spist middag</b></div>
+</section>
+<section class="task" data-id="42">
+<h2>42. Połącz zdania podanym słowem</h2>
+<p class="given">Det var mørkt. Vi kom hjem. (da)</p>
+<div class="rw"><span>Det var mørkt</span><input type="text" id="t42" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(42,[&quot;da vi kom hjem.&quot;, &quot;Det var mørkt da vi kom hjem.&quot;],&quot;Dobrze. Da = gdy (jeden raz w przeszłości).&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(42)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f42"></div><div class="sol" id="s42">Wzorcowa odpowiedź: <b>Det var mørkt da vi kom hjem</b></div>
+</section>
+<h2 class="part">Część D: zacznij od zdania podrzędnego</h2>
+<section class="task" data-id="43">
+<h2>43. Zacznij od zdania podrzędnego</h2>
+<p class="given">Vi spiser når alle er hjemme.</p>
+<div class="rw"><span>Når alle er hjemme,</span><input type="text" id="t43" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(43,[&quot;spiser vi.&quot;, &quot;Når alle er hjemme, spiser vi.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(43)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f43"></div><div class="sol" id="s43">Wzorcowa odpowiedź: <b>Når alle er hjemme, spiser vi</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="44">
+<h2>44. Zacznij od zdania podrzędnego</h2>
+<p class="given">Jeg tar på meg lue hvis det er kaldt.</p>
+<div class="rw"><span>Hvis det er kaldt,</span><input type="text" id="t44" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(44,[&quot;tar jeg på meg lue.&quot;, &quot;Hvis det er kaldt, tar jeg på meg lue.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(44)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f44"></div><div class="sol" id="s44">Wzorcowa odpowiedź: <b>Hvis det er kaldt, tar jeg på meg lue</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="45">
+<h2>45. Zacznij od zdania podrzędnego</h2>
+<p class="given">Vi gikk på tur selv om det snødde.</p>
+<div class="rw"><span>Selv om det snødde,</span><input type="text" id="t45" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(45,[&quot;gikk vi på tur.&quot;, &quot;Selv om det snødde, gikk vi på tur.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(45)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f45"></div><div class="sol" id="s45">Wzorcowa odpowiedź: <b>Selv om det snødde, gikk vi på tur</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="46">
+<h2>46. Zacznij od zdania podrzędnego</h2>
+<p class="given">Hun ble rørt da hun fikk kortet.</p>
+<div class="rw"><span>Da hun fikk kortet,</span><input type="text" id="t46" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(46,[&quot;ble hun rørt.&quot;, &quot;Da hun fikk kortet, ble hun rørt.&quot;],&quot;Dobrze. Rørt = wzruszony.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(46)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f46"></div><div class="sol" id="s46">Wzorcowa odpowiedź: <b>Da hun fikk kortet, ble hun rørt</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="47">
+<h2>47. Zacznij od zdania podrzędnego</h2>
+<p class="given">Jeg hører på julemusikk mens jeg strikker.</p>
+<div class="rw"><span>Mens jeg strikker,</span><input type="text" id="t47" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(47,[&quot;hører jeg på julemusikk.&quot;, &quot;Mens jeg strikker, hører jeg på julemusikk.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(47)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f47"></div><div class="sol" id="s47">Wzorcowa odpowiedź: <b>Mens jeg strikker, hører jeg på julemusikk</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="48">
+<h2>48. Zacznij od zdania podrzędnego</h2>
+<p class="given">Vi blir hjemme i jula fordi flybillettene er for dyre.</p>
+<div class="rw"><span>Fordi flybillettene er for dyre,</span><input type="text" id="t48" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(48,[&quot;blir vi hjemme i jula.&quot;, &quot;Fordi flybillettene er for dyre, blir vi hjemme i jula.&quot;, &quot;blir vi hjemme i julen.&quot;, &quot;Fordi flybillettene er for dyre, blir vi hjemme i julen.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(48)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f48"></div><div class="sol" id="s48">Wzorcowa odpowiedź: <b>Fordi flybillettene er for dyre, blir vi hjemme i jula</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="49">
+<h2>49. Zacznij od zdania podrzędnego</h2>
+<p class="given">Vi tenner det første lyset når adventstiden begynner.</p>
+<div class="rw"><span>Når adventstiden begynner,</span><input type="text" id="t49" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(49,[&quot;tenner vi det første lyset.&quot;, &quot;Når adventstiden begynner, tenner vi det første lyset.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(49)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f49"></div><div class="sol" id="s49">Wzorcowa odpowiedź: <b>Når adventstiden begynner, tenner vi det første lyset</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="50">
+<h2>50. Zacznij od zdania podrzędnego</h2>
+<p class="given">Jeg kan ikke sove hvis jeg drikker kaffe om kvelden.</p>
+<div class="rw"><span>Hvis jeg drikker kaffe om kvelden,</span><input type="text" id="t50" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(50,[&quot;kan jeg ikke sove.&quot;, &quot;Hvis jeg drikker kaffe om kvelden, kan jeg ikke sove.&quot;],&quot;Dobrze. Kan jeg ikke sove: czasownik, podmiot, potem ikke.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(50)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f50"></div><div class="sol" id="s50">Wzorcowa odpowiedź: <b>Hvis jeg drikker kaffe om kvelden, kan jeg ikke sove</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<h2 class="part">Część E: przetłumacz zdania</h2>
+<section class="task" data-id="51">
+<h2>51. Przetłumacz na norweski</h2>
+<p class="given">Wiem, że ona nie lubi świątecznego stresu.</p>
+<div class="rw"><span>Jeg vet</span><input type="text" id="t51" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(51,[&quot;at hun ikke liker julestress.&quot;, &quot;Jeg vet at hun ikke liker julestress.&quot;, &quot;at hun ikke liker julestresset.&quot;, &quot;Jeg vet at hun ikke liker julestresset.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(51)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f51"></div><div class="sol" id="s51">Wzorcowa odpowiedź: <b>Jeg vet at hun ikke liker julestress</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem.</p></details>
+</section>
+<section class="task" data-id="52">
+<h2>52. Przetłumacz na norweski</h2>
+<p class="given">Kiedy dzieci śpią, pakujemy prezenty.</p>
+<div class="rw"><span>Når barna sover,</span><input type="text" id="t52" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(52,[&quot;pakker vi inn gavene.&quot;, &quot;Når barna sover, pakker vi inn gavene.&quot;, &quot;pakker vi inn gaver.&quot;, &quot;Når barna sover, pakker vi inn gaver.&quot;, &quot;pakker vi gavene inn.&quot;, &quot;Når barna sover, pakker vi gavene inn.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(52)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f52"></div><div class="sol" id="s52">Wzorcowa odpowiedź: <b>Når barna sover, pakker vi inn gavene</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="53">
+<h2>53. Przetłumacz na norweski</h2>
+<p class="given">Chociaż jest zimno, idziemy na spacer.</p>
+<div class="rw"><span>Selv om det er kaldt,</span><input type="text" id="t53" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(53,[&quot;går vi en tur.&quot;, &quot;Selv om det er kaldt, går vi en tur.&quot;, &quot;går vi på tur.&quot;, &quot;Selv om det er kaldt, går vi på tur.&quot;, &quot;går vi tur.&quot;, &quot;Selv om det er kaldt, går vi tur.&quot;, &quot;skal vi gå en tur.&quot;, &quot;Selv om det er kaldt, skal vi gå en tur.&quot;, &quot;skal vi gå på tur.&quot;, &quot;Selv om det er kaldt, skal vi gå på tur.&quot;, &quot;skal vi gå tur.&quot;, &quot;Selv om det er kaldt, skal vi gå tur.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(53)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f53"></div><div class="sol" id="s53">Wzorcowa odpowiedź: <b>Selv om det er kaldt, går vi en tur</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="54">
+<h2>54. Przetłumacz na norweski</h2>
+<p class="given">Jeśli nie masz czasu, upiekę ciasto sama.</p>
+<div class="rw"><span>Hvis du ikke har tid,</span><input type="text" id="t54" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(54,[&quot;baker jeg kaka selv.&quot;, &quot;Hvis du ikke har tid, baker jeg kaka selv.&quot;, &quot;baker jeg kaken selv.&quot;, &quot;Hvis du ikke har tid, baker jeg kaken selv.&quot;, &quot;skal jeg bake kaka selv.&quot;, &quot;Hvis du ikke har tid, skal jeg bake kaka selv.&quot;, &quot;skal jeg bake kaken selv.&quot;, &quot;Hvis du ikke har tid, skal jeg bake kaken selv.&quot;, &quot;kommer jeg til å bake kaka selv.&quot;, &quot;Hvis du ikke har tid, kommer jeg til å bake kaka selv.&quot;, &quot;kommer jeg til å bake kaken selv.&quot;, &quot;Hvis du ikke har tid, kommer jeg til å bake kaken selv.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(54)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f54"></div><div class="sol" id="s54">Wzorcowa odpowiedź: <b>Hvis du ikke har tid, baker jeg kaka selv</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+<section class="task" data-id="55">
+<h2>55. Przetłumacz na norweski</h2>
+<p class="given">Ona zawsze mówi, że święta są najlepsze.</p>
+<div class="rw"><span>Hun sier alltid</span><input type="text" id="t55" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(55,[&quot;at jula er best.&quot;, &quot;Hun sier alltid at jula er best.&quot;, &quot;at julen er best.&quot;, &quot;Hun sier alltid at julen er best.&quot;, &quot;at jula er det beste.&quot;, &quot;Hun sier alltid at jula er det beste.&quot;, &quot;at julen er det beste.&quot;, &quot;Hun sier alltid at julen er det beste.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(55)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f55"></div><div class="sol" id="s55">Wzorcowa odpowiedź: <b>Hun sier alltid at jula er best</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Po „at” podmiot przed czasownikiem: at jula er best.</p></details>
+</section>
+<section class="task" data-id="56">
+<h2>56. Przetłumacz na norweski</h2>
+<p class="given">To jest prezent, który dostałam od córki.</p>
+<div class="rw"><span>Det er en gave</span><input type="text" id="t56" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(56,[&quot;som jeg fikk av dattera mi.&quot;, &quot;Det er en gave som jeg fikk av dattera mi.&quot;, &quot;som jeg fikk av datteren min.&quot;, &quot;Det er en gave som jeg fikk av datteren min.&quot;, &quot;jeg fikk av dattera mi.&quot;, &quot;Det er en gave jeg fikk av dattera mi.&quot;, &quot;jeg fikk av datteren min.&quot;, &quot;Det er en gave jeg fikk av datteren min.&quot;],&quot;Dobrze. Som można opuścić, gdy nie jest podmiotem.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(56)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f56"></div><div class="sol" id="s56">Wzorcowa odpowiedź: <b>Det er en gave som jeg fikk av dattera mi</b></div>
+</section>
+<section class="task" data-id="57">
+<h2>57. Przetłumacz na norweski</h2>
+<p class="given">Nie wiem, dlaczego on nigdy nie dzwoni.</p>
+<div class="rw"><span>Jeg vet ikke</span><input type="text" id="t57" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(57,[&quot;hvorfor han aldri ringer.&quot;, &quot;Jeg vet ikke hvorfor han aldri ringer.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(57)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f57"></div><div class="sol" id="s57">Wzorcowa odpowiedź: <b>Jeg vet ikke hvorfor han aldri ringer</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>W zdaniu podrzędnym (at, fordi, hvis, når, da, selv om, som, mens…) przysłówki takie jak ikke, alltid, aldri, ofte, også stoją przed czasownikiem.</p></details>
+</section>
+<section class="task" data-id="58">
+<h2>58. Przetłumacz na norweski</h2>
+<p class="given">Gdy byłam mała, zawsze piekłyśmy pierniki.</p>
+<div class="rw"><span>Da jeg var liten,</span><input type="text" id="t58" aria-label="Dokończ zdanie" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="row"><button class="btn" onclick="checkText(58,[&quot;bakte vi alltid pepperkaker.&quot;, &quot;Da jeg var liten, bakte vi alltid pepperkaker.&quot;],&quot;Dobrze.&quot;)">Sprawdź</button><button class="ghost" onclick="showSol(58)">Pokaż odpowiedź</button></div>
+<div class="fb" id="f58"></div><div class="sol" id="s58">Wzorcowa odpowiedź: <b>Da jeg var liten, bakte vi alltid pepperkaker</b></div>
+<details class="why"><summary>Podpowiedź: dlaczego?</summary><p>Gdy zdanie podrzędne stoi na początku, zajmuje całe pierwsze miejsce. Dlatego w zdaniu głównym najpierw jest czasownik, potem podmiot.</p></details>
+</section>
+  <div class="done" id="done"><h2>Wszystko zrobione: 58 / 58</h2><p>Pokaż ten wynik lektorce na następnej lekcji.</p></div>
+</main>
+<script>
+const TOTAL=58;const solved=new Set();
+function mark(n,ok,msg){
+  const f=document.getElementById('f'+n);
+  f.className='fb '+(ok?'ok':'bad');f.textContent=msg;
+  if(ok)solved.add(n);
+  document.getElementById('score').textContent=solved.size;
+  document.getElementById('done').style.display=solved.size===TOTAL?'block':'none';
+}
+function norm(s){return s.toLowerCase().replace(/[.,!?;:"«»„”'’]/g,' ').replace(/\s+/g,' ').trim()}
+function checkText(n,answers,okMsg){
+  const v=norm(document.getElementById('t'+n).value);
+  if(!v){mark(n,false,'Wpisz odpowiedź.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź formę i szyk, spróbuj ponownie albo kliknij „Pokaż odpowiedź”.');
+}
+function showSol(n){document.getElementById('s'+n).style.display='block'}
+document.querySelectorAll('.opts').forEach(g=>{
+  g.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const n=+g.dataset.q, ok=b.textContent===g.dataset.correct;
+    g.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','bad'));
+    b.classList.add(ok?'ok':'bad');
+    if(ok)g.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    mark(n,ok,ok?g.dataset.ok:'Jeszcze nie. Spróbuj inną opcję.');
+  }));
+});
+function checkMatch(n,key){
+  let good=0;const all=Object.keys(key).length;
+  for(const id in key){const s=document.getElementById(id);const ok=s.value===key[id];if(ok)good++;
+    s.style.borderColor=s.value?(ok?'var(--ok)':'var(--bad)'):'var(--border)';}
+  mark(n,good===all,good===all?'Dobrze. Wszystkie pary pasują.':'Poprawnie: '+good+' z '+all+'. Popraw zaznaczone na czerwono.');
+}
+function pick(n,b){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);(b.parentNode===l?p:l).appendChild(b)}
+function clearOrder(n){const l=document.getElementById('l'+n),p=document.getElementById('p'+n);[...l.children].forEach(b=>p.appendChild(b))}
+function checkOrder(n,answers,okMsg){
+  const v=norm([...document.getElementById('l'+n).children].map(b=>b.textContent).join(' '));
+  if(!v){mark(n,false,'Kliknij słowa w poprawnej kolejności.');return}
+  const ok=answers.map(norm).includes(v);
+  mark(n,ok,ok?okMsg:'Jeszcze nie. Sprawdź, gdzie stoi czasownik, i spróbuj ponownie.');
+}
+</script>
+
+</body>
+</html>

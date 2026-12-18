@@ -11,7 +11,7 @@ Spec: {"label":"A2 · LEKCJA 2","slides":[...]}  Typy slajdów:
   chipy       {"type":"chipy","title","items":[...],"note"?}                 (krótkie słowa/zwroty)
   zle_dobrze  {"type":"zle_dobrze","title","pairs":[["źle","dobrze"],...]}
   tekst       {"type":"tekst","title","hl"?,"paragraphs":[...],"size"?}          (tekst do czytania, liczy się jak teoria)
-  rozmowa     {"type":"rozmowa","title","hl"?,"qs":[...],"phrases"?:[...],"tip"?}
+  rozmowa     {"type":"rozmowa","title","hl"?,"qs":[...],"phrases"?:[...],"label"?,"tip"?}  (label = nagłówek ramki, np. „Mini-ordbok”)
   sytuacje    {"type":"sytuacje","title","hl"?,"items":[{"h","text","q"},...]}   (2–3 sytuacje do omówienia, liczy się jak rozmowa)
   podsumowanie{"type":"podsumowanie","title","items":[...]}
 Zasada Moniki: po każdym slajdzie teorii (tabela, przyklady, chipy, zle_dobrze) musi wystąpić slajd rozmowy,
@@ -105,7 +105,7 @@ def build(spec):
                 text(sl, 1.1, y + 0.12, 11.1, h - 0.2, [[(it["h"], {"font": "Space Grotesk", "bold": True, "color": FJORD, "size": 20})],
                      [(it["text"], {"color": NATT, "size": 19})], [(it["q"], {"bold": True, "color": NATT, "size": 20})]], spacing=1.15)
         elif t == "rozmowa":
-            talk(L, s["title"], s.get("hl"), s["qs"], s.get("phrases"), s.get("tip"))
+            talk(L, s["title"], s.get("hl"), s["qs"], s.get("phrases"), s.get("tip"), s.get("label"))
         elif t == "podsumowanie":
             sl = slide(L, s["title"])
             for i, it in enumerate(s["items"]):
